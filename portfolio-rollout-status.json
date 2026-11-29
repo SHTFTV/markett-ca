@@ -24,10 +24,14 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.516Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.867Z",
+            "expiresAt": "2026-11-29T21:03:17.867Z"
+          },
           "blocker": "Canonical role proof incomplete. Automatic publisher has not yet loaded current SOT",
           "producerObservation": {
             "reportedStatus": "attention",
@@ -83,10 +87,14 @@
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.517Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Canonical role proof incomplete. 45 existing source briefs remain below native1600x900; no upscale permitted",
           "producerObservation": {
             "reportedStatus": "attention",
@@ -345,10 +353,14 @@
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.517Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Canonical role proof incomplete. Latest actual publisher run failure; older deployed success cannot clear it; Latest deployed publisher run not completed successfully",
           "producerObservation": {
             "reportedStatus": "attention",
@@ -408,10 +420,14 @@
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.517Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Canonical role proof incomplete. publisher heartbeat stale or missing; publisher loaded a different or unknown SOT; publisher has not verified its actual run; supervisor has not verified its actual run; Actual external-watchdog alert delivery remains pending; Actual external-watchdog alert delivery unverified",
           "producerObservation": {
             "reportedStatus": "attention",
@@ -475,101 +491,7 @@
         }
       ],
       "connectionRegistryRef": "https://github.com/SHTFTV/markett-ca/blob/main/docs/rollout/connection-registry.json",
-      "owner": "01a1c680-2f17-7af3-9b2e-ed457934d13e",
-      "ownerDelivery": {
-        "status": "unverified",
-        "route": "authorized-command-center-pull-reader",
-        "observedAt": "2026-11-29T12:35:08.514Z",
-        "deliveryRef": null,
-        "incidentId": null,
-        "probeRunId": null,
-        "expectedIds": [
-          "theminingminute.com:role-canary:sot-26",
-          "theminingminute.com:role-canary:sot-27",
-          "theminingminute.com:role-canary:sot-28",
-          "theminingminute.com:role-canary:sot-29",
-          "theminingminute.com:role-canary:sot-30",
-          "theminingminute.com:role-canary:sot-31",
-          "theminingminute.com:role-canary:sot-32",
-          "theminingminute.com:role-canary:sot-33",
-          "theminingminute.com:role-canary:sot-34",
-          "theminingminute.com:role-canary:sot-35",
-          "theminingminute.com:role-alert:visual",
-          "theminingminute.com:role-alert:supervisor",
-          "theminingminute.com:role-alert:watchdog",
-          "theminingminute.com:role-alert:publisher"
-        ],
-        "deliveredIds": [
-          "theminingminute.com:role-canary:sot-32",
-          "theminingminute.com:role-canary:sot-33",
-          "theminingminute.com:role-canary:sot-34",
-          "theminingminute.com:role-canary:sot-35",
-          "theminingminute.com:role-alert:visual",
-          "theminingminute.com:role-alert:supervisor",
-          "theminingminute.com:role-alert:watchdog",
-          "theminingminute.com:role-alert:publisher"
-        ],
-        "matchedEvents": [
-          {
-            "id": "theminingminute.com:role-canary:sot-32",
-            "status": "failed",
-            "runUrl": "https://github.com/SHTFTV/theminingminute.com/actions/runs/43793710340",
-            "title": "Monitoring canary: stale/missing heartbeat detected; test only, publisher continues",
-            "sourceAt": "2026-11-16T02:44:09.100701+00:00"
-          },
-          {
-            "id": "theminingminute.com:role-canary:sot-33",
-            "status": "failed",
-            "runUrl": "https://github.com/SHTFTV/theminingminute.com/actions/runs/43808519318",
-            "title": "Monitoring canary: stale/missing heartbeat detected; test only, publisher continues",
-            "sourceAt": "2026-11-16T05:11:43.658387+00:00"
-          },
-          {
-            "id": "theminingminute.com:role-canary:sot-34",
-            "status": "failed",
-            "runUrl": "https://github.com/SHTFTV/theminingminute.com/actions/runs/44817557175",
-            "title": "Monitoring canary: stale/missing heartbeat detected; test only, publisher continues",
-            "sourceAt": "2026-11-20T21:10:34.139671+00:00"
-          },
-          {
-            "id": "theminingminute.com:role-canary:sot-35",
-            "status": "failed",
-            "runUrl": "https://github.com/SHTFTV/theminingminute.com/actions/runs/44829423638",
-            "title": "Monitoring canary: stale/missing heartbeat detected; test only, publisher continues",
-            "sourceAt": "2026-11-20T22:37:42.457008+00:00"
-          },
-          {
-            "id": "theminingminute.com:role-alert:visual",
-            "status": "failed",
-            "runUrl": "https://github.com/SHTFTV/theminingminute.com/actions/runs/44839176944",
-            "title": "Visual checker: 45 existing source briefs remain below native1600x900; no upscale permitted",
-            "sourceAt": "2026-11-20T23:48:44.042975+00:00"
-          },
-          {
-            "id": "theminingminute.com:role-alert:supervisor",
-            "status": "failed",
-            "runUrl": "https://github.com/SHTFTV/theminingminute.com/actions/runs/44838378169",
-            "title": "Publisher supervisor: Latest actual publisher run failure; older deployed success cannot clear it; Latest deployed publisher run not completed successfully",
-            "sourceAt": "2026-11-20T23:48:44.042975+00:00"
-          },
-          {
-            "id": "theminingminute.com:role-alert:watchdog",
-            "status": "failed",
-            "runUrl": null,
-            "title": "Independent watchdog: publisher heartbeat stale or missing; publisher loaded a different or unknown SOT; publisher has not verified its actual run; supervisor has not ver",
-            "sourceAt": "2026-11-20T23:48:44.042975+00:00"
-          },
-          {
-            "id": "theminingminute.com:role-alert:publisher",
-            "status": "failed",
-            "runUrl": "https://github.com/SHTFTV/theminingminute.com/actions/runs/44839167622",
-            "title": "Publisher: Automatic publisher has not yet loaded current SOT",
-            "sourceAt": "2026-11-20T23:48:44.042975+00:00"
-          }
-        ],
-        "ownerReadVerified": false,
-        "scope": "Actual normalized source alerts matched in the authorized Command Center reader; no owner-read or push-channel assertion."
-      }
+      "owner": "01a1c680-2f17-7af3-9b2e-ed457934d13e"
     },
     {
       "domain": "loveourlistings.com",
@@ -593,10 +515,14 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.627Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Canonical role proof incomplete. Editorial correction: Editorial correction original evidence changed; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback",
           "lastAttemptAt": "2026-11-29T12:35:08.627Z",
           "receipt": {
@@ -662,10 +588,14 @@
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.627Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Canonical role proof incomplete. published-archive/we-love-beach-properties-2026-11-24-fa9163f778: native-below1600x900; published-archive/we-love-penthouses-2026-11-18-4317cc04a6: nonstandard1600x900-output; desktop/home: visible-property-photo-native-below1600x900",
           "lastAttemptAt": "2026-11-29T12:35:08.627Z",
           "receipt": {
@@ -729,10 +659,14 @@
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.627Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Canonical role proof incomplete. publisher-item-check-valves-held; intake-continues; verified-publication-older-than-two-hours-inspect-intake-and-queue; some-source-feeds-failed; visual-check-failed-stale-or-missing",
           "lastAttemptAt": "2026-11-29T12:35:08.627Z",
           "receipt": {
@@ -794,10 +728,14 @@
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.627Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Canonical role proof incomplete. supervisor-silent-stale-or-missing; supervisor-reports-unresolved-failures; actual-owner-alert-delivery-unverified",
           "lastAttemptAt": "2026-11-29T12:35:08.627Z",
           "receipt": {
@@ -858,41 +796,7 @@
         }
       ],
       "connectionRegistryRef": "https://github.com/SHTFTV/markett-ca/blob/main/docs/rollout/connection-registry.json",
-      "owner": "01a1cd58-b22d-79a1-9ae3-f01cc892ea5a",
-      "ownerDelivery": {
-        "status": "delivered",
-        "route": "authorized-command-center-pull-reader",
-        "observedAt": "2026-11-29T12:35:08.626Z",
-        "deliveryRef": "command-center-pull:f08ae41ce78e8748de86bc8f72e2d014cf4c931b51148302e2ccc6c7c2dbe7ea",
-        "incidentId": "loveourlistings.com:four-roles:9d7fad472167bacabffcf0ff",
-        "probeRunId": "52408d0a-d418-4c01-823a-6b445e7e36d1",
-        "expectedIds": [
-          "loveourlistings.com:role-alert:watchdog:loveourlistings.com:four-roles:9d7fad472167bacabffcf0ff",
-          "loveourlistings.com:role-canary:52408d0a-d418-4c01-823a-6b445e7e36d1"
-        ],
-        "deliveredIds": [
-          "loveourlistings.com:role-alert:watchdog:loveourlistings.com:four-roles:9d7fad472167bacabffcf0ff",
-          "loveourlistings.com:role-canary:52408d0a-d418-4c01-823a-6b445e7e36d1"
-        ],
-        "matchedEvents": [
-          {
-            "id": "loveourlistings.com:role-alert:watchdog:loveourlistings.com:four-roles:9d7fad472167bacabffcf0ff",
-            "status": "failed",
-            "runUrl": "https://vercel.com/colins-projects-208e3ca1/loveourlistings-com/logs",
-            "title": "Watchdog: supervisor-silent-stale-or-missing; supervisor-reports-unresolved-failures; actual-owner-alert-delivery-unverified",
-            "sourceAt": "2026-11-29T12:15:37.233Z"
-          },
-          {
-            "id": "loveourlistings.com:role-canary:52408d0a-d418-4c01-823a-6b445e7e36d1",
-            "status": "failed",
-            "runUrl": "https://vercel.com/colins-projects-208e3ca1/loveourlistings-com/logs",
-            "title": "Monitoring canary: controlled heartbeat silence detected and restored; test only, publisher continues",
-            "sourceAt": "2026-11-29T12:15:37.233Z"
-          }
-        ],
-        "ownerReadVerified": false,
-        "scope": "Actual normalized source alerts matched in the authorized Command Center reader; no owner-read or push-channel assertion."
-      }
+      "owner": "01a1cd58-b22d-79a1-9ae3-f01cc892ea5a"
     },
     {
       "domain": "weddings.io",
@@ -909,40 +813,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.630Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-29T12:35:08.630Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.630Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-29T12:35:08.630Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.630Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-29T12:35:08.630Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 49,
           "nextAttemptAt": "2026-11-29T18:35:08.630Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-29T12:35:08.630Z",
           "receipt": null
@@ -2106,10 +2026,14 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.758Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Actual worker receipt missing from site adapter.",
           "lastAttemptAt": "2026-11-27T08:13:13.758Z",
           "receipt": null,
@@ -2117,10 +2041,14 @@
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.758Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Actual visual-checker receipt missing from site adapter.",
           "lastAttemptAt": "2026-11-27T08:13:13.758Z",
           "receipt": null,
@@ -2128,10 +2056,14 @@
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.758Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Actual supervisor receipt missing from site adapter.",
           "lastAttemptAt": "2026-11-27T08:13:13.758Z",
           "receipt": null,
@@ -2139,10 +2071,14 @@
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.758Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Actual independent-watchdog receipt missing from site adapter.",
           "lastAttemptAt": "2026-11-27T08:13:13.758Z",
           "receipt": null,
@@ -2167,40 +2103,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.797Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T08:13:13.797Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.797Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T08:13:13.797Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.797Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T08:13:13.797Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.797Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T08:13:13.797Z",
           "receipt": null
@@ -2224,40 +2176,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.868Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.868Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.868Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.868Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.868Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.868Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.868Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.868Z",
           "receipt": null
@@ -2281,40 +2249,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.935Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.935Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.935Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.935Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.935Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.935Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.935Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.935Z",
           "receipt": null
@@ -2338,40 +2322,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.976Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.976Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.976Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.976Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.976Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.976Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.976Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.976Z",
           "receipt": null
@@ -2395,40 +2395,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.978Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.978Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.978Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.978Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.978Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.978Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.978Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.978Z",
           "receipt": null
@@ -2452,40 +2468,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.980Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.980Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.980Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.980Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.980Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.980Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.980Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.980Z",
           "receipt": null
@@ -2509,40 +2541,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.986Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.986Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.986Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.986Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.986Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.986Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.986Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.986Z",
           "receipt": null
@@ -2566,40 +2614,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.988Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.988Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.988Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.988Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.988Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.988Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.988Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.988Z",
           "receipt": null
@@ -2623,40 +2687,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.990Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.990Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.990Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.990Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.990Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.990Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-27T14:13:13.990Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T08:13:13.990Z",
           "receipt": null
@@ -2680,40 +2760,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.005Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.005Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.005Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.005Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.005Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.005Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.005Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.005Z",
           "receipt": null
@@ -2737,40 +2833,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.009Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.009Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.009Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.009Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.009Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.009Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.009Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.009Z",
           "receipt": null
@@ -2794,40 +2906,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.015Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.015Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.015Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.015Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.015Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.015Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.015Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.015Z",
           "receipt": null
@@ -2851,40 +2979,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.018Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.018Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.018Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.018Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.018Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.018Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.018Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.018Z",
           "receipt": null
@@ -2908,40 +3052,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.022Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.022Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.022Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.022Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.022Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.022Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.022Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.022Z",
           "receipt": null
@@ -2965,40 +3125,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.026Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.026Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.026Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.026Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.026Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.026Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.026Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.026Z",
           "receipt": null
@@ -3022,40 +3198,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.031Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.031Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.031Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.031Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.031Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.031Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.031Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.031Z",
           "receipt": null
@@ -3079,40 +3271,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.034Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.034Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.034Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.034Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.034Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.034Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.034Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.034Z",
           "receipt": null
@@ -3136,40 +3344,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.038Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.038Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.038Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.038Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.038Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.038Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.038Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.038Z",
           "receipt": null
@@ -3193,40 +3417,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.042Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.042Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.042Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.042Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.042Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.042Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.042Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.042Z",
           "receipt": null
@@ -3250,40 +3490,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.046Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.046Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.046Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.046Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.046Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.046Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.046Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.046Z",
           "receipt": null
@@ -3307,40 +3563,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.050Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.050Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.050Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.050Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.050Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.050Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.050Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.050Z",
           "receipt": null
@@ -3364,40 +3636,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.053Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.053Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.053Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.053Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.053Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.053Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.053Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.053Z",
           "receipt": null
@@ -3421,40 +3709,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.057Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.057Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.057Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.057Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.057Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.057Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.057Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.057Z",
           "receipt": null
@@ -3478,40 +3782,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.062Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.062Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.062Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.062Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.062Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.062Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.062Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.062Z",
           "receipt": null
@@ -3535,40 +3855,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.066Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.066Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.066Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.066Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.066Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.066Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.066Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
           "lastAttemptAt": "2026-11-27T18:15:24.066Z",
           "receipt": null
@@ -3592,40 +3928,56 @@
       "roles": [
         {
           "role": "worker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.069Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.069Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.069Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.069Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.069Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.069Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "blocked",
+          "status": "running",
           "attempts": 15,
           "nextAttemptAt": "2026-11-28T00:15:24.069Z",
-          "lease": null,
+          "lease": {
+            "runId": "46308995257",
+            "claimedAt": "2026-11-29T20:53:17.868Z",
+            "expiresAt": "2026-11-29T21:03:17.868Z"
+          },
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
           "lastAttemptAt": "2026-11-27T18:15:24.069Z",
           "receipt": null
@@ -12495,15 +12847,14 @@
   "retired": [],
   "registryDigest": "a6f6ca145cb5debcce1cf8678f891bdb8605390d6db064074645a822f443d205",
   "coordinator": {
-    "runId": "46263007713",
-    "runUrl": "https://github.com/SHTFTV/markett-ca/actions/runs/46263007713",
+    "runId": "46308995257",
+    "runUrl": "https://github.com/SHTFTV/markett-ca/actions/runs/46308995257",
     "trigger": "schedule",
-    "sourceCommit": "ba0588b5b282a67590071593961071c426ac494c",
-    "startedAt": "2026-11-29T12:34:56.229Z",
-    "completedAt": "2026-11-29T12:35:08.705Z",
-    "status": "completed-with-evidence-gaps",
-    "scope": "Portfolio management and evidence adapters; never a replacement site publisher or a fifth site role.",
-    "processedSites": 30
+    "sourceCommit": "93dbacfdf6e2f5b93fbd0a3bf7cefafeb428ef54",
+    "startedAt": "2026-11-29T20:53:06.498Z",
+    "completedAt": null,
+    "status": "running",
+    "scope": "Portfolio management and evidence adapters; never a replacement site publisher or a fifth site role."
   },
   "summary": {
     "inventory": 205,
