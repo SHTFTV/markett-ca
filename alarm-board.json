@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-03T21:30:59Z",
+  "timeZone": "America/Los_Angeles",
+  "rule": "A stopped or skipped publisher is an alarm. Each site uses its own interval. HTTP 200 is not phone delivery.",
+  "phoneDelivery": {
+    "humanDeviceDeliveryVerified": false,
+    "receiverConfigured": false,
+    "source": "notification-bridge-status.json and docs/monitor/OPERATING-LOOP.md",
+    "rule": "Owner alerts require MARKETT_ALERT_WEBHOOK_URL to return delivered=true. That receiver is not configured. A chat transcript is not delivery."
+  },
+  "rows": [
+    {
+      "site": "weddings.io",
+      "siteUrl": "https://weddings.io/",
+      "kind": "site",
+      "cadence": "A new story is expected about once a day. Yellow after 24 hours, red after 48 hours.",
+      "intervalSeconds": 86400,
+      "redAfterSeconds": 172800,
+      "freshnessMaxAgeSeconds": 172800,
+      "publishedAt": "2026-12-01T14:00:00Z",
+      "publicationUrl": "https://weddings.io/blog/holiday-engagement-season-first-steps-after-saying-yes",
+      "publicationTitle": "Holiday Engagement Season: First Steps After Saying Yes",
+      "dateSource": "https://weddings.io/rss.xml pubDate Tue, 01 Dec 2026 14:00:00 GMT. The article page article:published_time is the date 2026-12-01.",
+      "imageUrl": "https://weddings.io/images/blog/holiday-engagement-season-first-steps-after-saying-yes-1600x900.jpg",
+      "imageAlt": "Two hands holding an engagement ring, with a legible Weddings.io brand label",
+      "publisherHardDisabled": true,
+      "scheduledRunSkipped": true,
+      "sourceCommitEmpty": false,
+      "pictureCheckNotAutomated": false,
+      "proofUrl": "https://github.com/SHTFTV/weddings.io/actions/runs/47117430417",
+      "proofLabel": "Skipped scheduled run",
+      "publisher": {
+        "repository": "SHTFTV/weddings.io",
+        "workflow": ".github/workflows/editorial-publisher.yml",
+        "jobIf": false,
+        "scheduledRun": {
+          "url": "https://github.com/SHTFTV/weddings.io/actions/runs/47117430417",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "skipped",
+          "createdAt": "2026-12-03T13:36:13Z"
+        }
+      }
+    },
+    {
+      "site": "theminingminute.com",
+      "siteUrl": "https://theminingminute.com/",
+      "kind": "site",
+      "cadence": "Yellow after 2 hours without a new article. Red after 6 hours.",
+      "intervalSeconds": 7200,
+      "redAfterSeconds": 21600,
+      "freshnessMaxAgeSeconds": 21600,
+      "publishedAt": "2026-12-03T19:09:41Z",
+      "publicationUrl": "https://theminingminute.com/article/minute-iron-ore-and-steelmaking-2026-12-03-e4ccbc5cf6",
+      "publicationTitle": "Fortescue starts battery-electric haul truck trials at Eliwana",
+      "dateSource": "Live article datePublished and https://theminingminute.com/feed.xml pubDate. The homepage latest band shows the same time.",
+      "imageUrl": "https://theminingminute.com/source-media/featured-c268f2661b1188d57a8c.jpg",
+      "imageAlt": "Fortescue deploys first battery-electric haul truck at Eliwana mine",
+      "publisherHardDisabled": false,
+      "scheduledRunSkipped": false,
+      "sourceCommitEmpty": false,
+      "pictureCheckNotAutomated": false
+    },
+    {
+      "site": "plowwow.com",
+      "siteUrl": "https://www.plowwow.com/",
+      "kind": "site",
+      "cadence": "Not a feed clock. The live homepage hero is shown for a person to look at.",
+      "pictureCheckNotAutomated": true,
+      "publisherHardDisabled": false,
+      "scheduledRunSkipped": false,
+      "sourceCommitEmpty": false,
+      "imageUrl": "https://www.plowwow.com/assets/plowwow-banner-BaKuS8VT.webp",
+      "imageAlt": "PlowWow homepage hero",
+      "publicationUrl": "https://www.plowwow.com/"
+    },
+    {
+      "site": "minews.tv",
+      "siteUrl": "https://minews.tv/",
+      "kind": "site",
+      "cadence": "New videos are ingested about every 4 hours. Yellow after 4 hours, red after 8 hours. An empty sourceCommit is red even when videos are present.",
+      "intervalSeconds": 14400,
+      "redAfterSeconds": 28800,
+      "freshnessMaxAgeSeconds": 28800,
+      "publishedAt": "2026-12-03T20:45:33Z",
+      "publicationUrl": "https://www.youtube.com/watch?v=3TDwYQHar18",
+      "publicationTitle": "First Phosphate: KfW Steps In to Lead US$570M Financing",
+      "dateSource": "Newest publishedAt on the live https://minews.tv/ homepage.",
+      "imageUrl": "https://i4.ytimg.com/vi/3TDwYQHar18/hqdefault.jpg",
+      "imageAlt": "First Phosphate: KfW Steps In to Lead US$570M Financing",
+      "publisherHardDisabled": false,
+      "scheduledRunSkipped": false,
+      "sourceCommitEmpty": true,
+      "pictureCheckNotAutomated": false,
+      "proofUrl": "https://minews.tv/api/catalog-version",
+      "proofLabel": "Catalog version",
+      "catalog": {
+        "url": "https://minews.tv/api/catalog-version",
+        "sourceCommit": "",
+        "videos": 201,
+        "catalogSha256": "7e44531342100c312f049368cad49e9470bf018c7c758ef1555d2c6261df2fff"
+      }
+    },
+    {
+      "site": "Phone alarm",
+      "kind": "phone",
+      "cadence": "Not a site. No receiver is configured.",
+      "publisherHardDisabled": false,
+      "scheduledRunSkipped": false,
+      "sourceCommitEmpty": false,
+      "pictureCheckNotAutomated": false
+    }
+  ]
+}
