@@ -1,3 +1,4 @@
+import {projectIamReadiness} from '../lib/iam-operations.mjs';
 import {createHash} from 'node:crypto';
 const sources=[
  {domain:'theminingminute.com',url:'https://theminingminute.com/publishing-status.json'},
@@ -18,7 +19,7 @@ export function project(domain,data,observedAt){
  const rawEvent=data.event??data.sotLoad?.trigger;const event=events.has(rawEvent)?rawEvent:null;
  const count=Number.isSafeInteger(data.verifiedPublicationCount)&&data.verifiedPublicationCount>=0?data.verifiedPublicationCount:null;
  const holds=[...(Array.isArray(data.publicationBlocks)?data.publicationBlocks:[]),...(Array.isArray(data.collectionHealth?.heldItems)?data.collectionHealth.heldItems:[])].slice(0,100).map(h=>{const raw=String(h.sourceUrl??h.url??h.propertyId??h.title??'unknown');let proofRef=null;try{const u=new URL(raw);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash)proofRef=u.href;}catch{}const reason=String(h.reason??'Item verification hold');return {id:createHash('sha256').update(raw).digest('hex').slice(0,24),title:bounded(h.title,180),reason:/sk-|bearer|token=|password=/i.test(reason)?'Source reports a retained item hold; inspect its private evidence':reason.slice(0,400),proofRef,retryStatus:bounded(h.retryStatus,60),nextAttemptAt:date(h.nextAttemptAt)};});
- return {holds,health:data.health==='degraded'||data.collectionHealth?.status==='partial-failure'?'degraded':null,domain,observedAt,sourceTimestamp:date(data.checkedAt)||date(data.updatedAt),lastRunAt:date(data.startedAt)||date(data.lastRunAt),
+ return {iamReadiness:domain==='industryarmymarketing.com'?projectIamReadiness(data):undefined,holds,health:data.health==='degraded'||data.collectionHealth?.status==='partial-failure'?'degraded':null,domain,observedAt,sourceTimestamp:date(data.checkedAt)||date(data.updatedAt),lastRunAt:date(data.startedAt)||date(data.lastRunAt),
   sopVersion:Number.isSafeInteger(data.sopVersion??data.sotLoad?.version)?(data.sopVersion??data.sotLoad.version):null,sopSha256:/^[a-f0-9]{64}$/.test(data.sopSha256??data.sotLoad?.sha256??'')?(data.sopSha256??data.sotLoad.sha256):null,status,event,runUrl,jobStatus,workerStatus,workerExecuted:data.workerExecuted===true||data.writerExecuted===true||['nothing-new','published','published-and-verified','generation-failed','publication-failed','blocked-property-publication'].includes(workerStatus),
   writerExecuted:typeof data.writerExecuted==='boolean'?data.writerExecuted:null,
   verifiedPublicationCount:count,
