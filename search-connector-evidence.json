@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-09T05:29:11.112012+00:00",
+  "observedAt": "2026-12-09T05:33:54.024923+00:00",
   "executionProvider": "codex-desktop-heartbeat",
   "requiresRunningAppAndComputer": true,
-  "healthFingerprint": "554430254dc59ae7ba0bb0594efdeab506ad289c7a07106636abbdc3132015a7",
+  "healthFingerprint": "f0e295a9f9c18943f7c4cbc1fc8d0103b5e25c44d53f1d25bdb26d3c2d0703de",
   "counts": {
     "sourceUnionDomains": 209,
     "historicalRegistrarDomains": 197,
@@ -16,8 +16,8 @@
     "gscActivatedPropertyRows": 15,
     "gscActivatedDistinctDomains": 14,
     "gscCanonicalCoveredDomains": 51,
-    "sitemapPropertyReads": 15,
-    "sitemapRecordsRead": 33,
+    "sitemapPropertyReads": 16,
+    "sitemapRecordsRead": 34,
     "domainsWithProcessedZeroErrorSitemap": 14,
     "homepageInspectionSamples": 17,
     "distinctDomainsWithIndexedHomepageSample": 14,
@@ -25,10 +25,11 @@
     "bingVerifiedCount": 2,
     "gscStatuses": {
       "listed-unverified": 17,
-      "readable-hidden": 37,
+      "readable-hidden": 36,
       "not-listed-in-connected-gsc-inventory": 140,
       "current-sitemaps-read": 14,
-      "held-never-execute": 1
+      "held-never-execute": 1,
+      "official-console-reports-read": 1
     },
     "officialConsoleAdditionalVerifiedGroupPropertiesObserved": 1,
     "bingAccountSitesListed": 31,
@@ -38,7 +39,17 @@
     "bingVerifiedCountMeaning": "Confirmed accessible site reports only, not a claim that the other26unbadged properties are unverified",
     "bingSitemapSuccessDomains": 2,
     "bingIndexedCountsKnownDomains": 1,
-    "bingSitewideIndexedTotal": null
+    "bingSitewideIndexedTotal": null,
+    "connectorSitemapPropertyReads": 15,
+    "officialConsoleSitemapPropertyReads": 1,
+    "gscSitewideIndexReportsKnownDomains": 1,
+    "gscKnownSitewideIndexedCounts": {
+      "hvacr.news": {
+        "indexed": 15,
+        "notIndexed": 3,
+        "asOf": "2026-12-03"
+      }
+    }
   },
   "nativeWorkerHealth": {
     "runtimeStatus": "blocked",
@@ -5958,7 +5969,7 @@
       ],
       "ownershipAccountInventoryCurrent": false,
       "gsc": {
-        "status": "readable-hidden",
+        "status": "official-console-reports-read",
         "properties": [
           {
             "siteUrl": "sc-domain:hvacr.news",
@@ -5970,14 +5981,64 @@
         ],
         "readablePropertyPresent": true,
         "canonicalCoveredByReadableProperty": true,
-        "sitemapEvidence": [],
+        "sitemapEvidence": [
+          {
+            "property": "sc-domain:hvacr.news",
+            "path": "https://hvacr.news/sitemap.xml",
+            "status": "Success",
+            "lastSubmitted": "2026-11-09",
+            "lastDownloaded": "2026-11-30",
+            "errors": null,
+            "warnings": null,
+            "isPending": false,
+            "discoveredPages": 17,
+            "source": "Official signed-in GSC Sitemaps UI",
+            "checkedAt": "2026-12-09T05:31:45.876Z"
+          }
+        ],
         "processedZeroErrorSitemapPresent": null,
-        "sitemapsCheckedAt": null,
+        "sitemapsCheckedAt": "2026-12-09T05:31:45.876Z",
         "indexing": {
-          "sitewideIndexedCount": null,
-          "basis": "Google sitemap indexed counts are deprecated; no configured tracker. URL samples only.",
+          "sitewideIndexedCount": 15,
+          "basis": "Official signed-in Google Page indexing report; counts are dated, not instantaneous.",
           "homepageIndexedSampleVerified": null,
-          "inspections": []
+          "inspections": [],
+          "sitewideNotIndexedCount": 3,
+          "dataLastUpdated": "2026-12-03",
+          "scope": "All known pages in sc-domain:hvacr.news",
+          "reasons": [
+            {
+              "reason": "Blocked due to other 4xx issue",
+              "pages": 1
+            },
+            {
+              "reason": "Page with redirect",
+              "pages": 1
+            },
+            {
+              "reason": "Discovered - currently not indexed",
+              "pages": 1
+            },
+            {
+              "reason": "Crawled - currently not indexed",
+              "pages": 0
+            }
+          ],
+          "issueExamples": [
+            {
+              "reason": "Blocked due to other4xxissue",
+              "url": "http://www.hvacr.news/",
+              "lastCrawled": "2026-11-04",
+              "reportDataLastUpdated": "2026-12-03",
+              "currentHttpProbe": {
+                "status": 409,
+                "finalUrl": "http://www.hvacr.news/",
+                "meaning": "Current read returned409; identify whether provider or environment response before claiming production failure."
+              }
+            }
+          ],
+          "evidenceUrl": "https://search.google.com/search-console/index?resource_id=sc-domain%3Ahvacr.news",
+          "reportCheckedAt": "2026-12-09T05:31:45.876Z"
         },
         "officialConsoleVerifiedGroupObservation": {
           "properties": [
@@ -5986,7 +6047,10 @@
           "observedAt": "2026-12-09T05:12:29.363492+00:00",
           "source": "Signed-in official GSC selector",
           "permissionLevelNotInferred": true
-        }
+        },
+        "connectorStatus": "readable-hidden",
+        "officialConsoleReportAccessVerified": true,
+        "officialConsoleReportCheckedAt": "2026-12-09T05:31:45.876Z"
       },
       "bing": {
         "status": "verified-report-access",
@@ -6032,10 +6096,42 @@
             "declaredCanonical": "https://hvacr.news/",
             "parkingDetected": false,
             "checkedAt": "2026-12-09T05:07:53.769738+00:00"
+          },
+          {
+            "url": "http://www.hvacr.news/",
+            "status": 409,
+            "finalUrl": "http://www.hvacr.news/",
+            "server": "cloudflare",
+            "checkedAt": "2026-12-09T05:33:54.024923+00:00"
+          },
+          {
+            "url": "https://www.hvacr.news/",
+            "status": null,
+            "error": "TLS handshake failure; curl35; no certificate validation bypass",
+            "checkedAt": "2026-12-09T05:33:54.024923+00:00"
           }
-        ]
+        ],
+        "aliasCheck": {
+          "checkedAt": "2026-12-09T05:33:54.024923+00:00",
+          "httpWww": {
+            "url": "http://www.hvacr.news/",
+            "status": 409,
+            "server": "cloudflare"
+          },
+          "httpsWww": {
+            "url": "https://www.hvacr.news/",
+            "status": null,
+            "error": "TLS handshake failure with normal certificate validation; curl35"
+          },
+          "httpApex": {
+            "url": "http://hvacr.news/",
+            "status": 200,
+            "finalUrl": "https://hvacr.news/"
+          },
+          "canonicalApexWorking": true
+        }
       },
-      "ownerAction": "Select this existing verified property within current dashboard slots; the attempted HVACR activation was refused at10/10. No property hidden or plan purchased.",
+      "ownerAction": "Existing site/DNS owner: repair www alias so normal HTTPS works and HTTP/www redirects to https://hvacr.news/; currentHTTPwww409andHTTPSwwwTLSfailure. Preserve working apex, mail and records. Then verify public routing and Google recrawl; no DNS/site change or ValidateFix performed by search role.",
       "evidenceSources": [
         "gsc_wizard.list_sites",
         "gsc_wizard.list_sitemaps / inspect_url where recorded",
