@@ -10,12 +10,13 @@ function publicationCard(parent,r){connectionButton(parent,r);
  if(v){node('small','Direct HTTPS '+(v.https.status??'unknown')+' · '+time(v.https.checkedAt)+' · manual check',parent);
  node('small','Retained article '+v.article.status+' · '+time(v.article.checkedAt),parent);
  node('small','Image response '+(v.article.imageCheck?.status??'unknown')+' · editorial quality requires separate QA',parent);}
- for(const e of r.editorialAudit??[]){node('small','Exact article audit: HTTP'+e.http+' · expected title '+(e.exactTitlePresent?'present':'absent')+' · '+time(e.checkedAt),parent);if(!e.exactTitlePresent||e.http!==200)node('strong','Article identity needs owner repair',parent);}
+ for(const e of r.editorialAudit??[]){const superseded=Date.parse(r.manualPublicationObservation?.verifiedAt)>Date.parse(e.checkedAt);node('small',(superseded?'Historical article audit: HTTP':'Exact article audit: HTTP')+e.http+' · expected title '+(e.exactTitlePresent?'present':'absent')+' · '+time(e.checkedAt),parent);if(!superseded&&(!e.exactTitlePresent||e.http!==200))node('strong','Article identity needs owner repair',parent);}
  const a=r.automationEvidence;
  if(a){node('strong','Publisher: '+a.state,parent);node('small','Latest scheduled run: '+time(a.latestScheduledRun?.at)+' · '+(a.latestScheduledRun?.result??'unknown'),parent);}
 
  const p=r.latestObservedPublication??r.lastPublication;
  if(!p?.url){node('p','Latest published post unknown',parent);node('small','Featured image unavailable · no verified publication receipt',parent);return;}
+ if(p.executionMode==='manual-native-publication'){node('strong','Manual publication · unattended ingestion unverified',parent);node('small','Exact article + blog card checked on desktop and phone; '+p.bodyWords+' substantive body words before FAQ. Other site pages remain unverified.',parent);if(p.pageQualityObservation?.caveat)node('small',p.pageQualityObservation.caveat,parent);}
  const card=node('a',null,parent,'latest-post-card');card.href=p.url;card.target='_blank';card.rel='noopener';card.setAttribute('aria-label','Open latest observed article for '+r.domain+': '+p.title);
  const picture=node('div','Checking actual article image…',card,'latest-post-picture');
  node('strong',p.title??'Last verified published post',card);
@@ -24,7 +25,7 @@ function publicationCard(parent,r){connectionButton(parent,r);
  node('span','Open post & inspect image ↗',card,'latest-post-open');
  node('small','Publication evidence '+time(p.verifiedAt)+(Date.now()-Date.parse(p.verifiedAt)>48*3600000?' · STALE: newer posts not ruled out':''),parent);
  const key=r.domain+'|'+p.url;
- if(!imageCache.has(key))imageCache.set(key,fetch('/api/latest-post-image?site='+encodeURIComponent(r.domain),{cache:'no-store'}).then(x=>{if(!x.ok)throw Error();return x.json();}).catch(()=>({status:'unavailable'})));
+ if(!imageCache.has(key))imageCache.set(key,fetch('/api/latest-post-image?site='+encodeURIComponent(r.domain)+'&article='+encodeURIComponent(p.url),{cache:'no-store'}).then(x=>{if(!x.ok)throw Error();return x.json();}).catch(()=>({status:'unavailable'})));
  imageCache.get(key).then(result=>{
   if(result.pageMetadata)pageEvidence.set(p.url,{...result.pageMetadata,checkedAt:result.checkedAt});if(!picture.isConnected)return;
   if(result.articleUrl!==p.url||!result.imageUrl){picture.textContent='Featured image unavailable / unverified';return;}
