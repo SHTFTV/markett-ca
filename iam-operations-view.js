@@ -8,10 +8,16 @@ export function renderIamOperations(parent,row){
  if(!d){line('p','Current IAM operating evidence unavailable; no role or stock inferred.');return;}
  line('p','150 planned · content ready '+(d.readiness.contentReady??'unknown')+' · images ready '+(d.readiness.imagesReady??'unknown')+' · paired ready '+(d.readiness.pairedReady??'unknown')+' · published '+(d.readiness.published??'unknown')+' · held '+(d.readiness.held??'unknown'));
  line('small','Queue measured '+when(d.readiness.checkedAt)+(d.readiness.stale?' · stale / unverified':'')+'. Planned is not ready.');
- line('p',d.roles.defined+' site roles defined · '+d.roles.currentVerified+' current verified running receipts. Central coordinator is separate.');
- for(const r of d.roles.siteRoles)line('small',r.name+': '+(r.verified?'current execution verified':'execution unverified')+' · execution '+when(r.executionAt)+' · source checked '+when(r.checkedAt));
+ line('p',d.roles.defined+' site roles defined · '+d.roles.currentVerified+' currently observed function outcomes. This is not five running publishers.');
+ for(const r of d.roles.siteRoles)line('small',r.name+': '+(r.status??'unknown')+(r.scheduledVerified?' · native scheduled checker verified':' · native scheduled execution unverified')+' · execution '+when(r.executionAt)+' · source checked '+when(r.checkedAt));
  line('p','Last execution receipt: '+when(d.lastExecution?.at)+' · '+(d.lastExecution?.result??'unknown')+(d.lastExecution?.stale?' · STALE':'')+' · verified posts '+(d.lastExecution?.verifiedPublicationCount??'unknown'));
  line('small','Legacy GitHub publisher paused; successful health wrappers and skipped jobs are not publications. Source observed '+when(d.legacyGithub.checkedAt)+'. Active publisher repair remains with the existing owner.');
  line('p','Hourly target: 60 minutes · warning after 60, stale after 90. Existing monitor reused; future actual publishing and owner alert delivery require receipts.');
+ const a=d.automaticEvidence;
+ line('small','Retained IAM assessment '+when(a?.evaluatedAt)+(a?.stale?' · STALE':'')+' · '+(a?.missingInputs?.join(', ')??'awaiting first actual monitor read'));
+ if(a?.checkerTransport?.proof)line('small','Native checker '+a.checkerTransport.proof.checks.passed+'/'+a.checkerTransport.proof.checks.total+' mechanical checks · trigger '+a.checkerTransport.sourceEvent+' · due publications '+a.checkerTransport.proof.due.length+' · checked '+when(a.checkerTransport.observedAt)+'.');
+ line('small','Checker scope: body header and rendered probes only. Independent full reviewed-body comparison and automatic publication remain unverified.');
+ if(a?.runtime?.times)line('small','Content completed '+when(a.runtime.times.lastContentPreparedAt)+' · image completed '+when(a.runtime.times.lastImageCompletedAt)+' · refill '+when(a.runtime.times.lastRefillAt)+' · next due '+when(a.runtime.times.nextDueAt)+'.');
+ if(a?.runtime?.refill)line('small','Refill batch '+a.runtime.refill.status+' · '+(a.runtime.refill.completedNewPairs??'unknown')+' / '+(a.runtime.refill.targetNewPairs??'unknown')+' NEW pairs. Total ready stock does not establish batch completion.');
  const p=d.lastPublicArticle;if(p)line('small','Latest live article checked '+when(p.verifiedAt)+' · feed-reported publication '+when(p.publishedAt)+' · execution trigger unknown.');
 }
