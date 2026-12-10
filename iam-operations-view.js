@@ -4,8 +4,24 @@ export function renderIamOperations(parent,row){
  const d=row.iamOperations,el=document.createElement('div');el.className='iam-operations-summary';parent.append(el);
  const line=(tag,value)=>{const e=document.createElement(tag);e.textContent=value;el.append(e);};
  const when=v=>v?new Date(v).toLocaleString('en-US',{timeZone:'America/Los_Angeles'})+' Pacific':'unknown';
- line('strong','IAM · hourly publishing readiness');
+ line('strong','IAM publishing');
  if(!d){line('p','Current IAM operating evidence unavailable; no role or stock inferred.');return;}
+ const campaign=d.campaign;
+ if(campaign){
+  const discovery=campaign.discovery;
+  line('p',campaign.written+' campaign articles prepared · one every '+campaign.cadenceMinutes+' minutes · '+campaign.scheduledRemaining+' scheduled slots remaining.');
+  line('small','Schedule verified '+when(campaign.scheduleCheckedAt)+' · next slot '+when(campaign.nextScheduledAt)+' · final slot '+when(campaign.lastScheduledAt)+'.');
+  line('p',discovery.status==='available'?discovery.confirmed+' exact campaign articles appear in both RSS and sitemap.':'Campaign RSS or sitemap is currently unavailable.');
+  if(discovery.delayedSlots?.length)line('small','Due slots missing from discovery after two minutes: '+discovery.delayedSlots.join(', ')+'.');
+  if(discovery.latest){
+   const link=document.createElement('a');
+   link.href=discovery.latest.url;
+   link.textContent='Latest campaign article in both feeds';
+   el.append(link);
+  }
+  line('small','New images for this campaign '+campaign.newImages+' · no refill worker found at the '+when(campaign.replenisher.checkedAt)+' runtime inspection.');
+  line('strong','Standing publisher evidence');
+ }
  line('p','150 planned · content ready '+(d.readiness.contentReady??'unknown')+' · images ready '+(d.readiness.imagesReady??'unknown')+' · paired ready '+(d.readiness.pairedReady??'unknown')+' · published '+(d.readiness.published??'unknown')+' · held '+(d.readiness.held??'unknown'));
  line('small','Queue measured '+when(d.readiness.checkedAt)+(d.readiness.stale?' · stale / unverified':'')+'. Planned is not ready.');
  line('p',d.roles.defined+' site roles defined · '+d.roles.currentVerified+' currently observed function outcomes. This is not five running publishers.');
