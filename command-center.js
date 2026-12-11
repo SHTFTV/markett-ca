@@ -10,7 +10,7 @@ $('refresh').onclick=load;load();
 
 
 const publicationImageCache=new Map();let publicationEvents=[],publicationLimit=24,publicationRefresh;const olderPublicationEvents=new Map();let publicationArchiveCursor=null,archivePagingStarted=false;
-const publicationTime=v=>v&&Number.isFinite(Date.parse(v))?new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'}).format(new Date(v))+' Pacific':'Unknown';
+const publicationTime=v=>/^\d{4}-\d{2}-\d{2}$/.test(v??'')?v+' (reported publication date; exact time unknown)':v&&Number.isFinite(Date.parse(v))?new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'}).format(new Date(v))+' Pacific':'Unknown';
 async function imageFor(event,box,credit){
  const key=event.url+'|'+(event.featuredImageUrl??'')+'|'+Math.floor(Date.now()/300000);
  if(!publicationImageCache.has(key))publicationImageCache.set(key,fetch('/api/latest-post-image?site='+encodeURIComponent(event.site)+'&article='+encodeURIComponent(event.url),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>({status:'unavailable'})));
