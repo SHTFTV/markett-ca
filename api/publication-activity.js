@@ -1,5 +1,15 @@
+import observations from '../verified-publication-observations.json' with {type:'json'};
+import plans from '../publication-plans.json' with {type:'json'};
+import {slotFor} from '../lib/publication-quotas.mjs';
 // Public read-only projection. Fixed public sources; never load private operating records.
 const SOURCES=[
+ {site:'weddings.io',brand:'Weddings.io',url:'https://weddings.io/rss.xml',format:'native-journal-rss-v1'},
+ {site:'industryarmymarketing.com',brand:'Industry Army Marketing',url:'https://www.industryarmymarketing.com/rss.xml',format:'native-journal-rss-v1'},
+ {site:'insurancebrokers.io',brand:'InsuranceBrokers',url:'https://insurancebrokers.io/blog-feed.xml',format:'native-journal-rss-v1'},
+ {site:'abbotsford.io',brand:'Abbotsford',url:'https://abbotsford.io/resources/feed.xml',format:'native-journal-rss-v1'},
+ {site:'gasfitter.ca',brand:'Gasfitter.ca',url:'https://www.gasfitter.ca/feed.xml',format:'native-journal-rss-v1'},
+ {site:'approvedhomeloans.ca',brand:'ApprovedHomeLoans',format:'dated-observation'},
+ {site:'painters.tv',brand:'Painters.tv',format:'dated-observation'},
  {site:'kongtractors.com',brand:'Kong Tractors',url:'https://kongtractors.com/feed.xml',format:'kong-journal-rss-v1'},
  {site:'junkremoval.ltd',brand:'JunkRemoval.ltd',url:'https://junkremoval-ltd.vercel.app/api/alerts/',format:'site-role-alerts-v1'},
  {site:'builders.ltd',brand:'Builders.ltd',url:'https://builders-ltd.vercel.app/api/alerts/',format:'site-role-alerts-v1'},
@@ -43,7 +53,7 @@ export function sanitizeEvent(source,input){
  const receipt={featuredImageUrl:image,featuredImageCredit:publicText(input.featuredImageCredit??input.imageCredit,600),featuredImageType:imageType,featuredImageStatus:input.featuredImageStatus==='verified'&&image?'verified':input.featuredImageStatus==='blocked'?'blocked':'unknown',sotVersion:publicText(String(input.sotVersion??''),40)||null,policyVersion:publicText(String(input.policyVersion??''),40)||null,runTrigger:['schedule','push','workflow_dispatch','user-authorized-manual'].includes(input.runTrigger)?input.runTrigger:'unknown',receiptState:publicText(input.receiptState,100)??'publisher-reported-verification'};
  const mining=source.site==='theminingminute.com'?miningReceipt(input):{};
  const rawId=String(input.id??url??checkedAt).replace(/[\u0000-\u001f]/g,'').slice(0,220),id=rawId.startsWith(source.site+':')?rawId:source.site+':'+rawId;
- return {...receipt,...mining,id,site:source.site,brand:source.brand,title,publishedAt:input.status==='done'?publishedAt:null,verifiedAt:input.status==='done'?verifiedAt:null,checkedAt:checkedAt??verifiedAt,url,status:input.status,cause:publicText(input.cause,400),impact:publicText(input.impact,300),owner:publicText(input.owner,100),nextAction:publicText(input.nextAction,500),blockedSince:timestamp(input.blockedSince),claimedRecoveryAt:timestamp(input.resolvedAt),resolvedAt:null,recoveryVerified:false,sourceUrl:publicUrl(input.sourceUrl),runUrl:source.site==='theminingminute.com'?mining.runUrl:publicUrl(input.runUrl)};
+ return {...receipt,...mining,expectedScheduleSlot:input.status==='done'?slotFor({publishedAt},plans.sites.find(p=>p.site===source.site)):null,campaignId:input.campaignId==='iam150'&&source.site==='industryarmymarketing.com'?'iam150':null,id,site:source.site,brand:source.brand,title,publishedAt:input.status==='done'?publishedAt:null,verifiedAt:input.status==='done'?verifiedAt:null,checkedAt:checkedAt??verifiedAt,url,status:input.status,cause:publicText(input.cause,400),impact:publicText(input.impact,300),owner:publicText(input.owner,100),nextAction:publicText(input.nextAction,500),blockedSince:timestamp(input.blockedSince),claimedRecoveryAt:timestamp(input.resolvedAt),resolvedAt:null,recoveryVerified:false,sourceUrl:publicUrl(input.sourceUrl),runUrl:source.site==='theminingminute.com'?mining.runUrl:publicUrl(input.runUrl)};
 }
 export function kitchenEditorialEvents(source,data){
  if(source.site!=='kitchencabinets.io'||data?.schemaVersion!==1||data.site!==source.site||!Array.isArray(data.posts))return [];
@@ -97,9 +107,31 @@ export async function kongJournal(source,fetcher=fetch){
  }catch{return {site:source.site,brand:source.brand,status:'unavailable',checkedAt,events:[]};}
 }
 
+
+export async function nativeJournal(source,fetcher=fetch){
+ const checkedAt=new Date().toISOString(),events=[];
+ try{
+  const response=await fetcher(source.url,{redirect:'error',signal:AbortSignal.timeout(7000)});if(!response.ok)throw Error();
+  const xml=await response.text();if(xml.length>2097152||!xml.includes('<rss'))throw Error();
+  const value=(item,key)=>(item.match(new RegExp('<'+key+'>([\\s\\S]*?)</'+key+'>'))?.[1]??'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&amp;/g,'&').replace(/&apos;/g,"'").replace(/&quot;/g,'"').trim();
+  const known=new Set(observations.events.filter(e=>Date.now()-Date.parse(e.verifiedAt)<86400000).map(e=>e.url));
+  const items=[...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m=>({title:value(m[1],'title'),url:value(m[1],'link'),date:Date.parse(value(m[1],'pubDate'))})).filter(e=>Number.isFinite(e.date)&&e.date<=Date.now()&&Date.now()-e.date<=172800000&&!known.has(e.url)).sort((a,b)=>b.date-a.date).slice(0,12);
+  await Promise.all(items.map(async e=>{try{
+   const u=new URL(e.url);if(u.protocol!=='https:'||u.hostname.replace(/^www\./,'')!==source.site||u.search||u.hash||u.username||u.password||u.port)return;
+   const p=await fetcher(u.href,{redirect:'error',signal:AbortSignal.timeout(7000)});if(p.status!==200||!p.headers.get('content-type')?.includes('text/html'))return;
+   const html=await p.text();if(html.length>2097152)return;
+   const tags=[...html.matchAll(/<link\b[^>]*>/gi)],canonical=tags.find(m=>/\brel=["']canonical["']/i.test(m[0]))?.[0].match(/\bhref=["']([^"']+)/i)?.[1];
+   const h1=(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]??'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim();
+   if(!canonical||canonical.replace(/\/$/,'')!==u.href.replace(/\/$/,'')||!h1)return;
+   const clean=sanitizeEvent(source,{site:source.site,id:u.href,url:u.href,title:h1,status:'done',publishedAt:new Date(e.date).toISOString(),verifiedAt:checkedAt,receiptState:'independently-live-canonical-feed-verified'});if(clean)events.push(clean);
+  }catch{}}));
+  return {...source,status:'connected',checkedAt,events};
+ }catch{return {...source,status:'unavailable',checkedAt,events:[]};}
+}
+
 export async function activity(fetcher=fetch,{includeArchive=true,limit=500}={}){
- const results=await Promise.all(SOURCES.map(async source=>{if(source.format==='kong-journal-rss-v1')return kongJournal(source,fetcher);try{const data=await json(source,fetcher);const events=source.format==='kitchen-editorial-v1'?kitchenEditorialEvents(source,data):(source.format==='site-role-alerts-v1'?roleAlertInputs(source,data):(Array.isArray(data.events)?data.events:[])).slice(-500).map(x=>sanitizeEvent(source,x)).filter(Boolean);const monitor=miningMonitor(source,data);if(monitor)events.push(monitor);return {site:source.site,brand:source.brand,status:'connected',checkedAt:new Date().toISOString(),events};}catch(e){console.warn('Public publication log',source.site,e.message==='not-connected'?'not-connected':'unavailable');return {site:source.site,brand:source.brand,status:e.message==='not-connected'?'not-connected':'unavailable',checkedAt:new Date().toISOString(),events:[]};}}));
- if(!results.some(s=>s.site==='industryarmymarketing.com'&&s.status==='connected'))results.push(await iamLatest(fetcher));
+ const results=await Promise.all(SOURCES.map(async source=>{if(source.format==='native-journal-rss-v1')return nativeJournal(source,fetcher);if(source.format==='dated-observation')return {...source,status:'dated-observation',checkedAt:observations.checkedAt,events:[]};if(source.format==='kong-journal-rss-v1')return kongJournal(source,fetcher);try{const data=await json(source,fetcher);const events=source.format==='kitchen-editorial-v1'?kitchenEditorialEvents(source,data):(source.format==='site-role-alerts-v1'?roleAlertInputs(source,data):(Array.isArray(data.events)?data.events:[])).slice(-500).map(x=>sanitizeEvent(source,x)).filter(Boolean);const monitor=miningMonitor(source,data);if(monitor)events.push(monitor);return {site:source.site,brand:source.brand,status:'connected',checkedAt:new Date().toISOString(),events};}catch(e){console.warn('Public publication log',source.site,e.message==='not-connected'?'not-connected':'unavailable');return {site:source.site,brand:source.brand,status:e.message==='not-connected'?'not-connected':'unavailable',checkedAt:new Date().toISOString(),events:[]};}}));
+ for(const e of observations.events){const source=SOURCES.find(s=>s.site===e.site),clean=source&&sanitizeEvent(source,e);if(clean)results.push({site:e.site,brand:e.brand,status:'dated-observation',checkedAt:e.verifiedAt,events:[clean]});}
  let archive={connected:false,events:[]};if(includeArchive&&fetcher===fetch){try{archive=await (await import('../lib/publication-receipt-store.mjs')).readPublications({limit});}catch{}}
  const unique=new Map();for(const e of archive.events??[]){const source=SOURCES.find(s=>s.site===e.site);const clean=source&&sanitizeEvent(source,e);if(clean)unique.set(clean.site+'|'+clean.url,clean);}
  for(const source of results)for(const e of source.events){const key=e.status==='done'?e.site+'|'+e.url:e.id;const old=unique.get(key);if(!old||Date.parse(e.verifiedAt??e.checkedAt)>=Date.parse(old.verifiedAt??old.checkedAt))unique.set(key,e);}
