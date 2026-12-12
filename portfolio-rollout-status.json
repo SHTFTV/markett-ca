@@ -6,7 +6,7 @@
       "domain": "theminingminute.com",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-12T01:24:36.136Z",
+      "lastCheckAt": "2026-12-12T15:53:09.134Z",
       "source": {
         "repository": "SHTFTV/theminingminute.com",
         "sourceCommit": "d3341516e57b1b485af5f34204d0699fd150ca02",
@@ -14,24 +14,20 @@
         "requiredRuleVersion": 2
       },
       "probe": {
-        "checkedAt": "2026-12-12T01:24:35.098Z",
+        "checkedAt": "2026-12-12T15:53:08.282Z",
         "sourceUrl": "https://theminingminute.com/publishing-status.json",
-        "status": "items-skipped",
+        "status": "nothing-new",
         "trigger": null,
-        "runUrl": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48909110299",
+        "runUrl": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48992608503",
         "scope": "Actual publisher status only; does not certify any role."
       },
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:36.135Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:09.133Z",
+          "lease": null,
           "blocker": "Canonical role proof incomplete. Automatic publisher has not yet loaded current SOT",
           "producerObservation": {
             "reportedStatus": "attention",
@@ -47,12 +43,12 @@
             "executionProvider": "github-actions",
             "scope": "Producer-reported role observation; shared acceptance and independent provider verification remain required."
           },
-          "lastAttemptAt": "2026-12-12T01:24:36.135Z",
+          "lastAttemptAt": "2026-12-12T15:53:09.133Z",
           "receipt": {
             "check": "role:worker",
             "site": "theminingminute.com",
             "repository": "SHTFTV/theminingminute.com",
-            "sourceCommit": "00df354066592dc066ae5019da750ae6cd93f479",
+            "sourceCommit": "6b26bc3eac5aaca121e4f02053ede70cca2852f6",
             "status": "attention",
             "environment": "production",
             "actorId": "github-actions:mining-publisher.yml:",
@@ -61,12 +57,12 @@
             "loadedHash": "f6fc3d2055834f965f03ddfcf64b049ea15b7d2e8551eb113b5a3923a3715f12",
             "runRef": null,
             "proofRef": "https://theminingminute.com/publishing-status.json",
-            "durableQueueRef": "https://github.com/SHTFTV/theminingminute.com/blob/00df354066592dc066ae5019da750ae6cd93f479/operations/intake-queue.json",
-            "leaseRef": "https://github.com/SHTFTV/theminingminute.com/blob/00df354066592dc066ae5019da750ae6cd93f479/.github/workflows/mining-publisher.yml",
-            "isolationRef": "https://github.com/SHTFTV/theminingminute.com/blob/00df354066592dc066ae5019da750ae6cd93f479/scripts/publish-feeds.py",
+            "durableQueueRef": "https://github.com/SHTFTV/theminingminute.com/blob/6b26bc3eac5aaca121e4f02053ede70cca2852f6/operations/intake-queue.json",
+            "leaseRef": "https://github.com/SHTFTV/theminingminute.com/blob/6b26bc3eac5aaca121e4f02053ede70cca2852f6/.github/workflows/mining-publisher.yml",
+            "isolationRef": "https://github.com/SHTFTV/theminingminute.com/blob/6b26bc3eac5aaca121e4f02053ede70cca2852f6/scripts/publish-feeds.py",
             "failureIsolationRef": null,
-            "boundedRetryRef": "https://github.com/SHTFTV/theminingminute.com/blob/00df354066592dc066ae5019da750ae6cd93f479/scripts/verify-publication.py",
-            "deduplicationRef": "https://github.com/SHTFTV/theminingminute.com/blob/00df354066592dc066ae5019da750ae6cd93f479/operations/publisher-state.json",
+            "boundedRetryRef": "https://github.com/SHTFTV/theminingminute.com/blob/6b26bc3eac5aaca121e4f02053ede70cca2852f6/scripts/verify-publication.py",
+            "deduplicationRef": "https://github.com/SHTFTV/theminingminute.com/blob/6b26bc3eac5aaca121e4f02053ede70cca2852f6/operations/publisher-state.json",
             "writerLeaseRef": null,
             "liveResultRef": null,
             "desktopRenderRef": null,
@@ -87,49 +83,44 @@
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:36.136Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
-          "blocker": "Canonical role proof incomplete. Role heartbeat stale or invalid; expected within20minutes; Role loaded a different SOT version; Role loaded a different SOT hash; Some pages still share a generic preview image; 157 existing source briefs remain below native1600x900; no upscale permitted",
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:09.134Z",
+          "lease": null,
+          "blocker": "Canonical role proof incomplete. Role heartbeat stale or invalid; expected within20minutes; Some pages still share a generic preview image; 3 preview/icon image assets failed live HTTP/MIME/dimension checks; 159 existing source briefs remain below native1600x900; no upscale permitted",
           "producerObservation": {
             "reportedStatus": "attention",
             "ttlMs": 1200000,
-            "observedAt": "2026-12-11T15:46:41.683Z",
-            "runRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48816982287",
+            "observedAt": "2026-12-12T07:56:53.072Z",
+            "runRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48949431561",
             "trigger": "schedule",
-            "loadedRevision": 39,
-            "loadedHash": "07f807a5cfec7ab9f5504d20cee992beac2b66fd5355013960adbcda3a0ef3b5",
+            "loadedRevision": 42,
+            "loadedHash": "f6fc3d2055834f965f03ddfcf64b049ea15b7d2e8551eb113b5a3923a3715f12",
             "issues": [
               "Role heartbeat stale or invalid; expected within20minutes",
-              "Role loaded a different SOT version",
-              "Role loaded a different SOT hash",
               "Some pages still share a generic preview image",
-              "157 existing source briefs remain below native1600x900; no upscale permitted"
+              "3 preview/icon image assets failed live HTTP/MIME/dimension checks",
+              "159 existing source briefs remain below native1600x900; no upscale permitted"
             ],
             "executionProvider": "github-actions",
             "scope": "Producer-reported role observation; shared acceptance and independent provider verification remain required."
           },
-          "lastAttemptAt": "2026-12-12T01:24:36.136Z",
+          "lastAttemptAt": "2026-12-12T15:53:09.134Z",
           "receipt": {
             "check": "role:visual-checker",
             "site": "theminingminute.com",
             "repository": "SHTFTV/theminingminute.com",
-            "sourceCommit": "00df354066592dc066ae5019da750ae6cd93f479",
+            "sourceCommit": "6b26bc3eac5aaca121e4f02053ede70cca2852f6",
             "status": "attention",
             "environment": "production",
-            "observedAt": "2026-12-11T15:46:41.683Z",
-            "actorId": "github-actions:mining-visual.yml:48816982287",
+            "observedAt": "2026-12-12T07:56:53.072Z",
+            "actorId": "github-actions:mining-visual.yml:48949431561",
             "executionProvider": "github-actions",
             "schedulerIdentity": "mining-visual.yml",
             "trigger": "schedule",
             "loadedHash": "f6fc3d2055834f965f03ddfcf64b049ea15b7d2e8551eb113b5a3923a3715f12",
-            "runRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48816982287",
-            "proofRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48816982287/job/150095197432",
+            "runRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48949431561",
+            "proofRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48949431561/job/150552861896",
             "durableQueueRef": null,
             "leaseRef": null,
             "isolationRef": null,
@@ -156,9 +147,13 @@
               "https://theminingminute.com/apply",
               "https://theminingminute.com/editorial/",
               "https://theminingminute.com/categories/critical-minerals/",
-              "https://theminingminute.com/categories/gold/",
-              "https://theminingminute.com/categories/uranium-energy-minerals/",
+              "https://theminingminute.com/categories/uranium/",
               "https://theminingminute.com/categories/copper/",
+              "https://theminingminute.com/categories/gold/",
+              "https://theminingminute.com/categories/industrial-and-agricultural-minerals/",
+              "https://theminingminute.com/categories/iron-ore-and-steelmaking/",
+              "https://theminingminute.com/categories/base-metals/",
+              "https://theminingminute.com/categories/uranium-energy-minerals/",
               "https://theminingminute.com/categories/lithium-and-other-battery-minerals/",
               "https://theminingminute.com/categories/exploration/",
               "https://theminingminute.com/categories/silver/",
@@ -168,15 +163,26 @@
               "https://theminingminute.com/categories/precious-metals/",
               "https://theminingminute.com/categories/rare-earths-and-other-critical-minerals/",
               "https://theminingminute.com/categories/mine-development/",
-              "https://theminingminute.com/categories/iron-ore-and-steelmaking/",
-              "https://theminingminute.com/categories/base-metals/",
-              "https://theminingminute.com/categories/industrial-and-agricultural-minerals/",
               "https://theminingminute.com/categories/industrial-agricultural-minerals/",
               "https://theminingminute.com/categories/lead-and-other-base-heavy-metals/",
               "https://theminingminute.com/categories/recycling-urban-mining/",
               "https://theminingminute.com/categories/titanium/",
               "https://theminingminute.com/categories/iron-ore-steelmaking/",
               "https://theminingminute.com/categories/newsroom/",
+              "https://theminingminute.com/article/minute-critical-minerals-2026-12-11-glencore-koniambo-smsp-stake",
+              "https://theminingminute.com/article/minute-uranium-2026-12-11-nexgen-patterson-east-rk-26-294",
+              "https://theminingminute.com/article/minute-copper-2026-12-11-codelco-smelter-cash-loss-estimate",
+              "https://theminingminute.com/article/minute-critical-minerals-2026-12-11-primary-hydrogen-wicheeda-north-first-drilling",
+              "https://theminingminute.com/article/minute-gold-2026-12-11-aquitaine-limousin-ipo",
+              "https://theminingminute.com/article/minute-industrial-and-agricultural-minerals-2026-12-11-nutrien-questions-jansen-ramp",
+              "https://theminingminute.com/article/minute-iron-ore-and-steelmaking-2026-12-11-fortescue-panda-bond",
+              "https://theminingminute.com/article/minute-critical-minerals-2026-12-11-canada-critical-minerals-partnerships",
+              "https://theminingminute.com/article/minute-critical-minerals-2026-12-11-deep-sea-minerals-noaa-application",
+              "https://theminingminute.com/article/minute-gold-2026-12-11-gold-rebounds-weekly-loss",
+              "https://theminingminute.com/article/minute-copper-2026-12-11-escondida-october-output",
+              "https://theminingminute.com/article/minute-base-metals-2026-12-11-lme-aluminium-lending",
+              "https://theminingminute.com/article/minute-copper-2026-12-11-codelco-el-teniente-safety-charges",
+              "https://theminingminute.com/article/minute-iron-ore-and-steelmaking-2026-12-11-whyalla-preferred-bidder",
               "https://theminingminute.com/article/usgs-nevada-airborne-survey-lithium",
               "https://theminingminute.com/article/minute-gold-2026-12-07-be6b33cfa9",
               "https://theminingminute.com/article/minute-uranium-energy-minerals-2026-12-10-13bafe8d0a",
@@ -334,22 +340,7 @@
               "https://theminingminute.com/article/minute-copper-2026-12-07-kodiak-mpd",
               "https://theminingminute.com/article/minute-silver-2026-12-07-pan-american-sales",
               "https://theminingminute.com/article/minute-gold-2026-12-07-douta-fid",
-              "https://theminingminute.com/article/minute-copper-2026-12-07-e161a6d4ee",
-              "https://theminingminute.com/article/minute-iron-ore-and-steelmaking-2026-12-07-b0b282625b",
-              "https://theminingminute.com/article/minute-gold-2026-12-07-2aa8d43647",
-              "https://theminingminute.com/article/minute-gold-2026-12-07-6d02a1c047",
-              "https://theminingminute.com/article/minute-critical-minerals-2026-12-07-89eb9bea4b",
-              "https://theminingminute.com/article/minute-critical-minerals-2026-12-07-945e1fa8ad",
-              "https://theminingminute.com/article/grid-metals-makwa-ore-fault-permit-2026",
-              "https://theminingminute.com/article/new-found-gold-queensway-revised-pea-filing-2026",
-              "https://theminingminute.com/article/endeavour-kawsara-main-first-indicated-gold-2026",
-              "https://theminingminute.com/article/spartan-eagle-drilling-complete-2026",
-              "https://theminingminute.com/article/sitka-gold-83m-financing-anglogold-2026",
-              "https://theminingminute.com/article/santacruz-southern-silver-arrangement-2026",
-              "https://theminingminute.com/article/minute-copper-2026-12-02-4a60691165",
-              "https://theminingminute.com/article/minute-copper-2026-12-03-70b5a5ae0b",
-              "https://theminingminute.com/article/minute-copper-2026-12-04-ddaa2ea413",
-              "https://theminingminute.com/article/minute-gold-2026-12-04-fa5e9df515"
+              "https://theminingminute.com/article/minute-copper-2026-12-07-e161a6d4ee"
             ],
             "holds": [],
             "unresolvedFailures": []
@@ -357,20 +348,16 @@
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:36.136Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:09.134Z",
+          "lease": null,
           "blocker": "Canonical role proof incomplete. Role heartbeat stale or invalid; expected within20minutes; Role loaded a different SOT version; Role loaded a different SOT hash; Latest role workflow failure; older success cannot clear it",
           "producerObservation": {
             "reportedStatus": "attention",
             "ttlMs": 1200000,
-            "observedAt": "2026-12-11T16:11:05Z",
-            "runRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48821828173",
+            "observedAt": "2026-12-12T07:18:58Z",
+            "runRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48946164902",
             "trigger": null,
             "loadedRevision": null,
             "loadedHash": null,
@@ -383,20 +370,20 @@
             "executionProvider": "github-actions",
             "scope": "Producer-reported role observation; shared acceptance and independent provider verification remain required."
           },
-          "lastAttemptAt": "2026-12-12T01:24:36.136Z",
+          "lastAttemptAt": "2026-12-12T15:53:09.134Z",
           "receipt": {
             "check": "role:supervisor",
             "site": "theminingminute.com",
             "repository": "SHTFTV/theminingminute.com",
-            "sourceCommit": "00df354066592dc066ae5019da750ae6cd93f479",
+            "sourceCommit": "6b26bc3eac5aaca121e4f02053ede70cca2852f6",
             "status": "attention",
             "environment": "production",
-            "observedAt": "2026-12-11T16:11:05Z",
+            "observedAt": "2026-12-12T07:18:58Z",
             "executionProvider": "github-actions",
             "schedulerIdentity": "mining-health.yml",
             "loadedHash": "f6fc3d2055834f965f03ddfcf64b049ea15b7d2e8551eb113b5a3923a3715f12",
-            "runRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48821828173",
-            "proofRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48821828173",
+            "runRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48946164902",
+            "proofRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48946164902",
             "durableQueueRef": null,
             "leaseRef": null,
             "isolationRef": null,
@@ -424,19 +411,15 @@
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:36.136Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:09.134Z",
+          "lease": null,
           "blocker": "Canonical role proof incomplete. publisher heartbeat stale or missing; publisher loaded a different or unknown SOT; publisher has not verified its actual run; supervisor heartbeat stale or missing; supervisor loaded a different or unknown SOT; supervisor has not verified its actual run; Actual external-watchdog alert delivery remains pending; Actual external-watchdog alert delivery unverified",
           "producerObservation": {
             "reportedStatus": "attention",
             "ttlMs": 1200000,
-            "observedAt": "2026-12-12T00:55:02.530Z",
+            "observedAt": "2026-12-12T15:35:02.508Z",
             "runRef": null,
             "trigger": "managed-scheduler",
             "loadedRevision": 42,
@@ -454,15 +437,15 @@
             "executionProvider": "github-actions",
             "scope": "Producer-reported role observation; shared acceptance and independent provider verification remain required."
           },
-          "lastAttemptAt": "2026-12-12T01:24:36.136Z",
+          "lastAttemptAt": "2026-12-12T15:53:09.134Z",
           "receipt": {
             "check": "role:independent-watchdog",
             "site": "theminingminute.com",
             "repository": "SHTFTV/theminingminute.com",
-            "sourceCommit": "00df354066592dc066ae5019da750ae6cd93f479",
+            "sourceCommit": "6b26bc3eac5aaca121e4f02053ede70cca2852f6",
             "status": "attention",
             "environment": "production",
-            "observedAt": "2026-12-12T00:55:02.530Z",
+            "observedAt": "2026-12-12T15:35:02.508Z",
             "actorId": "mining-independent-vercel-watchdog",
             "executionProvider": "vercel-functions",
             "schedulerIdentity": "Vercel Cron: /api/role-watchdog",
@@ -482,7 +465,7 @@
             "phoneRenderRef": null,
             "checkedWorkerRunRef": null,
             "failureDetectionRef": null,
-            "checkedSupervisorRunRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48821828173",
+            "checkedSupervisorRunRef": "https://github.com/SHTFTV/theminingminute.com/actions/runs/48946164902",
             "failureInjectionRef": null,
             "recoveryRef": null,
             "ownerDeliveryRef": null,
@@ -497,13 +480,20 @@
         }
       ],
       "connectionRegistryRef": "https://github.com/SHTFTV/markett-ca/blob/main/docs/rollout/connection-registry.json",
-      "owner": "01a1c680-2f17-7af3-9b2e-ed457934d13e"
+      "owner": "01a1c680-2f17-7af3-9b2e-ed457934d13e",
+      "ownerDelivery": {
+        "status": "unverified",
+        "observedAt": "2026-12-12T15:53:09.132Z",
+        "previousDeliveryRef": null,
+        "ownerReadVerified": false,
+        "reason": "Current source/reader observation unavailable; previous delivery cannot establish current delivery."
+      }
     },
     {
       "domain": "loveourlistings.com",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-12T01:24:37.950Z",
+      "lastCheckAt": "2026-12-12T15:53:10.866Z",
       "source": {
         "repository": "SHTFTV/loveourlistings.com",
         "sourceCommit": "729c9805240ba7a51f274d7d0e9ba50ebca8e8fd",
@@ -511,44 +501,40 @@
         "requiredRuleVersion": 2
       },
       "probe": {
-        "checkedAt": "2026-12-12T01:24:36.329Z",
+        "checkedAt": "2026-12-12T15:53:09.350Z",
         "sourceUrl": "https://www.loveourlistings.com/publishing-status.json",
-        "status": "no-eligible-content",
-        "trigger": "workflow_dispatch",
+        "status": "published-and-verified-with-blockers",
+        "trigger": null,
         "runUrl": null,
         "scope": "Actual publisher status only; does not certify any role."
       },
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:37.950Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
-          "blocker": "Canonical role proof incomplete. Editorial correction: Editorial correction original evidence changed; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback; Reviewed property source outside current lookback",
-          "lastAttemptAt": "2026-12-12T01:24:37.950Z",
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:10.865Z",
+          "lease": null,
+          "blocker": "Canonical role proof incomplete. HTTP Error 401: Unauthorized",
+          "lastAttemptAt": "2026-12-12T15:53:10.865Z",
           "receipt": {
             "check": "role:worker",
             "site": "loveourlistings.com",
             "repository": "SHTFTV/loveourlistings.com",
-            "sourceCommit": "d321832875e7a31a5eb927352d752c8afbca8586",
+            "sourceCommit": "40b4dad1d1844e53ea496fb7ed121633a673c6a3",
             "status": "failed",
             "environment": "production",
-            "observedAt": "2026-12-11T15:53:42.587113+00:00",
+            "observedAt": "2026-12-12T15:15:59.044142+00:00",
             "actorId": "loveourlistings-publisher-workflow",
             "executionProvider": "GitHub Actions",
             "schedulerIdentity": ".github/workflows/property-publisher.yml",
-            "trigger": "managed-scheduler",
+            "trigger": "push",
             "loadedHash": "4f5379b26246c5e267d7d1228fcf7ca8a0e678a97405c3e2a8e8d892a2f2fb3b",
-            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48818486066",
-            "proofRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48818486066",
+            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48990282846",
+            "proofRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48990282846",
             "durableQueueRef": "https://github.com/SHTFTV/loveourlistings.com/blob/main/operations/publisher-state.json",
             "leaseRef": "https://github.com/SHTFTV/loveourlistings.com/blob/main/.github/workflows/property-publisher.yml",
-            "isolationRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48818486066",
+            "isolationRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48990282846",
             "failureIsolationRef": null,
             "boundedRetryRef": "https://github.com/SHTFTV/loveourlistings.com/blob/main/operations/site-sop.json",
             "deduplicationRef": "https://github.com/SHTFTV/loveourlistings.com/blob/main/operations/prior-posts.json",
@@ -572,21 +558,14 @@
           "producerObservation": {
             "reportedStatus": "failed",
             "ttlMs": 1200000,
-            "observedAt": "2026-12-11T15:53:42.587113+00:00",
-            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48818486066",
-            "trigger": "workflow_dispatch",
+            "observedAt": "2026-12-12T15:15:59.044142+00:00",
+            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48990282846",
+            "trigger": "push",
             "loadedRevision": 13,
             "loadedHash": "4f5379b26246c5e267d7d1228fcf7ca8a0e678a97405c3e2a8e8d892a2f2fb3b",
-            "sourceCommit": "d321832875e7a31a5eb927352d752c8afbca8586",
+            "sourceCommit": "40b4dad1d1844e53ea496fb7ed121633a673c6a3",
             "issues": [
-              "Editorial correction: Editorial correction original evidence changed",
-              "Reviewed property source outside current lookback",
-              "Reviewed property source outside current lookback",
-              "Reviewed property source outside current lookback",
-              "Reviewed property source outside current lookback",
-              "Reviewed property source outside current lookback",
-              "Reviewed property source outside current lookback",
-              "Reviewed property source outside current lookback"
+              "HTTP Error 401: Unauthorized"
             ],
             "executionProvider": "GitHub Actions",
             "scope": "Producer-reported actual role result; failed/held/stale/source-mismatched evidence stays red."
@@ -594,31 +573,27 @@
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:37.950Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:10.865Z",
+          "lease": null,
           "blocker": "Canonical role proof incomplete. published-archive/we-love-beach-properties-2026-11-24-fa9163f778: native-below1600x900; published-archive/we-love-penthouses-2026-11-18-4317cc04a6: nonstandard1600x900-output",
-          "lastAttemptAt": "2026-12-12T01:24:37.950Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.865Z",
           "receipt": {
             "check": "role:visual-checker",
             "site": "loveourlistings.com",
             "repository": "SHTFTV/loveourlistings.com",
-            "sourceCommit": "d321832875e7a31a5eb927352d752c8afbca8586",
+            "sourceCommit": "90d10e6df4052561170fa89411738c5910ebf98f",
             "status": "failed",
             "environment": "production",
-            "observedAt": "2026-12-11T15:46:24.557Z",
+            "observedAt": "2026-12-12T15:00:15.463Z",
             "actorId": "loveourlistings-visual-workflow",
             "executionProvider": "GitHub Actions",
             "schedulerIdentity": ".github/workflows/role-visual.yml",
             "trigger": "managed-scheduler",
             "loadedHash": "4f5379b26246c5e267d7d1228fcf7ca8a0e678a97405c3e2a8e8d892a2f2fb3b",
-            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48817140731",
-            "proofRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48817140731/artifacts/16540132552",
+            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48988644088",
+            "proofRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48988644088/artifacts/16622802825",
             "durableQueueRef": null,
             "leaseRef": null,
             "isolationRef": null,
@@ -627,8 +602,8 @@
             "deduplicationRef": null,
             "writerLeaseRef": null,
             "liveResultRef": null,
-            "desktopRenderRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48817140731/artifacts/16539736749",
-            "phoneRenderRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48817140731/artifacts/16539736749",
+            "desktopRenderRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48988644088/artifacts/16622343793",
+            "phoneRenderRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48988644088/artifacts/16622343793",
             "checkedWorkerRunRef": null,
             "failureDetectionRef": null,
             "checkedSupervisorRunRef": null,
@@ -638,9 +613,9 @@
             "synthetic": false,
             "loadedRevision": 13,
             "pageUrls": [
+              "https://www.loveourlistings.com/journal/",
               "https://www.loveourlistings.com/",
-              "https://www.loveourlistings.com/journal/we-love-waterfront-2026-12-10-5cd68aad3b/",
-              "https://www.loveourlistings.com/journal/"
+              "https://www.loveourlistings.com/journal/we-love-waterfront-2026-12-10-5cd68aad3b/"
             ],
             "holds": [],
             "unresolvedFailures": []
@@ -648,12 +623,12 @@
           "producerObservation": {
             "reportedStatus": "failed",
             "ttlMs": 1200000,
-            "observedAt": "2026-12-11T15:46:24.557Z",
-            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48817140731/artifacts/16540132552",
+            "observedAt": "2026-12-12T15:00:15.463Z",
+            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48988644088/artifacts/16622802825",
             "trigger": "workflow_dispatch",
             "loadedRevision": 13,
             "loadedHash": "4f5379b26246c5e267d7d1228fcf7ca8a0e678a97405c3e2a8e8d892a2f2fb3b",
-            "sourceCommit": "d321832875e7a31a5eb927352d752c8afbca8586",
+            "sourceCommit": "90d10e6df4052561170fa89411738c5910ebf98f",
             "issues": [
               "published-archive/we-love-beach-properties-2026-11-24-fa9163f778: native-below1600x900",
               "published-archive/we-love-penthouses-2026-11-18-4317cc04a6: nonstandard1600x900-output"
@@ -664,31 +639,27 @@
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:37.950Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
-          "blocker": "Canonical role proof incomplete. publisher-item-check-valves-held; intake-continues; some-source-feeds-failed; visual-check-failed-stale-or-missing",
-          "lastAttemptAt": "2026-12-12T01:24:37.950Z",
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:10.866Z",
+          "lease": null,
+          "blocker": "Canonical role proof incomplete. publisher-unattended-proof-missing; publisher-runtime-or-publication-fault; required-API-access-failed-or-unmatched; verified-publication-older-than-two-hours-inspect-intake-and-queue; publisher-source-collection-never-executed; visual-check-failed-stale-or-missing",
+          "lastAttemptAt": "2026-12-12T15:53:10.866Z",
           "receipt": {
             "check": "role:supervisor",
             "site": "loveourlistings.com",
             "repository": "SHTFTV/loveourlistings.com",
-            "sourceCommit": "d321832875e7a31a5eb927352d752c8afbca8586",
+            "sourceCommit": "90d10e6df4052561170fa89411738c5910ebf98f",
             "status": "failed",
             "environment": "production",
-            "observedAt": "2026-12-11T15:52:47.379444+00:00",
+            "observedAt": "2026-12-12T14:59:50.679753+00:00",
             "actorId": "loveourlistings-supervisor-workflow",
             "executionProvider": "GitHub Actions",
             "schedulerIdentity": ".github/workflows/role-supervisor.yml",
             "trigger": "managed-scheduler",
             "loadedHash": "4f5379b26246c5e267d7d1228fcf7ca8a0e678a97405c3e2a8e8d892a2f2fb3b",
-            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48818505811",
-            "proofRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48818505811/artifacts/16538354184",
+            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48988647639",
+            "proofRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48988647639/artifacts/16622945537",
             "durableQueueRef": null,
             "leaseRef": null,
             "isolationRef": null,
@@ -699,14 +670,14 @@
             "liveResultRef": null,
             "desktopRenderRef": null,
             "phoneRenderRef": null,
-            "checkedWorkerRunRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48816807383",
+            "checkedWorkerRunRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48952090169",
             "failureDetectionRef": null,
             "checkedSupervisorRunRef": null,
             "failureInjectionRef": null,
             "recoveryRef": null,
             "ownerDeliveryRef": null,
             "synthetic": false,
-            "actualSourceApiDeploymentPublicationChecks": true,
+            "actualSourceApiDeploymentPublicationChecks": false,
             "loadedRevision": 13,
             "pageUrls": [],
             "holds": [],
@@ -715,15 +686,18 @@
           "producerObservation": {
             "reportedStatus": "failed",
             "ttlMs": 1200000,
-            "observedAt": "2026-12-11T15:52:47.379444+00:00",
-            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48818505811/artifacts/16538354184",
-            "trigger": "workflow_run",
+            "observedAt": "2026-12-12T14:59:50.679753+00:00",
+            "runRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48988647639/artifacts/16622945537",
+            "trigger": "workflow_dispatch",
             "loadedRevision": 13,
             "loadedHash": "4f5379b26246c5e267d7d1228fcf7ca8a0e678a97405c3e2a8e8d892a2f2fb3b",
-            "sourceCommit": "d321832875e7a31a5eb927352d752c8afbca8586",
+            "sourceCommit": "90d10e6df4052561170fa89411738c5910ebf98f",
             "issues": [
-              "publisher-item-check-valves-held; intake-continues",
-              "some-source-feeds-failed",
+              "publisher-unattended-proof-missing",
+              "publisher-runtime-or-publication-fault",
+              "required-API-access-failed-or-unmatched",
+              "verified-publication-older-than-two-hours-inspect-intake-and-queue",
+              "publisher-source-collection-never-executed",
               "visual-check-failed-stale-or-missing"
             ],
             "executionProvider": "GitHub Actions",
@@ -732,24 +706,20 @@
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:37.950Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
-          "blocker": "Canonical role proof incomplete. publisher-silent-stale-or-missing; supervisor-silent-stale-or-missing; supervisor-reports-unresolved-failures; actual-owner-alert-delivery-unverified",
-          "lastAttemptAt": "2026-12-12T01:24:37.950Z",
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:10.866Z",
+          "lease": null,
+          "blocker": "Canonical role proof incomplete. supervisor-silent-stale-or-missing; supervisor-reports-unresolved-failures; actual-owner-alert-delivery-unverified",
+          "lastAttemptAt": "2026-12-12T15:53:10.866Z",
           "receipt": {
             "check": "role:independent-watchdog",
             "site": "loveourlistings.com",
             "repository": "SHTFTV/loveourlistings.com",
-            "sourceCommit": "db62578439e2cacba684667d16f74d5d43c63f0f",
+            "sourceCommit": "2189cf450196ae9730443d0f839bcefeb7507657",
             "status": "failed",
             "environment": "production",
-            "observedAt": "2026-12-11T15:45:37.300Z",
+            "observedAt": "2026-12-12T15:15:37.339Z",
             "actorId": "loveourlistings-independent-vercel-watchdog",
             "executionProvider": "Vercel Functions / Cron",
             "schedulerIdentity": "Vercel Cron Jobs: /api/role-watchdog",
@@ -769,9 +739,9 @@
             "phoneRenderRef": null,
             "checkedWorkerRunRef": null,
             "failureDetectionRef": null,
-            "checkedSupervisorRunRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48810218796",
+            "checkedSupervisorRunRef": "https://github.com/SHTFTV/loveourlistings.com/actions/runs/48988647639",
             "failureInjectionRef": "https://vercel.com/colins-projects-208e3ca1/loveourlistings-com/logs",
-            "recoveryRef": null,
+            "recoveryRef": "https://vercel.com/colins-projects-208e3ca1/loveourlistings-com/logs",
             "ownerDeliveryRef": null,
             "synthetic": false,
             "workerAndSupervisorSilentDetection": true,
@@ -783,14 +753,13 @@
           "producerObservation": {
             "reportedStatus": "failed",
             "ttlMs": 1200000,
-            "observedAt": "2026-12-11T15:45:37.300Z",
+            "observedAt": "2026-12-12T15:15:37.339Z",
             "runRef": "https://vercel.com/colins-projects-208e3ca1/loveourlistings-com/logs",
             "trigger": "managed-scheduler",
             "loadedRevision": 13,
             "loadedHash": "4f5379b26246c5e267d7d1228fcf7ca8a0e678a97405c3e2a8e8d892a2f2fb3b",
-            "sourceCommit": "db62578439e2cacba684667d16f74d5d43c63f0f",
+            "sourceCommit": "2189cf450196ae9730443d0f839bcefeb7507657",
             "issues": [
-              "publisher-silent-stale-or-missing",
               "supervisor-silent-stale-or-missing",
               "supervisor-reports-unresolved-failures",
               "actual-owner-alert-delivery-unverified"
@@ -801,13 +770,47 @@
         }
       ],
       "connectionRegistryRef": "https://github.com/SHTFTV/markett-ca/blob/main/docs/rollout/connection-registry.json",
-      "owner": "01a1cd58-b22d-79a1-9ae3-f01cc892ea5a"
+      "owner": "01a1cd58-b22d-79a1-9ae3-f01cc892ea5a",
+      "ownerDelivery": {
+        "status": "unverified",
+        "route": "authorized-command-center-pull-reader",
+        "observedAt": "2026-12-12T15:53:10.864Z",
+        "deliveryRef": null,
+        "incidentId": "loveourlistings.com:four-roles:937f1e26ba098d2c3e20313d",
+        "probeRunId": "fbce7e13-a084-42d7-9ff3-7b7f30adfc8f",
+        "expectedIds": [
+          "loveourlistings.com:role-alert:watchdog:loveourlistings.com:four-roles:937f1e26ba098d2c3e20313d",
+          "loveourlistings.com:role-canary:fbce7e13-a084-42d7-9ff3-7b7f30adfc8f"
+        ],
+        "deliveredIds": [
+          "loveourlistings.com:role-alert:watchdog:loveourlistings.com:four-roles:937f1e26ba098d2c3e20313d",
+          "loveourlistings.com:role-canary:fbce7e13-a084-42d7-9ff3-7b7f30adfc8f"
+        ],
+        "matchedEvents": [
+          {
+            "id": "loveourlistings.com:role-alert:watchdog:loveourlistings.com:four-roles:937f1e26ba098d2c3e20313d",
+            "status": "failed",
+            "runUrl": "https://vercel.com/colins-projects-208e3ca1/loveourlistings-com/logs",
+            "title": "Watchdog: supervisor-silent-stale-or-missing; supervisor-reports-unresolved-failures; actual-owner-alert-delivery-unverified",
+            "sourceAt": "2026-12-12T15:15:37.339Z"
+          },
+          {
+            "id": "loveourlistings.com:role-canary:fbce7e13-a084-42d7-9ff3-7b7f30adfc8f",
+            "status": "failed",
+            "runUrl": "https://vercel.com/colins-projects-208e3ca1/loveourlistings-com/logs",
+            "title": "Monitoring canary: controlled heartbeat silence detected and restored; test only, publisher continues",
+            "sourceAt": "2026-12-12T15:15:37.339Z"
+          }
+        ],
+        "ownerReadVerified": false,
+        "scope": "Actual normalized source alerts matched in the authorized Command Center reader; no owner-read or push-channel assertion."
+      }
     },
     {
       "domain": "weddings.io",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-12T01:24:37.960Z",
+      "lastCheckAt": "2026-12-12T15:53:10.875Z",
       "source": {
         "repository": "SHTFTV/weddings.io",
         "sourceCommit": "4f05989261b0f07c6659ba9aafe353a1e62e0e83",
@@ -818,58 +821,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:37.960Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:10.875Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-12T01:24:37.960Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.875Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:37.960Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:10.875Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-12T01:24:37.960Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.875Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:37.960Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:10.875Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-12T01:24:37.960Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.875Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 72,
-          "nextAttemptAt": "2026-12-12T07:24:37.960Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 73,
+          "nextAttemptAt": "2026-12-12T21:53:10.875Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-12T01:24:37.960Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.875Z",
           "receipt": null
         }
       ],
@@ -8031,7 +8018,7 @@
       "domain": "mortgagebrokerage.io",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.195Z",
+      "lastCheckAt": "2026-12-12T15:53:10.878Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -8042,58 +8029,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.195Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.878Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.195Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.878Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.195Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.878Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.195Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.878Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.195Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.878Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.195Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.878Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.195Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.878Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.195Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.878Z",
           "receipt": null
         }
       ],
@@ -8104,7 +8075,7 @@
       "domain": "mover.ltd",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.198Z",
+      "lastCheckAt": "2026-12-12T15:53:10.881Z",
       "source": {
         "repository": "SHTFTV/mover-ltd",
         "sourceCommit": "405f077e8b9518aeb9d852cce32b974a5bdc4012",
@@ -8115,58 +8086,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.198Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.881Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.198Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.881Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.198Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.881Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.198Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.881Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.198Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.881Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.198Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.881Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.198Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.881Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.198Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.881Z",
           "receipt": null
         }
       ],
@@ -8177,7 +8132,7 @@
       "domain": "movers.io",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.202Z",
+      "lastCheckAt": "2026-12-12T15:53:10.884Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -8188,58 +8143,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.202Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.884Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.202Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.884Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.202Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.884Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.202Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.884Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.202Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.884Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.202Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.884Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.202Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.884Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.202Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.884Z",
           "receipt": null
         }
       ],
@@ -8250,7 +8189,7 @@
       "domain": "mwc.ltd",
       "registryKind": "registrar-account-listed",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.206Z",
+      "lastCheckAt": "2026-12-12T15:53:10.887Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -8261,58 +8200,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.206Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.887Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.206Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.887Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.206Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.887Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.206Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.887Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.206Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.887Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.206Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.887Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.206Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.887Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.206Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.887Z",
           "receipt": null
         }
       ],
@@ -8323,7 +8246,7 @@
       "domain": "naturalgasgenerators.ca",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.209Z",
+      "lastCheckAt": "2026-12-12T15:53:10.892Z",
       "source": {
         "repository": "SHTFTV/naturalgasgenerators.ca",
         "sourceCommit": "bb0a4cfef737f1477aef4b01db9909f6a0e2023b",
@@ -8334,58 +8257,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.209Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.891Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.209Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.891Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.209Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.892Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.209Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.892Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.209Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.892Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.209Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.892Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.209Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.892Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.209Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.892Z",
           "receipt": null
         }
       ],
@@ -8396,7 +8303,7 @@
       "domain": "naturopaths.io",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.212Z",
+      "lastCheckAt": "2026-12-12T15:53:10.895Z",
       "source": {
         "repository": "SHTFTV/naturopaths.io",
         "sourceCommit": "f93b54b281329024b4688e388fac4502a9710b64",
@@ -8407,58 +8314,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.212Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.894Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.212Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.894Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.212Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.895Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.212Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.895Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.212Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.895Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.212Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.895Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.212Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.895Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.212Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.895Z",
           "receipt": null
         }
       ],
@@ -8469,7 +8360,7 @@
       "domain": "optometrists.ltd",
       "registryKind": "registrar-account-listed",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.216Z",
+      "lastCheckAt": "2026-12-12T15:53:10.898Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -8480,58 +8371,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.216Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.898Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.216Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.898Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.216Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.898Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.216Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.898Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.216Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.898Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.216Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.898Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.216Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.898Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.216Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.898Z",
           "receipt": null
         }
       ],
@@ -8542,7 +8417,7 @@
       "domain": "painters.tv",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.219Z",
+      "lastCheckAt": "2026-12-12T15:53:10.901Z",
       "source": {
         "repository": "SHTFTV/painters-tv",
         "sourceCommit": "27f1fc04242539a5bdadc3de033f2384c7dd8382",
@@ -8553,58 +8428,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.219Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.901Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.219Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.901Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.219Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.901Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.219Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.901Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.219Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.901Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.219Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.901Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.219Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.901Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.219Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.901Z",
           "receipt": null
         }
       ],
@@ -8615,7 +8474,7 @@
       "domain": "parents.ltd",
       "registryKind": "operating-site",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.222Z",
+      "lastCheckAt": "2026-12-12T15:53:10.904Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -8626,58 +8485,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.222Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.904Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.222Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.904Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.222Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.904Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.222Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.904Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.222Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.904Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.222Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.904Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.222Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.904Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.222Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.904Z",
           "receipt": null
         }
       ],
@@ -8688,7 +8531,7 @@
       "domain": "physiotherapist.io",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.225Z",
+      "lastCheckAt": "2026-12-12T15:53:10.907Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -8699,58 +8542,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.225Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.907Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.225Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.907Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.225Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.907Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.225Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.907Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.225Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.907Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.225Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.907Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.225Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.907Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.225Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.907Z",
           "receipt": null
         }
       ],
@@ -8761,7 +8588,7 @@
       "domain": "physiotherapists.io",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.229Z",
+      "lastCheckAt": "2026-12-12T15:53:10.910Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -8772,58 +8599,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.229Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.910Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.229Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.910Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.229Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.910Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.229Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.910Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.229Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.910Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.229Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.910Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.229Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.910Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.229Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.910Z",
           "receipt": null
         }
       ],
@@ -8834,7 +8645,7 @@
       "domain": "pitchdeck.tv",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.232Z",
+      "lastCheckAt": "2026-12-12T15:53:10.913Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -8845,58 +8656,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.232Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.913Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.232Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.913Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.232Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.913Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.232Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.913Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.232Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.913Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.232Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.913Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.232Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.913Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T02:12:16.232Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.913Z",
           "receipt": null
         }
       ],
@@ -8907,7 +8702,7 @@
       "domain": "plow.ltd",
       "registryKind": "registrar-account-listed",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T02:12:16.235Z",
+      "lastCheckAt": "2026-12-12T15:53:10.917Z",
       "source": {
         "repository": "SHTFTV/plowwow.com",
         "sourceCommit": "3a276bbeed5725a1c23578b463144a81446e495a",
@@ -8918,58 +8713,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.235Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.917Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.235Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.917Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.235Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.917Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.235Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.917Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.235Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.917Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.235Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.917Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T08:12:16.235Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.917Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T02:12:16.235Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.917Z",
           "receipt": null
         }
       ],
@@ -8980,7 +8759,7 @@
       "domain": "plow.news",
       "registryKind": "operating-site",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.330Z",
+      "lastCheckAt": "2026-12-12T15:53:10.920Z",
       "source": {
         "repository": "SHTFTV/plow-news",
         "sourceCommit": "ce990876f846466f33a2d8c2a092e724cea1be7f",
@@ -8991,58 +8770,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.330Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.920Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.330Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.920Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.330Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.920Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.330Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.920Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.330Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.920Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.330Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.920Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.330Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.920Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.330Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.920Z",
           "receipt": null
         }
       ],
@@ -9053,7 +8816,7 @@
       "domain": "plowinstallations.ca",
       "registryKind": "registrar-account-listed",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.333Z",
+      "lastCheckAt": "2026-12-12T15:53:10.923Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -9064,58 +8827,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.333Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.923Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.333Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.923Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.333Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.923Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.333Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.923Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.333Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.923Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.333Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.923Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.333Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.923Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.333Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.923Z",
           "receipt": null
         }
       ],
@@ -9126,7 +8873,7 @@
       "domain": "plowinstallations.com",
       "registryKind": "registrar-account-listed",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.337Z",
+      "lastCheckAt": "2026-12-12T15:53:10.926Z",
       "source": {
         "repository": "SHTFTV/plowinstallations.com",
         "sourceCommit": "d22b0bb34f4ec3c02369975927c3492148cca0a0",
@@ -9137,58 +8884,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.337Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.926Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.337Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.926Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.337Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.926Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.337Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.926Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.337Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.926Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.337Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.926Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.337Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.926Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.337Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.926Z",
           "receipt": null
         }
       ],
@@ -9199,7 +8930,7 @@
       "domain": "plowwow.ca",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.340Z",
+      "lastCheckAt": "2026-12-12T15:53:10.929Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -9210,58 +8941,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.340Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.929Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.340Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.929Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.340Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.929Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.340Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.929Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.340Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.929Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.340Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.929Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.340Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.929Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.340Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.929Z",
           "receipt": null
         }
       ],
@@ -9272,7 +8987,7 @@
       "domain": "plowwow.com",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.345Z",
+      "lastCheckAt": "2026-12-12T15:53:10.932Z",
       "source": {
         "repository": "SHTFTV/plowwow.com",
         "sourceCommit": "6c4a231e63055e8958c1e40c996feaffa9d4478b",
@@ -9283,58 +8998,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.345Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.932Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.345Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.932Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.345Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.932Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.345Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.932Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.345Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.932Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.345Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.932Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.345Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.932Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.345Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.932Z",
           "receipt": null
         }
       ],
@@ -9345,7 +9044,7 @@
       "domain": "plumbers.ltd",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.349Z",
+      "lastCheckAt": "2026-12-12T15:53:10.935Z",
       "source": {
         "repository": "SHTFTV/plumbers-ltd",
         "sourceCommit": "48313d508483eca202de65b4256d9009e1e6efc6",
@@ -9356,58 +9055,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.349Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.935Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.349Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.935Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.349Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.935Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.349Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.935Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.349Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.935Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.349Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.935Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.349Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.935Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.349Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.935Z",
           "receipt": null
         }
       ],
@@ -9418,7 +9101,7 @@
       "domain": "plumbingdrainage.ca",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.353Z",
+      "lastCheckAt": "2026-12-12T15:53:10.938Z",
       "source": {
         "repository": "SHTFTV/plumbingdrainage.ca",
         "sourceCommit": "434dc9082d616333a6a0c7770472a6713a5edded",
@@ -9429,58 +9112,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.353Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.938Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.353Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.938Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.353Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.938Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.353Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.938Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.353Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.938Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.353Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.938Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.353Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.938Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.353Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.938Z",
           "receipt": null
         }
       ],
@@ -9491,7 +9158,7 @@
       "domain": "prefabulous.co",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.356Z",
+      "lastCheckAt": "2026-12-12T15:53:10.941Z",
       "source": {
         "repository": "SHTFTV/siteground-migrations",
         "sourceCommit": "f9e502d9eb9242d76780c2d4038eac399b98a52d",
@@ -9502,58 +9169,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.356Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.941Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.356Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.941Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.356Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.941Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.356Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.941Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.356Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.941Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.356Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.941Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.356Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.941Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.356Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.941Z",
           "receipt": null
         }
       ],
@@ -9564,7 +9215,7 @@
       "domain": "prefabulousbuildings.com",
       "registryKind": "registrar-account-listed",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.360Z",
+      "lastCheckAt": "2026-12-12T15:53:10.944Z",
       "source": {
         "repository": "SHTFTV/siteground-migrations",
         "sourceCommit": "f9e502d9eb9242d76780c2d4038eac399b98a52d",
@@ -9575,58 +9226,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.360Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.944Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.360Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.944Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.360Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.944Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.360Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.944Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.360Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.944Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.360Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.944Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.360Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.944Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.360Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.944Z",
           "receipt": null
         }
       ],
@@ -9637,7 +9272,7 @@
       "domain": "pressrelease.ltd",
       "registryKind": "operating-site",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.364Z",
+      "lastCheckAt": "2026-12-12T15:53:10.947Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -9648,58 +9283,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.364Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.947Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.364Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.947Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.364Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.947Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.364Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.947Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.364Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.947Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.364Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.947Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.364Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.947Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.364Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.947Z",
           "receipt": null
         }
       ],
@@ -9710,7 +9329,7 @@
       "domain": "processofdeliberation.com",
       "registryKind": "registrar-account-listed",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.367Z",
+      "lastCheckAt": "2026-12-12T15:53:10.950Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -9721,58 +9340,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.367Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.950Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.367Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.950Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.367Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.950Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.367Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.950Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.367Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.950Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.367Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.950Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.367Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.950Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.367Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.950Z",
           "receipt": null
         }
       ],
@@ -9783,7 +9386,7 @@
       "domain": "promows.com",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.371Z",
+      "lastCheckAt": "2026-12-12T15:53:10.954Z",
       "source": {
         "repository": "SHTFTV/promows.com",
         "sourceCommit": "8d9de6706e5d8880b81bebcc308519bf7ddf7777",
@@ -9794,58 +9397,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.371Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.954Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual worker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.371Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.954Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.371Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.954Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual visual-checker execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.371Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.954Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.371Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.954Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual supervisor execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.371Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.954Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.371Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.954Z",
+          "lease": null,
           "blocker": "Existing site owner must connect actual independent-watchdog execution adapter; no replacement publisher or activation attempted.",
-          "lastAttemptAt": "2026-12-08T13:17:19.371Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.954Z",
           "receipt": null
         }
       ],
@@ -9856,7 +9443,7 @@
       "domain": "promptagent.ca",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.375Z",
+      "lastCheckAt": "2026-12-12T15:53:10.956Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -9867,58 +9454,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.375Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.956Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.375Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.956Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.375Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.956Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.375Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.956Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.375Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.956Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.375Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.956Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.375Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.956Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.375Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.956Z",
           "receipt": null
         }
       ],
@@ -9929,7 +9500,7 @@
       "domain": "promptagents.ca",
       "registryKind": "historical-inventory",
       "firstSeenAt": "2026-11-12T05:47:43.869Z",
-      "lastCheckAt": "2026-12-08T13:17:19.379Z",
+      "lastCheckAt": "2026-12-12T15:53:10.959Z",
       "source": {
         "repository": null,
         "sourceCommit": null,
@@ -9940,58 +9511,42 @@
       "roles": [
         {
           "role": "worker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.379Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.959Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.379Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.959Z",
           "receipt": null
         },
         {
           "role": "visual-checker",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.379Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.959Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.379Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.959Z",
           "receipt": null
         },
         {
           "role": "supervisor",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.379Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.959Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.379Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.959Z",
           "receipt": null
         },
         {
           "role": "independent-watchdog",
-          "status": "running",
-          "attempts": 18,
-          "nextAttemptAt": "2026-12-08T19:17:19.379Z",
-          "lease": {
-            "runId": "48994087206",
-            "claimedAt": "2026-12-12T15:53:06.707Z",
-            "expiresAt": "2026-12-12T16:03:06.707Z"
-          },
+          "status": "blocked",
+          "attempts": 19,
+          "nextAttemptAt": "2026-12-12T21:53:10.959Z",
+          "lease": null,
           "blocker": "Recover canonical site SOT/source, required integrations and sole runtime owner; registry ownership is not a built site.",
-          "lastAttemptAt": "2026-12-08T13:17:19.379Z",
+          "lastAttemptAt": "2026-12-12T15:53:10.959Z",
           "receipt": null
         }
       ],
@@ -12857,9 +12412,10 @@
     "trigger": "schedule",
     "sourceCommit": "243123655f20360da4ca1fe00ab7d31fd09d966f",
     "startedAt": "2026-12-12T15:53:02.152Z",
-    "completedAt": null,
-    "status": "running",
-    "scope": "Portfolio management and evidence adapters; never a replacement site publisher or a fifth site role."
+    "completedAt": "2026-12-12T15:53:10.972Z",
+    "status": "completed-with-evidence-gaps",
+    "scope": "Portfolio management and evidence adapters; never a replacement site publisher or a fifth site role.",
+    "processedSites": 30
   },
   "summary": {
     "inventory": 205,
