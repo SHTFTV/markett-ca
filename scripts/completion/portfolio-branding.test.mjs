@@ -1,4 +1,6 @@
 import test from 'node:test';
+import {inspectIamCredits} from './inspect-iam-credits.mjs';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read = path => readFileSync(new URL('../../docs/' + path, import.meta.url), 'utf8');
@@ -41,4 +43,28 @@ test('the custom-domain register resolves to existing site records and the commo
     assert.equal(new URL(homepage).hostname.replace(/^www\./, ''), domain);
     assert.ok(site.references.some(r => r.url.endsWith('/docs/portfolio-branding.md')), domain);
   }
+});
+
+test('rendered credit checks distinguish visible links from hidden duplicates and other links', () => {
+  const item = (href, relList, width = 50, innerText = 'Industry Army Marketing') => {
+    const {protocol, hostname} = new URL(href);
+    return {href, protocol, hostname, innerText, relList, closest: () => ({}),
+      parentElement: {innerText: 'Powered by ' + innerText},
+      getBoundingClientRect: () => ({width, height: 12})};
+  };
+  const inspect = links => runInNewContext('(' + inspectIamCredits.toString() + ')()', {
+    URL, document: {querySelectorAll: () => links},
+    getComputedStyle: () => ({visibility: 'visible', display: 'inline'})
+  });
+  const good = item(policy.footer.href, ['noopener','nofollow']);
+  const promo = item(policy.footer.href + 'contact?campaign=sample', ['sponsored'], 80, 'Advertise with us');
+  const pass = inspect([good, item(policy.footer.href, [], 0), promo]);
+  assert.equal(pass.issues.length, 0);
+  assert.equal(pass.otherLinks.length, 1);
+  assert.equal(pass.otherLinks[0].hasQuery, true);
+  assert.equal(pass.otherLinks[0].destination, policy.footer.href + 'contact');
+  assert.equal(inspect([]).issues.length, 1);
+  assert.equal(inspect([good,good]).issues.length, 1);
+  assert.equal(inspect([item('https://industryarmy.com/', [])]).issues.length, 2);
+  assert.equal(inspect([item(policy.footer.href, ['noreferrer'])]).issues.length, 1);
 });
