@@ -2,7 +2,15 @@
 
 Every new site starts with the [shared IAM guidelines](../portfolio-branding.md#iam-site-guidelines) and [site contract template](../completion/contract.template.json), even if its domain has no folder here yet. Each site keeps its own publisher, authors, factual evidence, approved relationships and operating rules. The [integration guide](../operations/SITE-INTEGRATION.md) explains how to carry those requirements into a build.
 
-## December 14, 2026 footer release
+## Coverage for existing and future sites
+
+The [custom-domain register](portfolio-coverage.json) links each site to its own source of truth. The December 14 inventory includes 124 custom-domain projects, 33 projects with Vercel addresses only and one temporary hostname. Count a site once even when it answers on both the apex and www. Use the shared standard alongside older site-specific records, including ListingAgents.ca. Preserve existing editorial requirements and legal attribution.
+
+When a domain joins the portfolio, list **all** Vercel project pages for the team, resolve redirects and check the production hostname. Match it to the deployed branch or source bundle. Add the site record and update the register and its census. Copy the shared guidelines reference and give the site real sample routes. Keep archive, diagnostic and duplicate projects out of the count of public domains. Record a missing deployment explicitly.
+
+For a release, check the source template and the emitted HTML, then verify the visible credit and its link attributes after the page loads. Test independently generated guides and contributor pages as well. For file deployments, keep the entire approved source manifest, the output directory and the project's existing build steps, including any image and card generation. Carry the IAM check into the next bundle. A successful build and a public-domain check are separate outcomes.
+
+## December 14, 2026 initial eight-site release
 
 Each of the 25 linked pages rendered exactly one visible IAM footer link to `https://www.industryarmymarketing.com/` with `rel="nofollow"`. None of these pages had a robots or Googlebot meta tag applying `nofollow` to the whole page. The source links identify the production revisions used for this check. These results cover the listed pages only. They do not certify other URLs, indexing, site-wide operational status or automated adoption of the policy.
 

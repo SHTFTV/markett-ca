@@ -27,3 +27,18 @@ test('each reviewed site points back to the shared rule and lists its templates'
     assert.ok(record.requirements.templateReview && record.requirements.sampleRoutes.includes('/'), site);
   }
 });
+
+test('the custom-domain register resolves to existing site records and the common policy', () => {
+  const coverage = JSON.parse(read('sites/portfolio-coverage.json'));
+  assert.equal(coverage.guidelines.url, policy.source);
+  const {projects, vercelOnly, temporaryHostname, customDomain} = coverage.census;
+  assert.equal(projects, vercelOnly + temporaryHostname + customDomain);
+  assert.equal(coverage.sites.length, customDomain);
+  assert.equal(new Set(coverage.sites.map(s => s.domain)).size, customDomain);
+  for (const {domain, homepage, record} of coverage.sites) {
+    const site = JSON.parse(read('sites/' + record));
+    assert.equal(site.site, domain);
+    assert.equal(new URL(homepage).hostname.replace(/^www\./, ''), domain);
+    assert.ok(site.references.some(r => r.url.endsWith('/docs/portfolio-branding.md')), domain);
+  }
+});
