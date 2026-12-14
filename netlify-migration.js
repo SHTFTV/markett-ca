@@ -56,7 +56,7 @@ async function showMigration() {
       const route=make('td',tr,labels[r.group]);
       route.className=r.group==='pending'?'ops-yellow':'';
       const target=make('td',tr);
-      if(r.check?.status===200) link(target,(r.group==='pending'?'Copy':'Live domain')+' · HTTP 200 ↗',r.check.host);
+      if(r.check?.status===200) link(target,(r.group==='pending'?'Copy':r.group==='standalone'?'Archive':'Live domain')+' · HTTP 200 ↗',r.check.host);
       else target.textContent=r.check?.status?'Recheck HTTP '+r.check.status:'Unverified';
       const state=make('td',tr,r.disabledAt?'Disabled':r.legacy||'Retained');
       if(r.disabledAt) {state.title=when(r.disabledAt)+' Pacific'; state.className='ops-green';}
