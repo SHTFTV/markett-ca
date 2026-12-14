@@ -1,5 +1,7 @@
 # Site-owner integration and Command Center evidence
 
+For each new site, start with the [IAM site guidelines](../portfolio-branding.md#iam-site-guidelines) and keep the `portfolioGuidelines` defaults in the [build contract template](../completion/contract.template.json). Record the reviewed version in the site SOT along with its own publisher, contributor and template details. Apply the same rules to updates and check [site notes](../sites/) for site-specific coverage.
+
 The canonical complete-site standard is [Portfolio definition of DONE v2](../completion/OPERATING-STANDARD.md). Start there, then use `docs/completion/contract.template.json`, `contract.schema.json`, `evidence.schema.json` and `site-package.template.json`. Do not create another standard, bot or timer. LawyersAdvice.co and every other new build use the same standard with their own sourced audience, editorial angle and approved SOT.
 
 The executable authority is `lib/operational-completion.mjs`. `lib/site-job-standard.mjs` loads the latest approved SOT on each real job and retains its exact version/hash. Bind its store to the existing site's durable store; call its guards inside the existing sole-writer lease/commit boundary. Adopt `lib/site-build-gate.mjs` before substantial dependent work. `lib/page-quality-standard.mjs` and `lib/four-role-evidence.mjs` enforce source/media/page quality and the four independent roles. A template or local test is not adoption.

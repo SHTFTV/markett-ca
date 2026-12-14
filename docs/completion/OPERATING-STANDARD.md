@@ -18,6 +18,8 @@ Company-original release imagery where appropriate, otherwise original clearly l
 
 ## Site-owner consumption
 
+Every new build and template update uses the [IAM site guidelines](../portfolio-branding.md#iam-site-guidelines). Carry the shared policy reference and reviewed revision into the site SOT. Apply the footer and advertising link rules, client attribution, local evidence, publisher identity and release checks to each applicable template. [Site notes](../sites/) supplement the defaults. Keep a site's own approved operating rules and actual runtime proof separate.
+
 Start from `docs/completion/contract.template.json` and the two JSON schemas in this directory. Vendor the validator pinned to a reviewed canonical MarkEtt commit into existing build/report entrypoints; record that pin in the site's SOT. Keep the actual site's SOT canonical in its own repo. `node scripts/completion/report.mjs records.json output-directory --require-complete` is the release/completion gate; it exits nonzero for incomplete records. A partial frontend deployment may continue if already authorized, but its report must retain `operationally_complete:false`. No artifact or test automatically authorizes publisher activation.
 
 Canonical API reporting uses this same evaluator on every request, so receipts expire without a new deployment. Missing contracts across the known registry are explicitly incomplete. The scheduled existing portfolio audit also emits a matrix artifact; its successful HTTP task never upgrades site completion. Build/CI tests cover positive evidence and realistic missing-worker/forms/alerts, stale/manual-only runs, unknown indexing, missing applicability, wrong-site/revision receipts, missing rendered proof and failure-isolation evidence.
