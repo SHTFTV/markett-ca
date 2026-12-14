@@ -1,4 +1,22 @@
-# Sequential search verification runtime
+# Google Search Console account monitor
+
+The existing search-verification workflow runs a read-only Google account pass before the sequential Google and Bing job. Each run reads the account inventory once. A new property appears automatically on the next successful read. No dashboard subscription or desktop session is required. The workflow requests a run every 15 minutes. Check the actual run time and the last successful Google inventory separately.
+
+## Connect the Google account
+
+1. Enable the [Search Console API](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com) on the Google Cloud project that owns the OAuth client.
+2. Use that client to authorize the Google account that can see the portfolio. Request offline access with only `https://www.googleapis.com/auth/webmasters.readonly`. Use an existing renewable grant where available. An expiring test grant will need renewal.
+3. In [repository Actions secrets](https://github.com/SHTFTV/markett-ca/settings/secrets/actions), set `SEARCH_GOOGLE_CLIENT_ID`, `SEARCH_GOOGLE_CLIENT_SECRET` and `SEARCH_GOOGLE_REFRESH_TOKEN` for that same client. Keep these out of messages, source files and workflow output.
+4. Run [search-verification](https://github.com/SHTFTV/markett-ca/actions/workflows/search-verification.yml) on main or wait for the next scheduled run. Open [Command Centre](https://markett-ca.vercel.app/command) and check the account monitor's successful timestamp and count. A green workflow alone only proves the worker ran. Confirm the next scheduled run also succeeds.
+
+## Monitoring and disclosure
+
+The worker distinguishes property access, exact HTTPS coverage, sitemap processing and indexing. It counts properties separately from normalized web hosts. A URL prefix with a different scheme, path or host cannot prove root coverage. The worker reads sitemap reports for accessible web properties with four concurrent reads and an 85-second budget. An interruption rotates the next start. The Treatments.tv hold excludes site requests. Platform properties are counted separately. An inventory failure retains the last dated snapshot. Evidence over 24 hours old is marked stale. The dashboard retains legacy evidence for indexing and Bing.
+
+The public state branch contains portfolio root statuses and aggregate counts. Folder names, unlisted domain names, raw sitemap URLs, OAuth material, search queries and user identities are excluded from the new checkpoint. The monitor does not add sites, submit sitemaps, write DNS or enable onboarding. The worker and the dashboard can be tested with `node --test scripts/search-worker/*.test.mjs`.
+
+## Existing sequential queue and watchdog
+
 
 Existing GitHub Actions runs one named site per invocation every 15 minutes. Separate watchdog workflow runs at minutes 7/22/37/52. Provider schedules are best effort; configured due times are not proof of dispatch. Push bootstrap runs and schedule events must be reported separately.
 

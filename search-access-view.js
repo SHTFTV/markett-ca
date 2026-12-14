@@ -1,6 +1,85 @@
-const host=document.getElementById('search-access-health');
-const add=(tag,text,parent=host)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
-const time=v=>v?new Date(v).toLocaleString('en-US',{timeZone:'America/Los_Angeles'})+' Pacific':'No verified successful check recorded';
-function render(s){host.replaceChildren();const c=s.connector;add('h2','Search access · GSC Wizard');const status=add('strong','● '+(c.status==='blocked-subscription'?'ACCESS BLOCKED — subscription required':c.status==='connected-paid'?'STARTER ACTIVE — connector read succeeded':c.status));status.style.color=c.status==='connected-paid'?'#8fe3ae':'#ff939b';add('p',c.detail);add('p','Last connector attempt: '+time(c.checkedAt)+' · '+(c.stale?'STALE observation':'recent observation')+' · '+c.source);add('p','Last successful connector check: '+time(c.lastSuccessfulCheckAt));add('p',(c.errorCode?'Code: '+c.errorCode+' / '+c.reason+'. ':'')+c.nextAction);if(c.propertyInventory)add('p','Read-only inventory: '+c.propertyInventory.listedProperties+' listed property records; '+c.propertyInventory.activatedFlags+' activated flags. These flags are not confirmed quota usage or distinct canonical domains.');const a=add('a','Open subscription / payment settings ↗');a.href=c.subscriptionUrl;a.target='_blank';a.rel='noopener';add('p','Cloud provider checks: '+c.cloudProviderCheck.status+'. '+c.cloudProviderCheck.nextAction);add('p','Last durable cloud evidence audit: '+time(s.cloudEvidenceAudit?.audit?.auditedAt)+'. This audits retained evidence; providerChecked remains false.');add('p','Independent alert delivery: '+c.alertDelivery.status+'. No delivered alert is claimed.');const plan=s.monitoringPlan;if(plan){add('h3','Starter monitoring selection · fifteen requested');add('p','Starter active. Ten requested sites are selected: five importing into included storage and five using live API. PlowWow replaces Metalwork. All fifteen requested sites fit the included capacity when eligible. Verified limits: 5 storage + 10 live API properties; stored properties stay visible without using an API slot. Five requested sites still need ownership/account onboarding.');add('p','Selected: '+plan.confirmedDomains.join(' · '));add('p',plan.propertyPreference);for(const item of plan.sites)add('p',item.name+' · '+item.state+(item.reportReadVerified?' · actual report read succeeded':''));add('p',plan.nextAction);}add('h3','Google ownership, sitemaps and indexing are separate');add('p',s.google.note+' Last direct-provider check: '+time(s.google.checkedAt)+' · '+(s.google.stale?'STALE':'dated evidence; refresh required for current verification')+'.');const evidence=add('details','');add('summary','Per-site verification, sitemap and indexing details',evidence);const label=add('label','Find a site ',evidence),input=add('input','',label);input.type='search';input.placeholder='Domain name';input.style.cssText='width:100%;padding:12px;font-size:16px;box-sizing:border-box';const list=add('div','',evidence);function rows(){list.replaceChildren();const filtered=s.google.rows.filter(r=>r.domain.includes(input.value.trim().toLowerCase()));add('p',filtered.length+' sites in this dated direct-provider evidence; this is not a GSC Wizard property count.',list);for(const r of filtered){const d=add('details','',list),summary=add('summary',r.domain+' · '+r.ownership,d);summary.style.cssText='padding:10px;cursor:pointer';add('p','Monitoring: '+r.monitoringStatus+'. Ownership: '+r.ownership+'. Sitemap: '+r.sitemap.status+'. Indexing: '+r.indexing.status+'. Indexed pages: '+(r.indexing.indexedPages??'unknown')+'. Not indexed: '+(r.indexing.notIndexedPages??'unknown')+'.',d);add('p',r.ownership==='verified-canonical'?'Next: refresh sitemap and indexing reports; ownership is retained dated evidence.':'Next: inspect the exact production hostname in Google Search Console; connector access failure is a separate issue.',d);const link=add('a','Inspect Google property ↗',d);link.href=r.googleUrl;link.target='_blank';link.rel='noopener';}}input.oninput=rows;rows();}
-async function refresh(){try{const r=await fetch('/api/search-access',{cache:'no-store'});if(!r.ok)throw Error();render(await r.json());}catch{host.replaceChildren();add('h2','Search access · status unavailable');add('p','The status reader failed. Google ownership and indexing remain unknown; no zero counts or healthy status inferred.');}}
-refresh();setInterval(refresh,60000);
+const host = document.getElementById('search-access-health');
+const add = (tag, text, parent=host)=>{
+  const el=document.createElement(tag);
+  el.textContent=text;
+  parent.append(el);
+  return el;
+};
+const time = v=>v?new Date(v).toLocaleString('en-US',{timeZone:'America/Los_Angeles'})+' Pacific':'No successful read yet';
+let last, query='', expanded=false;
+function render(s) {
+  const key=JSON.stringify(s);
+  if(last===key) return;
+  const focused=host.contains(document.activeElement);
+  host.replaceChildren();
+  add('h2','Google Search Console');
+  const messages={
+    blocked:s.reason==='credentials-missing'?'Connect the Google account in the worker’s GitHub Actions secrets.':
+      'Google access needs attention. Check the connection and account permissions.',
+    unavailable:'The account checkpoint is unavailable.',
+    stale:'The last account read is over 24 hours old.',
+    waiting:'Waiting for the first scheduled Google check.',
+    partial:'Property list refreshed. Some sitemap checks are incomplete.',
+    ok:'Property and sitemap checks completed.'
+  };
+  const state=add('strong',messages[s.status] || messages.unavailable);
+  state.style.color=s.status==='ok'?'#8fe3ae':'#ffcb83';
+  if(s.attemptedAt) add('p','Last attempt · '+time(s.attemptedAt)+(s.reason?' · '+s.reason:''));
+  if(s.temporary) add('p','A temporary access token is in use. Connect a renewable grant to keep monitoring.');
+  add('p','Last successful Google inventory · '+time(s.checkedAt));
+  const link=add('a','Open Google Search Console');
+  link.href='https://search.google.com/search-console';
+  link.target='_blank';link.rel='noopener';
+  if(!s.counts){last=key;return;}
+  const c=s.counts;
+  if(!s.fresh) add('p','Historical results below. Current status is unknown.');
+  add('h3',c.totalProperties+' properties · '+c.uniqueDomains+' web domains');
+  add('p',c.readableProperties+' readable · '+(c.totalProperties-c.readableProperties)+' without read access');
+  if (s.changes) {
+    const d=s.changes;
+    add('p','Since '+time(d.since)+' · net property change '+d.propertyDelta+
+      ' · portfolio roots gaining access '+d.gained+' · losing access '+d.lost);
+  }
+  add('p',c.sitemapRead+' of '+c.sitemapEligible+' eligible sitemap reports read · '+c.sitemapFailures+' failed · '+c.sitemapDeferred+' deferred');
+  add('p',c.processed+' with a processed sitemap · '+c.withSitemapErrors+' with errors · '+c.withWarnings+' with warnings · '+c.pending+' pending · '+c.noSitemap+' with none submitted');
+  add('p',c.heldProperties+' on hold · '+c.platformProperties+' platform properties. '+c.aggregateOnly+' properties appear only in totals. Sitemap reports do not measure indexed pages.');
+  const detail=add('details','');
+  const summary=add('summary','Check a portfolio domain',detail);
+  summary.style.cursor='pointer';
+  detail.open=expanded;
+  detail.ontoggle=()=>{expanded=detail.open;};
+  const input=add('input','',detail);
+  input.type='search';input.placeholder='Filter domains';input.setAttribute('aria-label','Filter Search Console domains');
+  input.style.cssText='width:100%;padding:12px;font-size:16px;box-sizing:border-box;margin-top:12px';
+  input.value=query;
+  const list=add('div','',detail);
+  function rows() {
+    list.replaceChildren();
+    const sites=s.sites.filter(r=>r.domain.includes(query.trim().toLowerCase()));
+    add('p',sites.length+' portfolio domains',list);
+    for(const r of sites) {
+      add('strong',r.domain,list);
+      if(!r.properties.length && !r.otherPrefixes) add('p','No match in this account',list);
+      if(r.otherPrefixes) add('p',r.otherPrefixes+' narrower prefixes in account totals',list);
+      for(const p of r.properties) {
+        const line=add('p',p.property+' · '+(p.readable?'Readable':'Access needed'),list);
+        line.style.overflowWrap='anywhere';
+        if(p.error) add('span',' · Sitemap check '+p.error,line);
+        if(p.sitemap) add('span',' · '+(p.error?'Prior report · ':'')+p.sitemap.status+' · '+time(p.sitemap.checkedAt),line);
+      }
+    }
+  }
+  input.oninput=()=>{query=input.value;rows();};
+  rows();
+  if(focused && expanded) input.focus();
+  last=key;
+}
+async function refresh(){
+  try {
+    const r=await fetch('/api/search-access',{cache:'no-store'});
+    if(!r.ok) throw Error();
+    render(await r.json());
+  } catch {render({status:'unavailable'});}
+}
+refresh();
+setInterval(refresh,60000);
