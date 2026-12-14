@@ -62,6 +62,14 @@ async function showMigration() {
       if(r.disabledAt) {state.title=when(r.disabledAt)+' Pacific'; state.className='ops-green';}
       const action=make('td',tr,r.next);
       action.style.minWidth='260px';
+      if(r.webDNS) {
+        const details=make('details',action);
+        make('summary',details,r.webDNS.manager+' DNS targets');
+        for(const ip of r.webDNS.apexA) make('div',details,'@  A  '+ip);
+        const cname=make('div',details,'www  CNAME  '+r.webDNS.wwwCname);
+        cname.style.overflowWrap='anywhere';
+        make('small',details,'Routing checked '+when(r.dnsCheckedAt)+' Pacific');
+      }
     }
     if(!shown.length)make('td',make('tr',body),'No matching projects').colSpan=5;
   }
