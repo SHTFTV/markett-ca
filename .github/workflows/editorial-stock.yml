@@ -1,0 +1,57 @@
+name: Editorial stock check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/editorial-stock.yml', 'lib/pulse-sites.json']
+  schedule:
+    - cron: '33 */4 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: editorial-stock
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check published stock records
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, concurrent.futures
+          sources = {
+              'eyespyr.com': ('https://www.eyespyr.com/api/journal/status', 'queued'),
+              'videographers.io': ('https://videographers.io/publishing-status.json', 'remainingReserveGuides'),
+              'painters.tv': ('https://painters.tv/editorial-stock.json', 'ready'),
+              'weddings.io': ('https://weddings.io/editorial-stock.json', 'ready'),
+          }
+          roster = {row['domain'] for row in json.load(open('lib/pulse-sites.json'))['sites']}
+          def read(domain):
+              url, key = sources[domain]
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as response:
+                      body = json.loads(response.read(65536))
+                  if key != 'queued' and body.get('site') != domain:
+                      return domain, None
+                  count = body[key]
+                  if type(count) is not int or count < 0:
+                      return domain, None
+                  return domain, count
+              except Exception:
+                  return domain, None
+          failed = False
+          with concurrent.futures.ThreadPoolExecutor(4) as pool, open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
+              print('### Unpublished inventory\nSite | Count | Status\n---|---:|---',file=report)
+              for domain, count in pool.map(read, sources):
+                  status = 'Unreadable' if count is None else 'Empty' if not count else 'Low' if count <= 7 else 'Above warning level'
+                  print(domain, count if count is not None else '?', status, sep=' | ',file=report)
+                  if count is None or count <= 7:
+                      failed = True
+                      action = 'Check stock connection' if count is None else f'{count} left. Refill to 30'
+                      print(f'::error::{domain} — {action}')
+              print('\nNo automated count available for ' + ', '.join(sorted(roster - sources.keys())),file=report)
+          raise SystemExit(int(failed))
+          PY
