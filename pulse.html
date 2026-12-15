@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Post Pulse · MarkEtt command centre</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1015;--card:#121a22;--line:#24313d;--text:#e8eef3;--muted:#9fb0be;--green:#3ddc84;--yellow:#ffcc4d;--red:#ff5c6c;--grey:#7d8b97}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:18px 20px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:24px}a{color:#8cc8ff}
+.meta{color:var(--muted);font-size:13px}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;padding:0 20px 14px}
+.tot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tot strong{display:block;font-size:28px}.tot span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tot.green strong{color:var(--green)}.tot.yellow strong{color:var(--yellow)}.tot.red strong{color:var(--red)}.tot.grey strong{color:var(--grey)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px 12px;align-items:center}
+.bar input,.bar select,.bar button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+.bar button{cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--bg)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.dot.green{background:var(--green);box-shadow:0 0 8px var(--green)}.dot.yellow{background:var(--yellow);box-shadow:0 0 8px var(--yellow)}
+.dot.red{background:var(--red);box-shadow:0 0 10px var(--red);animation:pulse 1.2s infinite}.dot.grey{background:var(--grey)}
+@keyframes pulse{50%{opacity:.35}}
+.site{font-weight:700}.small{color:var(--muted);font-size:12px}
+.age.red{color:var(--red);font-weight:700}.age.yellow{color:var(--yellow);font-weight:700}.age.green{color:var(--green)}
+.problems{color:#ffb3ba;font-size:13px}
+.new{background:#1d3b2a;border-radius:6px;padding:1px 6px;color:var(--green);font-size:12px;margin-left:6px}
+.wrap{overflow-x:auto;padding:0 8px 30px}
+#feed{padding:0 20px 10px;color:var(--muted);font-size:13px;max-height:120px;overflow:auto}
+#feed div{padding:2px 0}#feed b{color:var(--text)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Post Pulse</h1><div class="meta">Live check of every watched site's real posts. Green = on schedule · Yellow = late · Red = way overdue, down or failing · Grey = can't find posts.</div></div>
+  <div class="meta"><a href="/command-center">← Command centre</a> · <span id="status">Checking all sites…</span></div>
+</header>
+<section class="totals" id="totals"></section>
+<div class="bar">
+  <input id="q" type="search" placeholder="Find site">
+  <select id="show"><option value="all">All sites</option><option value="problem">Problems only (red/yellow/grey)</option><option value="red">Red only</option><option value="green">Green only</option></select>
+  <button id="refresh">Check now</button>
+  <button id="notify">Turn on alerts</button>
+  <span class="meta">Rechecks every 2 minutes while open.</span>
+</div>
+<div id="feed"></div>
+<div class="wrap"><table>
+  <thead><tr><th>Site</th><th>Last post</th><th>Time since</th><th>Supposed to post</th><th>Last 24 h</th><th>Problems</th><th>Worth</th></tr></thead>
+  <tbody id="rows"><tr><td colspan="7">Checking every site live — this takes up to ~30 seconds…</td></tr></tbody>
+</table></div>
+<script>
+const $=id=>document.getElementById(id);
+const order={red:0,yellow:1,grey:2,green:3};
+let data=null, prev=JSON.parse(localStorage.getItem('pulse-prev')||'{}');
+const ago=m=>{if(m==null)return'never found';if(m<1)return'just now';if(m<60)return m+' min';const h=Math.floor(m/60);if(h<48)return h+' h '+(m%60)+' min';const d=Math.floor(h/24);return d+' days '+(h%24)+' h';};
+const every=m=>m<60?'every '+m+' min':m%1440===0?(m===1440?'daily':'every '+m/1440+' days'):'every '+(m/60)+' h';
+const money=v=>typeof v==='number'?'$'+v.toLocaleString('en-CA'):'—';
+function feedLine(t){const d=document.createElement('div');d.innerHTML=t;$('feed').prepend(d);}
+function alertUser(title,body){if('Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body});}catch{}}}
+function render(){
+  if(!data)return;
+  const t=data.totals;
+  $('totals').innerHTML=[['green','On schedule'],['yellow','Late'],['red','Overdue / down'],['grey','No posts found']].map(([k,l])=>`<div class="tot ${k}"><strong>${t[k]}</strong><span>${l}</span></div>`).join('')+
+    `<div class="tot"><strong>${t.postsLast24h}</strong><span>Posts last 24 h</span></div><div class="tot"><strong>${t.failuresLast24h}</strong><span>Failed attempts 24 h</span></div><div class="tot"><strong>${t.knownValue?money(t.knownValue):'—'}</strong><span>Portfolio worth (set)</span></div>`;
+  const q=$('q').value.toLowerCase(), show=$('show').value;
+  const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||(show==='problem'?r.light!=='green':r.light===show))
+    .sort((a,b)=>(order[a.light]-order[b.light])||((b.overdueMinutes??1e9)-(a.overdueMinutes??1e9)));
+  $('rows').innerHTML=rows.map(r=>{
+    const lp=r.lastPost, isNew=lp&&prev[r.domain]&&prev[r.domain]!==lp.url;
+    return `<tr><td><span class="dot ${r.light}"></span><a class="site" href="https://${r.domain}/" target="_blank" rel="noopener">${r.domain}</a>${r.up?'':' <span class="small">(DOWN)</span>'}</td>
+    <td>${lp?`<a href="${lp.url}" target="_blank" rel="noopener">${(lp.title||lp.url).replace(/</g,'&lt;').slice(0,110)}</a>${isNew?'<span class="new">NEW</span>':''}<div class="small">${new Date(lp.at).toLocaleString('en-CA',{timeZone:'America/Vancouver',dateStyle:'medium',timeStyle:'short'})} PT · from ${lp.how}</div>`:'<span class="small">No post found</span>'}</td>
+    <td class="age ${r.light}">${ago(r.ageMinutes)}${r.overdueMinutes?`<div class="small">${ago(r.overdueMinutes)} overdue</div>`:''}</td>
+    <td>${every(r.everyMinutes||1440)}${r.target?`<div class="small">${r.target}</div>`:''}</td>
+    <td>${r.postsLast24h??0} posts${r.failuresLast24h?`<div class="problems">${r.failuresLast24h} failed</div>`:''}</td>
+    <td class="problems">${(r.problems||[]).join('<br>')}${r.lastFailure?`<div class="small">Last failure: ${(r.lastFailure.title||'').replace(/</g,'&lt;').slice(0,90)}${r.lastFailure.runUrl?` <a href="${r.lastFailure.runUrl}" target="_blank" rel="noopener">run ↗</a>`:''}</div>`:''}</td>
+    <td>${money(r.value)}</td></tr>`;}).join('')||'<tr><td colspan="7">No sites match.</td></tr>';
+}
+async function load(){
+  $('status').textContent='Checking all sites…';
+  try{
+    const res=await fetch('/api/pulse',{cache:'no-store'}); if(!res.ok)throw Error('HTTP '+res.status);
+    const next=await res.json(); const old=data;
+    for(const r of next.sites){
+      const before=old?.sites.find(x=>x.domain===r.domain);
+      if(r.lastPost&&prev[r.domain]&&prev[r.domain]!==r.lastPost.url){feedLine(`<b>${new Date().toLocaleTimeString()}</b> NEW POST LIVE on <b>${r.domain}</b>: ${(r.lastPost.title||'').replace(/</g,'&lt;')}`);alertUser('New post live: '+r.domain,r.lastPost.title||'');}
+      if(before&&before.light!=='red'&&r.light==='red'){feedLine(`<b>${new Date().toLocaleTimeString()}</b> <span style="color:var(--red)">${r.domain} went RED</span> — ${(r.problems||[]).join('; ')||'overdue'}`);alertUser(r.domain+' is RED',(r.problems||[]).join('; ')||'Overdue: '+ago(r.ageMinutes)+' since last post');}
+      if(r.lastPost)prev[r.domain]=r.lastPost.url;
+    }
+    localStorage.setItem('pulse-prev',JSON.stringify(prev));
+    data=next; render();
+    $('status').textContent='Checked '+new Date(data.checkedAt).toLocaleTimeString('en-CA',{timeZone:'America/Vancouver'})+' PT';
+  }catch(e){$('status').textContent='Check failed: '+e.message+' — retrying';}
+}
+$('q').oninput=render;$('show').onchange=render;$('refresh').onclick=load;
+$('notify').onclick=async()=>{if(!('Notification'in window))return alert('This browser has no notifications.');const p=await Notification.requestPermission();$('notify').textContent=p==='granted'?'Alerts on':'Alerts blocked';};
+if('Notification'in window&&Notification.permission==='granted')$('notify').textContent='Alerts on';
+load();setInterval(load,120000);
+</script>
+</body>
+</html>
