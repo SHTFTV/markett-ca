@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Post Pulse · MarkEtt command centre</title>
+<title>MarkEtt command centre</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1015;--card:#121a22;--line:#24313d;--text:#e8eef3;--muted:#9fb0be;--green:#3ddc84;--yellow:#ffcc4d;--red:#ff5c6c;--grey:#7d8b97}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -36,8 +36,8 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04
 </head>
 <body>
 <header>
-  <div><h1>Post Pulse</h1><div class="meta">Live check of every watched site's real posts. Green = on schedule · Yellow = late · Red = way overdue, down or failing · Grey = can't find posts.</div></div>
-  <div class="meta"><a href="/command-center">← Command centre</a> · <span id="status">Checking all sites…</span></div>
+  <div><h1>MarkEtt command centre</h1><div class="meta">Every site, checked live. 🟢 on time · 🟡 late · 🔴 overdue or down · ⚪ can't confirm posts.</div></div>
+  <div class="meta"><span id="status">Checking all sites…</span></div>
 </header>
 <section class="totals" id="totals"></section>
 <div class="bar">
@@ -69,7 +69,7 @@ function render(){
   const rowHtml=r=>{
     const lp=r.lastPost, isNew=lp&&prev[r.domain]&&prev[r.domain]!==lp.url;
     return `<tr><td><span class="dot ${r.light}"></span><a class="site" href="https://${r.domain}/" target="_blank" rel="noopener">${r.domain}</a>${r.up?'':' <span class="small">(DOWN)</span>'}</td>
-    <td>${lp?`<a href="${lp.url}" target="_blank" rel="noopener">${(lp.title||lp.url).replace(/</g,'&lt;').slice(0,110)}</a>${isNew?'<span class="new">NEW</span>':''}<div class="small">${new Date(lp.at).toLocaleString('en-CA',{timeZone:'America/Vancouver',dateStyle:'medium',timeStyle:'short'})} PT · from ${lp.how} · ${lp.trigger || 'Trigger unverified'}</div>`:'<span class="small">No post found</span>'}</td>
+    <td>${lp?`<a href="${lp.url}" target="_blank" rel="noopener">${(lp.title||lp.url).replace(/</g,'&lt;').slice(0,110)}</a>${isNew?'<span class="new">NEW</span>':''}<div class="small">${new Date(lp.at).toLocaleString('en-CA',{timeZone:'America/Vancouver',dateStyle:'medium',timeStyle:'short'})} PT</div>`:'<span class="small">No post found</span>'}</td>
     <td>${r.stock ? `<strong>${r.stock.count===0?'🔴':r.stock.low?'🟡':r.stock.reserve?'📦':'🟢'} ${r.stock.count}</strong><div class="small">${r.stock.reserve?'Reserve':r.stock.scheduled?'Scheduled':'Image checked'} · ${new Date(r.stock.checkedAt).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'})}</div>` : '<span class="small">Unknown</span>'}</td>
     <td class="age ${r.light}">${ago(r.ageMinutes)}${r.overdueMinutes?`<div class="small">${ago(r.overdueMinutes)} overdue</div>`:''}</td>
     <td>${every(r.everyMinutes||1440)}${r.target?`<div class="small">${r.target}</div>`:''}</td>
@@ -105,5 +105,6 @@ $('notify').onclick=async()=>{if(!('Notification'in window))return alert('This b
 if('Notification'in window&&Notification.permission==='granted')$('notify').textContent='Alerts on';
 load();setInterval(load,120000);
 </script>
+<p style="padding:10px 20px 30px" class="meta"><a href="/records">Detailed records</a></p>
 </body>
 </html>
