@@ -81,3 +81,99 @@ test('a timed out home is still red and does not retry or claim a post',async t=
   assert.equal(row.lastPost,null);
   assert.deepEqual(row.problems,['Homepage timed out after 10 seconds']);
 });
+
+import config from './lib/pulse-sites.json' with { type:'json' };
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const caterers = config.sites.find(s => s.domain === 'caterers.tv');
+const caterersURL = 'https://caterers.tv/journal/example/';
+const posting = (date, url = caterersURL) => '<script type="application/ld+json">'+JSON.stringify({
+  '@type':'BlogPosting', headline:'A concession guide', datePublished:date, url
+})+'</script>';
+async function calendar(t, {
+  date='2026-12-15', html=posting(date), clock=now, status=200, cadence=1440, feed='', marked=null
+} = {}) {
+  t.mock.method(global,'fetch',async url=>{
+    const {hostname,pathname}=new URL(url);
+    if(hostname.endsWith('.supabase.co')) return Response.json(marked ? [{domain:'caterers.tv',last_marked_at:marked,marked_7d:1}] : []);
+    if(pathname==='/') return new Response('<article><a href="/journal/example/">A guide</a><time datetime="'+date+'"></time></article>',{status});
+    if(pathname==='/feed.xml' && feed) return new Response('<rss>'+feed+'</rss>');
+    if(pathname==='/sitemap.xml') return new Response('<url><loc>'+caterersURL+'</loc><lastmod>2026-12-15</lastmod></url>');
+    if(url===caterersURL) return new Response(html);
+    return new Response('',{status:404});
+  });
+  return checkAll({sites:[{...caterers,everyMinutes:cadence}]},{now:clock});
+}
+test('Pacific calendar applies only to the configured daily site and does not invent a timestamp',async t=>{
+  assert.deepEqual(config.sites.filter(s=>s.dailyDateZone).map(s=>s.domain),['caterers.tv']);
+  const d=await calendar(t,{clock:Date.parse('2026-12-16T07:59:59Z')});
+  const [r]=d.sites;
+  assert.equal(r.light,'green');
+  assert.equal(r.ageDays,0);
+  assert.equal(r.lastPost.date,'2026-12-15');
+  assert.equal(r.lastPost.at,null);
+  assert.equal(r.ageMinutes,null);
+  assert.equal(r.overdueMinutes,null);
+  assert.equal(r.postsLast24h,null);
+  assert.equal(d.totals.postsLast24h,0);
+  for(const page of ['command-center.html','pulse.html']) {
+    const script=readFileSync(new URL(page,import.meta.url),'utf8').split('<script>')[1].split('async function load()')[0];
+    const fields={};
+    runInNewContext(script+'\ndata=report; render();',{
+      report:d, localStorage:{getItem:()=>null},
+      document:{getElementById:id=>fields[id]??={value:id==='show'?'all':''}}
+    });
+    const view=fields.groups.innerHTML;
+    assert.match(view,/2026-12-15 · Pacific date only/);
+    assert.match(view,/Today/);
+    assert.match(view,/Exact count unknown/);
+    assert.doesNotMatch(view,/1970|never found|0 min|00:00|0<\/strong> live/);
+  }
+});
+for(const [date,clock,days,light] of [
+  ['2026-12-15','2026-12-16T08:00:00Z',1,'yellow'],
+  ['2026-12-15','2026-12-17T08:00:00Z',2,'red'],
+  ['2026-03-08','2026-03-09T07:00:00Z',1,'yellow'],
+  ['2026-11-01','2026-11-02T07:59:59Z',0,'green']
+]) test('calendar boundaries '+clock,async t=>{
+  const {sites:[r]}=await calendar(t,{date,clock:Date.parse(clock)});
+  assert.equal(r.ageDays,days);
+  assert.equal(r.light,light);
+});
+for (const [reason,opts] of [
+  ['a future day in Pacific time',{date:'2026-12-16'}],
+  ['an impossible date',{date:'2026-02-29'}],
+  ['a dateline only on another page',{html:posting('2026-12-15','https://caterers.tv/journal/different/')}],
+  ['a sitemap, listing or feed day without article evidence',{html:'',feed:item(caterersURL,'2026-12-15')}]
+]) test('ignore '+reason,async t=>{
+  const {sites:[r]}=await calendar(t,opts);
+  assert.equal(r.lastPost,null);
+  assert.equal(r.light,'grey');
+});
+for(const [what,opts] of [
+  ['article',{html:posting('2026-12-15')+'<meta property="article:published_time" content="'+stamp+'">'}],
+  ['feed',{feed:item(caterersURL,stamp)}]
+]) test('precise '+what+' time keeps minute grading',async t=>{
+  const {sites:[r]}=await calendar(t,opts);
+  assert.equal(r.lastPost.at,new Date(stamp).toISOString());
+  assert.equal(r.ageMinutes,5);
+  assert.equal(r.postsLast24h,1);
+  assert.equal(r.ageDays,undefined);
+});
+test('calendar cannot override a real outage',async t=>{
+  const {sites:[r]}=await calendar(t,{status:451});
+  assert.equal(r.light,'red');
+  assert.equal(r.httpStatus,451);
+});
+test('a newer writing claim still shows an older live calendar date as missing',async t=>{
+  const {sites:[r]}=await calendar(t,{date:'2026-12-14',marked:stamp});
+  assert.equal(r.light,'red');
+  assert.equal(r.writtenNotLive,true);
+  assert.match(r.problems[0],/2026-12-14/);
+});
+test('switching to an hourly cadence disables the daily calendar logic',async t=>{
+  const {sites:[r]}=await calendar(t,{cadence:60});
+  assert.equal(r.light,'red');
+  assert.equal(r.ageDays,undefined);
+});
