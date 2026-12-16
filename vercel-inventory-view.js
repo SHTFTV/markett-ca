@@ -4,13 +4,13 @@ const when=v=>v?new Date(v).toLocaleString('en-US',{timeZone:'America/Los_Angele
 function render(){
  if(!root)return;root.replaceChildren();const coverage=overview?.projectCoverage;
  if(!coverage){add('p','Full project coverage is loading or unavailable; no missing projects inferred.');return;}
- const c=coverage.counts;add('h3',c.vercelProjects+' Vercel projects · '+c.retainedDomainInventory+' retained registry domains');
+ const c=coverage.counts;add('h3',c.vercelProjects+' sites and apps · '+c.retainedDomainInventory+' retained registry domains');
  add('p',c.workingProjects+' working assigned hosts · '+c.nonliveProjects+' nonlive · '+c.unknownProjects+' unknown/protected · '+c.unmappedProjects+' unmapped. '+c.operatingDomainRows+' operating-domain rows is a separate denominator.');
  add('p','Current project/domain check '+when(coverage.checkedAt)+'. One row per project ID, including projects without custom domains or publishers. Deployment is not publication.');
  add('p','Reconciled custom-domain/retained-registry union: '+c.reconciledDomainInventory+' domains. Exact project IDs are deduplicated separately.');
- const extra=overview.publicationQuotas?.sites?.filter(q=>q.plan&&!coverage.rows.some(p=>p.customDomains.includes(q.site)))??[];for(const q of extra)add('p','Additional owned publication plan outside this Vercel mapping: '+q.site+' · today '+(q.verifiedToday??'unknown')+' · '+q.status+'. '+q.reason);
+ const extra=overview.publicationQuotas?.sites?.filter(q=>q.plan&&!coverage.rows.some(p=>p.customDomains.includes(q.site)))??[];for(const q of extra)add('p','Additional owned publication plan outside this site mapping: '+q.site+' · today '+(q.verifiedToday??'unknown')+' · '+q.status+'. '+q.reason);
  add('p','Provider snapshot '+(coverage.providerFreshness??'unknown')+' · unattended account refresh '+(coverage.accountRefresh?.status??'unknown')+'. This authenticated connector snapshot does not prove future automatic inventory refresh. Publication receipts use their existing separate collector.');
- const label=add('label','Find Vercel project, domain or ID '),input=add('input',null,label);input.type='search';input.value=query;input.style.cssText='padding:12px;font-size:16px;max-width:100%;box-sizing:border-box';input.addEventListener('input',()=>{query=input.value;filterRows();});
+ const label=add('label','Find a site, app, domain or ID '),input=add('input',null,label);input.type='search';input.value=query;input.style.cssText='padding:12px;font-size:16px;max-width:100%;box-sizing:border-box';input.addEventListener('input',()=>{query=input.value;filterRows();});
  const select=add('select',null);select.setAttribute('aria-label','Project availability filter');for(const [v,t] of [['all','All projects'],['working','Working hosts'],['nonlive','Nonlive'],['unknown','Unknown / protected'],['unmapped','Unmapped']]){const o=add('option',t,select);o.value=v;}select.value=state;select.onchange=()=>{state=select.value;filterRows();};
  const summary=add('p',''),table=add('div','');table.id='all-project-coverage-rows';
  for(const p of coverage.rows){
@@ -23,7 +23,7 @@ function render(){
   if(!p.quota.length)add('p','Publication quota unknown: no exact existing site plan or usable current receipt binding. No zero or green inferred.',card);
   if(p.unregisteredDomains.length)add('small','Production domains not in retained domain registry: '+p.unregisteredDomains.join(', ')+'. Project remains visible here.',card);
  }
- function filterRows(){let count=0;for(const row of table.children){const match=row.dataset.search.includes(query.trim().toLowerCase())&&(state==='all'||(state==='unknown'?row.dataset.state.startsWith('unknown'):row.dataset.state===state));row.hidden=!match;if(match)count++;}summary.textContent=count+' / '+coverage.rows.length+' Vercel projects shown.';}filterRows();
+ function filterRows(){let count=0;for(const row of table.children){const match=row.dataset.search.includes(query.trim().toLowerCase())&&(state==='all'||(state==='unknown'?row.dataset.state.startsWith('unknown'):row.dataset.state===state));row.hidden=!match;if(match)count++;}summary.textContent=count+' / '+coverage.rows.length+' sites and apps shown.';}filterRows();
 }
 window.addEventListener('ops-overview',e=>{overview=e.detail;render();});
 

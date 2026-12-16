@@ -8,22 +8,22 @@ if(root){
   try{
    const [r,db,host,provider]=await Promise.all([fetch('/api/command-center-status',{cache:'no-store'}),fetch('/api/operations-state',{cache:'no-store'}),fetch('/hosting-counts.json',{cache:'no-store'}),fetch('/api/vercel-inventory',{cache:'no-store'})]);
    if(!r.ok)throw Error();const s=await r.json(),state=db.ok?await db.json():null,hosting=host.ok?await host.json():null,vercel=provider.ok?await provider.json():null;
-   root.replaceChildren();node('h2','Portfolio numbers',root);node('p',s.counts.knownSites+' domains in verified Vercel route scope · '+date(s.assembledAt)+' · publication day uses Pacific time. Dated audit evidence is separate from cloud event connectivity.',root);
+   root.replaceChildren();node('h2','Portfolio numbers',root);node('p',s.counts.knownSites+' domains in verified pSEO routes · '+date(s.assembledAt)+' · publication day uses Pacific time. Dated audit evidence is separate from cloud event connectivity.',root);
    const rows=s.rows,taskRows=state?.sites?.flatMap(x=>x.tasks??[])??null,build=k=>rows.filter(x=>x.build?.status===k).length,known=s.counts.knownSites;
    const cards=node('div','',root);cards.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px';
    const scope=s.productionScope,account=s.search.accountInventory;
    const values=[
-    [scope.verifiedRoutedSites,'Verified Vercel routes','Canonical READY site + HTTP200 Vercel route; dated checks '+date(scope.routingOldestAt)+' to '+date(scope.routingCheckedAt)],
-    [scope.rawProjects,'Raw Vercel projects','Includes preview/test projects; provider census '+date(scope.checkedAt)],
+    [scope.verifiedRoutedSites,'pSEO routes','Verified public domains returning HTTP 200 · '+date(scope.routingOldestAt)+' to '+date(scope.routingCheckedAt)],
+    [scope.rawProjects,'Sites & apps','Includes preview/test projects; provider census '+date(scope.checkedAt)],
     [scope.readyAttachedCanonicalSites,'READY sites attached','Deployment + custom binding; routing is checked separately'],
-    [scope.migrationBacklog,'Migration backlog','Registry records outside verified Vercel route scope; inspect the scope selector'],
-    [scope.migration.providerCensus?.netlifyServingDomains??'Unknown','Domains still serving on Netlify','Previously '+(scope.migration.providerCensus?.previousNetlifyServingDomains??'unknown')+'; checked '+date(scope.migration.providerCensus?.netlifyServingDomainsCheckedAt)+' · cohort '+(scope.migration.providerCensus?.routeSampleSize??'unknown')],
-    [scope.migration.providerCensus?.netlifyProjects??'Unknown','Netlify projects remaining','Separate provider census · '+date(scope.migration.providerCensus?.netlifyProjectsCheckedAt)],
+    [scope.migrationBacklog,'Migration backlog','Registry records outside verified pSEO routes; inspect the scope selector'],
+    [scope.migration.providerCensus?.netlifyServingDomains??'Unknown','Domains still serving on the previous host','Previously '+(scope.migration.providerCensus?.previousNetlifyServingDomains??'unknown')+'; checked '+date(scope.migration.providerCensus?.netlifyServingDomainsCheckedAt)+' · cohort '+(scope.migration.providerCensus?.routeSampleSize??'unknown')],
+    [scope.migration.providerCensus?.netlifyProjects??'Unknown','Previous sites remaining','Separate provider census · '+date(scope.migration.providerCensus?.netlifyProjectsCheckedAt)],
     [scope.registryRecords,'All registry records','Separate inventory denominator; not operational sites'],
-    [scope.migration.verifiedCutovers,'Receipted Vercel cutovers','Deduplicated verified cutover receipts; project creation does not increment'],
-    [scope.migration.verifiedNetlifyDeletions,'Receipted Netlify deletions','Provider-confirmed absence only; Vercel routing does not prove deletion'],
+    [scope.migration.verifiedCutovers,'Confirmed migrations','Deduplicated verified cutover receipts; project creation does not increment'],
+    [scope.migration.verifiedNetlifyDeletions,'Confirmed removals from previous host','Provider-confirmed absence only; Current routing does not prove deletion'],
     [s.countDefinitions?.ownedAccounts?.combinedUniqueOwnedDomains??'Unknown','Registrar account domains','Dated account inventory · '+date(s.countDefinitions?.ownedAccounts?.checkedAt)],
-    [s.counts.httpResponding,'Census HTTPS200','Dated verified Vercel scope; all-domain homepage checks are separate'],
+    [s.counts.httpResponding,'Live sites & apps','Verified site checks; all-domain homepage checks are separate'],
     [s.counts.automaticPublishersWithReceipts,'Schedule-triggered publishers proven','Matched schedule-triggered publication receipts; recovery-triggered evidence is shown per site'],
     [s.counts.continuousBotsVerified,'Continuous workers proven','Requires actual current runtime evidence'],
     [s.counts.publicationsToday,'Verified posts today','Distinct live URLs in production scope · Pacific day'],

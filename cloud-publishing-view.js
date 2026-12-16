@@ -16,8 +16,8 @@ if (root) {
       fact(box,'Credential configured',site.credentialConfigured===true?'Yes':site.credentialConfigured===false?'No':'Not verified');
       fact(box,'Credential scope',site.credentialScope);
       fact(box,'API / endpoint / provider evidence',site.apiStatus);
-      fact(box,'GitHub repository / environment secrets present',[site.githubRepositorySecretsPresent,site.githubEnvironmentSecretsPresent].map(v=>v?'yes':'no').join(' / '));
-      fact(box,'Vercel project env variables present',site.vercelProjectEnvConfigured===false?'No':'Not checked in this record');
+      fact(box,'Publishing credentials present',[site.githubRepositorySecretsPresent,site.githubEnvironmentSecretsPresent].map(v=>v?'yes':'no').join(' / '));
+      fact(box,'Publishing settings present',site.vercelProjectEnvConfigured===false?'No':'Not checked in this record');
       fact(box,'Durable queue/state',site.durableState);fact(box,'Sole writer/lease',site.soleWriter);fact(box,'Schedule/timezone',site.schedule);
       fact(box,'Enabled / deployed / automatic publication verified',[site.enabled,site.deployed,site.automaticPublicationVerified].map(v=>v?'yes':'not proven').join(' / '));
       if(site.lastRemoteRun){const r=site.lastRemoteRun;fact(box,'Saved snapshot remote run',r.event+' · '+r.result+' · '+r.at);const link=el('a','Inspect actual run');link.href=r.url;box.append(link);}else fact(box,'Remote run','No current acceptance receipt in this snapshot; prior setup is not assumed absent');

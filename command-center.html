@@ -12,7 +12,7 @@
 <meta property="og:title" content="Mark Ett | Intelligence Officer — Command Centre">
 <meta property="og:description" content="Check which sites are up, see the latest posts and spot publishing delays across the MarkEtt network.">
 <meta property="og:url" content="https://markett.ca/command">
-<meta property="og:image" content="https://markett-ca.vercel.app/assets/command-centre.jpg">
+<meta property="og:image" content="https://markett.ca/assets/command-centre.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1734">
 <meta property="og:image:height" content="907">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mark Ett | Intelligence Officer — Command Centre">
 <meta name="twitter:description" content="Check which sites are up, see the latest posts and spot publishing delays across the MarkEtt network.">
-<meta name="twitter:image" content="https://markett-ca.vercel.app/assets/command-centre.jpg">
+<meta name="twitter:image" content="https://markett.ca/assets/command-centre.jpg">
 <meta name="twitter:image:alt" content="Mark Ett, Intelligence Officer, in the Command Centre with a glowing network map.">
 <style>
 :root{color-scheme:dark;--bg:#0b1015;--card:#121a22;--line:#24313d;--text:#e8eef3;--muted:#9fb0be;--green:#3ddc84;--yellow:#ffcc4d;--red:#ff5c6c;--grey:#7d8b97}
@@ -147,11 +147,11 @@ const fmt=v=>v?.raw?(v.raw+(v.currency?' ('+v.currency+')':'')):v?v.currency+' '
 const publisherAudit={
  "kongtractors.com": [
   "native",
-  "Daily GitHub publisher · 15:41 UTC"
+  "Daily publisher · 15:41 UTC"
  ],
  "sparkys.tv": [
   "native",
-  "Daily GitHub publisher with retry"
+  "Daily publisher with retry"
  ],
  "beewarm.ca": [
   "native",
@@ -159,7 +159,7 @@ const publisherAudit={
  ],
  "videographers.io": [
   "native",
-  "Daily GitHub publisher with retry"
+  "Daily publisher with retry"
  ],
  "industryarmymarketing.com": [
   "native",
@@ -171,7 +171,7 @@ const publisherAudit={
  ],
  "talc.tv": [
   "native",
-  "Scheduled Vercel worker"
+  "Scheduled publishing"
  ],
  "financialadvisors.io": [
   "check",
@@ -179,7 +179,7 @@ const publisherAudit={
  ],
  "weddings.io": [
   "external",
-  "Four-hour task · GitHub writer disabled"
+  "Four-hour task · Automated writer disabled"
  ],
  "abbotsford.io": [
   "external",
@@ -235,7 +235,7 @@ const publisherAudit={
  ],
  "excavators.tv": [
   "shared",
-  "Portfolio task · Netlify copy · no matching Drive folder"
+  "Portfolio task · Previous copy · no matching Drive folder"
  ]
 };
 const publisherLabels={native:'Built-in publisher',external:'Dedicated external task',shared:'Shared task only',check:'Publisher unverified'};
@@ -334,7 +334,7 @@ function proof(){
  ['Sitewide Google reports',count(r=>indexOfSite(evidence[r.domain]?.gsc)!=null)],
  ['Bing verified',count(r=>evidence[r.domain]?.bing?.verified)],
  ['JSON-LD detected',count(r=>r.schemaTypes?.length)]]:
- [['Sites up',data?data.totals.up+' / '+n:'Pending'],['On time now',scheduled.filter(r=>r.light==='green').length+' / '+scheduled.length],['Known posts · 24h',data?.totals.postsLast24h],['GoDaddy · '+known.length+' / '+(unlocked?Object.keys(values).length:n),sums.join(' + ')||'Pending'],['Gates closed · MRR / ARR','$0 / $0']];
+ [['Live sites & apps',data?data.totals.up+' / '+n:'Pending'],['On time now',scheduled.filter(r=>r.light==='green').length+' / '+scheduled.length],['Known posts · 24h',data?.totals.postsLast24h],['GoDaddy · '+known.length+' / '+(unlocked?Object.keys(values).length:n),sums.join(' + ')||'Pending'],['Gates closed · MRR / ARR','$0 / $0']];
  $('metrics').innerHTML=cards.map(([label,val])=>'<div class="tot"><span>'+esc(label)+'</span><strong>'+esc(val)+'</strong></div>').join('');
  $('importer').hidden=growth||unlocked; $('lockGD').hidden=!unlocked;
  $('source').textContent='Pulse · '+(data?stamp(data):'Pending')+' · '+(growth?'Google / Bing evidence · '+(observed||'Unavailable')+' · Counts show positive evidence only. JSON-LD detection does not establish AI traffic.':unlocked?'GoDaddy Overview · 15 Dec 2026 · All registrar domains. Operational metrics cover the monitored network only.': 'GoDaddy estimates from local CSV only. Partial sums exclude missing estimates. Revenue supplied by owner.')+' — means unavailable. Search filters table rows only.';
@@ -348,7 +348,7 @@ function plot(){
  const rows=Object.entries(log).filter(([d])=>Date.parse(d)>Date.now()-days*86400000).sort();
  const y=mode==='growth'?1:0;
  const points=rows.filter(([,a])=>a[y]!=null).map(([d,a])=>[d,a[y]]);
- $('historyPlot').innerHTML='<b>'+ (y?'Sites with JSON-LD':'Sites up')+' · '+days+' days</b> <span class="meta">Latest daily check in this browser · '+points.length+' days observed</span>'+
+ $('historyPlot').innerHTML='<b>'+ (y?'Sites with JSON-LD':'Live sites & apps')+' · '+days+' days</b> <span class="meta">Latest daily check in this browser · '+points.length+' days observed</span>'+
  (points.length>1?'<svg viewBox="0 0 900 80" preserveAspectRatio="none">'+points.map(([d,v])=>'<rect fill="#65b9ee" x="'+(900*(1-(Date.now()-Date.parse(d))/(86400000*days)))+'" y="'+(78-v*75/Math.max(data?.sites.length||1,v))+'" width="6" height="'+(v*75/Math.max(data?.sites.length||1,v))+'"><title>'+d+' · '+v+'</title></rect>').join('')+'</svg>':'');
 }
 $('period').onchange=proof;$('findDomain').oninput=proof;
@@ -422,7 +422,7 @@ function render(){
   t.green=data.sites.filter(r=>r.light==='green'&&!r.uptimeOnly).length;
   $('headline').innerHTML=t.red?`🔴 ${t.red} site${t.red>1?'s':''} need${t.red>1?'':'s'} attention${t.writtenNotLive?` · ${t.writtenNotLive} with posts written but not going live`:''} · ${t.green} on time`:t.yellow?`🟡 ${t.yellow} running late · ${t.green} on time`:`🟢 ${t.green} on time · ${t.grey} unverified`;document.title=(t.red?'🔴 '+t.red+' · ':'')+'MarkEtt command centre';
   $('totals').innerHTML=[['green','🟢 Publishing on time'],['yellow','🟡 Late'],['red','🔴 Overdue'],['grey','⚪ Unverified'],...(t.sleeping ? [['sleeping','🌙 Overnight break']] : [])].map(([k,l])=>`<div class="tot ${k}"><strong>${t[k]}</strong><span>${l}</span></div>`).join('')+
-    `<div class="tot ${t.down&&t.down.length?'red':'green'}"><strong>${t.up??'—'} / ${t.sites}</strong><span>Sites up${t.down&&t.down.length?' · down: '+t.down.join(', '):''}</span></div><div class="tot"><strong>${t.postsLast24h}</strong><span>Posts last 24 h${data.sites.some(r=>r.timedPostsLast24h!=null)?' · known times only':''}</span></div><div class="tot ${t.writtenNotLive?'red':''}"><strong>${t.writtenNotLive??'—'}</strong><span>Written but not reaching site</span></div><div class="tot"><strong>${t.failuresLast24h}</strong><span>Failed attempts 24 h</span></div>`;
+    `<div class="tot ${t.down&&t.down.length?'red':'green'}"><strong>${t.up??'—'} / ${t.sites}</strong><span>Live sites & apps${t.down&&t.down.length?' · down: '+t.down.join(', '):''}</span></div><div class="tot"><strong>${t.postsLast24h}</strong><span>Posts last 24 h${data.sites.some(r=>r.timedPostsLast24h!=null)?' · known times only':''}</span></div><div class="tot ${t.writtenNotLive?'red':''}"><strong>${t.writtenNotLive??'—'}</strong><span>Written but not reaching site</span></div><div class="tot"><strong>${t.failuresLast24h}</strong><span>Failed attempts 24 h</span></div>`;
   const q=$('q').value.toLowerCase(), show=$('show').value;
   const driveRows=data.sites.filter(r=>r.drive);
   $('show').querySelector('option[value="drive"]').textContent='Google Drive collections ('+driveRows.length+')';
@@ -434,9 +434,9 @@ function render(){
     const lp=r.lastPost, isNew=lp&&prev[r.domain]&&prev[r.domain]!==lp.url;
     const published=lp?.date ? lp.date+' · Pacific date only' : lp?.at ? new Date(lp.at).toLocaleString('en-CA',{timeZone:'America/Vancouver',dateStyle:'medium',timeStyle:'short'})+' PT' : '';
     const age=r.ageDays==null?ago(r.ageMinutes):r.ageDays===0?'Today':r.ageDays===1?'Yesterday':r.ageDays+' days ago';
-    return `<tr><td><span class="dot ${r.light}"></span><a class="site" href="https://${r.domain}/" target="_blank" rel="noopener" aria-label="Open ${esc(r.domain)} website">↗</a> ${link(r)}${r.up?'':' <span class="small">(DOWN)</span>'}${r.domain==='mixedmartialarts.io'&&!r.up?'<div class="small">Check domain DNS · <a href="https://mixedmartialarts-io.vercel.app/" target="_blank" rel="noopener">Open magazine on Vercel ↗</a></div>':''}</td>
+    return `<tr><td><span class="dot ${r.light}"></span><a class="site" href="https://${r.domain}/" target="_blank" rel="noopener" aria-label="Open ${esc(r.domain)} website">↗</a> ${link(r)}${r.up?'':' <span class="small">(DOWN)</span>'}${r.domain==='mixedmartialarts.io'&&!r.up?'<div class="small">Check domain DNS</div>':''}</td>
     <td>${lp?`<a href="${lp.url}" target="_blank" rel="noopener">${(lp.title||lp.url).replace(/</g,'&lt;').slice(0,110)}</a>${isNew?'<span class="new">NEW</span>':''}<div class="small">${published}</div>`:'<span class="small">No post found</span>'}</td>
-    <td>${r.stock ? `<strong>${r.stock.count===0?'🔴':r.stock.low?'🟡':r.stock.reserve?'📦':'🟢'} ${r.stock.count}</strong><div class="small">${r.domain==='mixedmartialarts.io'&&r.stock.scheduled?'Scheduled on Vercel':r.domain==='sparkys.tv'?'Journal queue':r.domain==='rentafurnace.com'?'Approved guides':r.stock.reserve?'Reserve':r.stock.scheduled?'Scheduled':'Image checked'} · ${new Date(r.stock.checkedAt).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'})}</div>` : Number.isSafeInteger(r.written?.queued) ? '<strong>'+r.written.queued+'</strong><div class="small">Queued ahead</div>' : r.drive ? '' : '<span class="small">Unknown</span>'}${r.drive?`<div><strong>Drive · ${r.drive.files}</strong> source files</div><div class="small">Checked ${r.drive.checkedOn} · ${r.everyMinutes===10080?'Weekly':'Daily scan'} ${r.drive.slot} PT</div>`:''}</td>
+    <td>${r.stock ? `<strong>${r.stock.count===0?'🔴':r.stock.low?'🟡':r.stock.reserve?'📦':'🟢'} ${r.stock.count}</strong><div class="small">${r.domain==='mixedmartialarts.io'&&r.stock.scheduled?'Scheduled':r.domain==='sparkys.tv'?'Journal queue':r.domain==='rentafurnace.com'?'Approved guides':r.stock.reserve?'Reserve':r.stock.scheduled?'Scheduled':'Image checked'} · ${new Date(r.stock.checkedAt).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'})}</div>` : Number.isSafeInteger(r.written?.queued) ? '<strong>'+r.written.queued+'</strong><div class="small">Queued ahead</div>' : r.drive ? '' : '<span class="small">Unknown</span>'}${r.drive?`<div><strong>Drive · ${r.drive.files}</strong> source files</div><div class="small">Checked ${r.drive.checkedOn} · ${r.everyMinutes===10080?'Weekly':'Daily scan'} ${r.drive.slot} PT</div>`:''}</td>
     <td class="age ${r.light}">${age}${r.overdueMinutes?`<div class="small">${ago(r.overdueMinutes)} overdue</div>`:''}</td>
     <td>${r.uptimeOnly?'Not set yet':every(r.everyMinutes||1440)}${r.target?`<div class="small">${r.target}</div>`:''}${publisherNote(r)}</td>
     <td>${r.timedPostsLast24h!=null?'<span class="small">Exact count unknown</span>':'<strong>'+(r.postsLast24h??0)+'</strong> live'}${r.written?`<div class="${r.writtenNotLive?'problems':'small'}">${r.written.last24h} written${r.writtenNotLive?' — not on site':''}</div>`:''}${r.failuresLast24h?`<div class="problems">${r.failuresLast24h} failed</div>`:''}</td>
@@ -487,5 +487,5 @@ try {
 portfolioSnapshot();load(!data);setInterval(load,120000);
 </script>
 <p style="padding:10px 20px 30px" class="meta"><a href="/records">Detailed records</a></p>
-</body>
+<script src="/dashboard-labels.js"></script></body>
 </html>

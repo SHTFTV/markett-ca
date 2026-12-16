@@ -24,10 +24,10 @@ async function showMigration() {
   const pending = rows.filter(r=>r.group==='pending');
   const off = rows.filter(r=>r.disabledAt);
   const stats = [
-    [rows.length,'Netlify projects reviewed'],
-    [pending.length,'Domains still on Netlify'],
-    [pending.filter(r=>r.check?.status===200).length,'Vercel copies responding for those domains'],
-    [off.length,'Netlify copies disabled']
+    [rows.length,'Previous sites reviewed'],
+    [pending.length,'Domains still on the previous host'],
+    [pending.filter(r=>r.check?.status===200).length,'Current sites responding for those domains'],
+    [off.length,'Previous copies disabled']
   ];
   for (const [n,label] of stats) {
     const card=make('div',byId('totals'));
@@ -35,14 +35,14 @@ async function showMigration() {
     make('strong',card,String(n));
     make('span',card,label);
   }
-  byId('dates').textContent='Account checked '+when(data.accountCheckedAt)+' Pacific. Checked apex and www for '+data.domainsChecked+' domains. '+rows.filter(r=>r.group==='vercel').length+' Netlify projects already had Vercel DNS, '+rows.filter(r=>r.group==='other').length+' used other DNS and '+rows.filter(r=>r.group==='standalone').length+' had no listed custom domain. Updated '+when(data.checkedAt)+' Pacific.';
+  byId('dates').textContent='Account checked '+when(data.accountCheckedAt)+' Pacific. Checked apex and www for '+data.domainsChecked+' domains. '+rows.filter(r=>r.group==='vercel').length+' sites already use current DNS, '+rows.filter(r=>r.group==='other').length+' used other DNS and '+rows.filter(r=>r.group==='standalone').length+' had no listed custom domain. Updated '+when(data.checkedAt)+' Pacific.';
   const stage=byId('stage'), query=byId('query');
   const requested = new URLSearchParams(location.search).get('site');
   if (requested && rows.some(r=>r.domain===requested)) {
     stage.value='all';
     query.value=requested;
   }
-  const labels={pending:'Netlify · apex + www',vercel:'Vercel · apex + www',other:'Other DNS',standalone:'No custom domain listed'};
+  const labels={pending:'Previous · apex + www',vercel:'Current · apex + www',other:'Other DNS',standalone:'No custom domain listed'};
   function render() {
     const match=query.value.trim().toLowerCase();
     const shown=rows.filter(r=>(stage.value==='all'||stage.value===r.group||(stage.value==='off'&&r.disabledAt))&&[r.domain,r.name,r.project].join(' ').toLowerCase().includes(match));

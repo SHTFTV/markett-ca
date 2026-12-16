@@ -14,7 +14,7 @@ function render(s) {
   host.replaceChildren();
   add('h2','Google Search Console');
   const messages={
-    blocked:s.reason==='credentials-missing'?'Connect the Google account in the worker’s GitHub Actions secrets.':
+    blocked:s.reason==='credentials-missing'?'Connect the Google account in the worker’s publishing settings.':
       'Google access needs attention. Check the connection and account permissions.',
     unavailable:'The account checkpoint is unavailable.',
     stale:'The last account read is over 24 hours old.',
