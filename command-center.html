@@ -59,25 +59,48 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04
  .wrap td:empty{display:none}
  .totals{grid-template-columns:repeat(2,1fr)}
 }
-</style>
+[hidden]{display:none!important}
+#proof .wrap{margin:0 20px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;overflow:auto}
+#proof strong{font-size:22px;overflow-wrap:anywhere}
+button[aria-pressed=true],.bar button:hover{background:#193953;border-color:#78bcfa;color:#c9eaff}
+.record{background:none;border:0;color:#8cc8ff;font:inherit;cursor:pointer;padding:0;text-align:left}
+dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(540px,100vw);max-width:100vw;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:22px;overflow-wrap:anywhere}
+dialog::backdrop{background:#020912ad}dialog .bar{padding:0 0 14px}
+#fields p{border-top:1px solid var(--line);padding:10px 0;margin:0;display:flex;gap:16px;justify-content:space-between}
+#fields b{text-align:right}#historyPlot svg{width:100%;height:80px}
+@media(max-width:760px){#proof td:before{content:attr(data-label);color:var(--muted);display:inline-block;min-width:38%}.bar input{max-width:100%}}
+@media print{body,#proof .tot{background:white;color:black}#modes,.bar,#importer,dialog,footer,#feed{display:none!important}#proof .wrap{overflow:visible;margin:0;border:0}#proof table{font-size:10px}#proof tr{break-inside:avoid}#proof *{color:black!important}header .meta{display:none}}</style>
 </head>
 <body>
 <header>
-  <div><h1>MarkEtt command centre</h1><div class="meta">Every site, checked live. 🟢 on time · 🟡 late · 🔴 overdue or down · ⚪ can't confirm posts.</div></div>
+  <div><h1>MarkEtt command centre</h1><div class="meta" id="legend">Every site, checked live. 🟢 on time · 🟡 late · 🔴 overdue or down · ⚪ can't confirm posts.</div></div>
   <div class="meta"><span id="status">Checking all sites…</span></div>
 </header>
-<p id="headline" style="margin:0 20px 12px;font-size:20px;font-weight:700"></p><section class="totals" id="totals"></section>
+<nav class="bar" id="modes"><button data-mode="ops" aria-pressed="true">Operations</button><button data-mode="growth">Growth</button><button data-mode="investor">Investor</button><span class="meta">Gates closed · $0 MRR · $0 ARR</span></nav>
+<section id="proof" hidden>
+<div id="metrics" class="totals"></div>
+<div class="bar"><input id="findDomain" type="search" placeholder="Find domain" aria-label="Find domain">
+<select id="period" aria-label="Local history window"><option>30</option><option>60</option><option>90</option></select> days
+<button id="csv">Export CSV</button><button onclick="window.print()">Print / PDF</button></div>
+<div class="wrap" id="historyPlot"></div>
+<details id="importer" class="wrap"><summary>Import GoDaddy estimates</summary>
+<p>Use a GoDaddy CSV with Domain and Estimated Value columns. Choose the source currency and export date. Optional columns include Expiration Date and Auto Renew. Matching rows replace prior estimates in this browser only.</p>
+<div class="bar"><select id="currency" aria-label="GoDaddy currency"><option value="">Currency</option><option>USD</option><option>CAD</option></select><input type="date" id="asof" aria-label="Export date"><input type="file" id="file" accept=".csv"><button id="apply">Import</button><button id="clearValues">Clear local estimates</button></div><p role="status" id="result"></p></details>
+<p id="source" class="wrap meta"></p><div class="wrap" id="records"></div>
+</section>
+<dialog id="drawer"><form method="dialog"><button style="float:right">Close</button></form><h2 id="name"></h2><div id="tabs" class="bar"></div><div id="fields"></div></dialog>
+<div id="ops"><p id="headline" style="margin:0 20px 12px;font-size:20px;font-weight:700"></p><section class="totals" id="totals"></section>
 <div class="bar">
   <input id="q" type="search" placeholder="Find site">
-  <select id="show"><option value="all">All sites</option><option value="drive">Google Drive collections</option><option value="problem">Problems only (red/yellow/grey)</option><option value="red">Red only</option><option value="green">Green only</option></select>
+  <select id="show"><option value="all">All sites</option><option value="drive">Google Drive collections</option><option value="problem">Problems only (red/yellow/grey)</option><option value="red">Red only</option><option value="yellow">Yellow</option><option value="grey">Unverified</option><option value="green">Green only</option></select>
   <button id="refresh">Check now</button>
-  <button id="notify">Turn on alerts</button>
+  <button id="speak">Read problems / stop</button><button id="notify">Turn on alerts</button>
   <span class="meta">Rechecks every 2 minutes while open.</span>
 </div>
 <div id="feed"></div>
 <div class="wrap small" id="driveNote"></div>
 <div class="wrap" id="groups"><p style="padding:0 12px">Checking every site live — this takes up to ~30 seconds…</p></div>
-<script>
+</div><script>
 const $=id=>document.getElementById(id);
 const order={red:0,yellow:1,grey:2,green:3};
 let data=null, checking=false;
@@ -92,6 +115,155 @@ function valid(report){
     report.sites.length===report.totals.sites && Number.isFinite(Date.parse(report.checkedAt)) &&
     report.sites.every(r=>typeof r?.domain==='string' && Object.hasOwn(order,r.light));
 }
+
+let mode='ops', evidence={}, observed='', selected='', tab=0;
+const estimatesKey='markett-gd-v1';
+let values=readSaved(estimatesKey)||{};
+const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const yes=v=>v===true?'Yes':v===false?'No':'—';
+const fmt=v=>v?v.currency+' '+v.amount.toLocaleString('en-CA'):'—';
+const issue=r=>(r.light!=='green'&&!r.sleeping)||r.stock?.low;
+const link=r=>'<button class="record" data-domain="'+esc(r.domain)+'">'+esc(r.domain)+'</button>';
+const indexOfSite=g=>g?.officialConsoleReportAccessVerified && g.indexing?.dataLastUpdated && Number.isSafeInteger(g.indexing.sitewideIndexedCount)?g.indexing.sitewideIndexedCount:null;
+function parseGD(text,domains,currency,date){
+ if(!['CAD','USD'].includes(currency)||!date||!Number.isFinite(Date.parse(date))||Date.parse(date)>Date.now())throw Error('Select source currency and export date.');
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){
+   const c=text[i];
+   if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}
+   else if(!quoted&&(c===','||c==='\n')){row.push(cell.trim());cell='';if(c==='\n'){rows.push(row);row=[]}}
+   else cell+=c;
+ }
+ if(quoted)throw Error('Incomplete CSV');
+ rows.push([...row,cell.trim()]);
+ const header=rows.shift().map(s=>s.toLowerCase().replace(/[^a-z]/g,''));
+ const col=(...names)=>header.findIndex(h=>names.includes(h));
+ const d=col('domain','domainname'),v=col('estimatedvalue','estimatedvalueusd','estimatedvaluecad','godaddyestimatedvalue','godaddyappraisal','appraisedvalue');
+ if(d<0||v<0)throw Error('Missing Domain or Estimated Value column.');
+ const out={};
+ for(const a of rows){
+   const domain=a[d]?.toLowerCase();
+   if(!domains.has(domain)||!a[v])continue;
+   if(a.length!==header.length||out[domain])throw Error('Check duplicate or malformed row for '+domain);
+   const token=(header[v]+' '+(a[col('currency')]||'')+' '+a[v]).toUpperCase();
+   if(currency==='USD'?/CAD|C\$/.test(token):/USD|US\$/.test(token))throw Error('Currency mismatch for '+domain);
+   const raw=a[v].replace(/^(?:USD|CAD|US|C)?\s*\$?\s*/i,'').replace(/\s*(USD|CAD)$/i,'');
+   if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(raw))continue;
+   const amount=Number(raw.replaceAll(',',''));
+   if(!Number.isFinite(amount)||amount<=0)continue;
+   out[domain]={amount,currency,date,expiry:a[col('expirationdate','expires','expirydate')],renew:a[col('autorenew','autorenewal')]};
+ }
+ if(!Object.keys(out).length)throw Error('No exact numeric appraisals matched monitored domains.');
+ return out;
+}
+$('apply').onclick=async()=>{
+ try{
+  if(!data||!$('file').files.length)throw Error('Wait for the site list and select a CSV.');
+  const patch=parseGD(await $('file').files[0].text(),new Set(data.sites.map(r=>r.domain)),$('currency').value,$('asof').value);
+  const next={...values,...patch};
+  localStorage.setItem(estimatesKey,JSON.stringify(next));values=next;
+  $('result').textContent=Object.keys(patch).length+' matching estimates imported.';render();
+ }catch(e){$('result').textContent=e.message}
+};
+$('clearValues').onclick=()=>{if(confirm('Clear imported estimates in this browser?')){localStorage.removeItem(estimatesKey);values={};$('result').textContent='Cleared';render()}};
+function details(){
+ const r=data.sites.find(s=>s.domain===selected);if(!r)return $('drawer').close();
+ const x=evidence[selected],g=x?.gsc,v=values[selected];
+ $('name').textContent=selected;
+ $('tabs').innerHTML=['Publishing','Search','Technical','Asset'].map((s,i)=>'<button data-tab="'+i+'" aria-pressed="'+(tab===i)+'">'+s+'</button>').join('');
+ const fields=[
+ {'Last post':r.lastPost?.at||r.lastPost?.date,'Target':r.target||(r.everyMinutes?every(r.everyMinutes):null),'Queued':r.written?.queued,'Stock':r.stock?.count,'Failures · 24h':r.failuresLast24h,'Last failure':r.lastFailure?.title,'Issues':r.problems?.join(' · ')||'None reported'},
+ {'Checked':x?.checkedAt,'Google coverage':g?.status,'Processed sitemap without errors':yes(g?.processedZeroErrorSitemapPresent),'Indexed homepage sample':yes(g?.indexing?.homepageIndexedSampleVerified),'Sitewide indexed':indexOfSite(g),'Index data through':g?.indexing?.dataLastUpdated,'Bing verified':yes(x?.bing?.verified),'Bing indexed':x?.bing?.indexedCount,'Clicks / impressions':'Unavailable'},
+ {'HTTP':r.httpStatus,'Homepage text characters':r.htmlText,'Parsed JSON-LD types':r.schemaTypes?.join(', ')??null,'Sitemap records':g?.sitemapEvidence?.length,'AI traffic / llms.txt':'Unavailable'},
+ {'GoDaddy estimate':fmt(v),'Export date':v?.date,'Expires':v?.expiry,'Auto-renew':v?.renew,'Gates':'Closed','Paid sponsors / listings':'0 / 0','MRR / ARR':'$0 / $0'}
+ ][tab];
+ $('fields').innerHTML=Object.entries(fields).map(([k,val])=>'<p>'+esc(k)+'<b>'+esc(val===''?'None detected':val)+'</b></p>').join('')+'<small>— indicates missing evidence.</small>';
+}
+document.addEventListener('click',e=>{
+ const a=e.target.dataset;
+ if(a.domain){selected=a.domain;tab=mode==='growth'?1:mode==='investor'?3:0;details();$('drawer').showModal()}
+ if(a.tab!=null){tab=Number(a.tab);details()}
+ if(a.mode){if($('drawer').open)$('drawer').close();mode=a.mode;$('legend').hidden=$('ops').hidden=mode!=='ops';$('proof').hidden=mode==='ops';for(const b of $('modes').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.mode===mode);proof()}
+});
+function getRows(){
+ return data.sites.filter(r=>r.domain.includes($('findDomain').value.trim().toLowerCase())).map(r=>{
+ const x=evidence[r.domain],g=x?.gsc,v=values[r.domain];
+ return mode==='growth'?[r.domain,yes(g?.canonicalCoveredByReadableProperty),yes(g?.processedZeroErrorSitemapPresent),indexOfSite(g),g?.indexing?.dataLastUpdated,yes(x?.bing?.verified),r.schemaTypes?.length,x?.checkedAt]:
+ [r.domain,yes(r.up),r.sleeping?'Break':r.uptimeOnly?'Uptime only':r.light,r.postsLast24h,v?.amount,v?.currency,v?.date,v?.expiry,0];
+ });
+}
+const columns=()=>mode==='growth'?['Domain','GSC access','Clean sitemap','Google indexed','Data through','Bing verified','JSON-LD types','Evidence check']:['Domain','Up','Pulse','Posts 24h','GoDaddy estimate','Currency','Export date','Expires','MRR'];
+function proof(){
+ if(mode==='ops')return;
+ if(!data){$('records').textContent='Waiting for site report…';return}
+ const s=data.sites,n=s.length, growth=mode==='growth';
+ const count=f=>s.filter(f).length;
+ const known=s.map(r=>values[r.domain]).filter(Boolean);
+ const sums=['USD','CAD'].flatMap(c=>{const a=known.filter(v=>v.currency===c);return a.length?[fmt({currency:c,amount:a.reduce((t,v)=>t+v.amount,0)})]:[]});
+ const scheduled=s.filter(r=>!r.sleeping&&!r.uptimeOnly);
+ const cards=growth?[
+ ['GSC access',count(r=>evidence[r.domain]?.gsc?.canonicalCoveredByReadableProperty)+' / '+n],
+ ['Clean sitemaps',count(r=>evidence[r.domain]?.gsc?.processedZeroErrorSitemapPresent)],
+ ['Sitewide Google reports',count(r=>indexOfSite(evidence[r.domain]?.gsc)!=null)],
+ ['Bing verified',count(r=>evidence[r.domain]?.bing?.verified)],
+ ['JSON-LD detected',count(r=>r.schemaTypes?.length)]]:
+ [['Sites up',data.totals.up+' / '+n],['On time now',scheduled.filter(r=>r.light==='green').length+' / '+scheduled.length],['Known posts · 24h',data.totals.postsLast24h],['GoDaddy · '+known.length+' / '+n,sums.join(' + ')||'Pending'],['Gates closed · MRR / ARR','$0 / $0']];
+ $('metrics').innerHTML=cards.map(([label,val])=>'<div class="tot"><span>'+esc(label)+'</span><strong>'+esc(val)+'</strong></div>').join('');
+ $('importer').hidden=growth;
+ $('source').textContent='Pulse · '+stamp(data)+' · '+(growth?'Google / Bing evidence · '+(observed||'Unavailable')+' · Counts show positive evidence only. JSON-LD detection does not establish AI traffic.':'GoDaddy estimates from local CSV only. Partial sums exclude missing estimates. Revenue supplied by owner.')+' — means unavailable. Cards cover the full watch list.';
+ const h=columns(),rows=getRows();
+ $('records').innerHTML='<table><thead><tr>'+h.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map((v,i)=>'<td data-label="'+h[i]+'">'+(i?esc(v):link({domain:v}))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(!rows.length?'No matches':'');
+ plot();
+}
+
+function plot(){
+ const days=Number($('period').value),log=readSaved('markett-history')||{};
+ const rows=Object.entries(log).filter(([d])=>Date.parse(d)>Date.now()-days*86400000).sort();
+ const y=mode==='growth'?1:0;
+ const points=rows.filter(([,a])=>a[y]!=null).map(([d,a])=>[d,a[y]]);
+ $('historyPlot').innerHTML='<b>'+ (y?'Sites with JSON-LD':'Sites up')+' · '+days+' days</b> <span class="meta">Latest daily check in this browser · '+points.length+' days observed</span>'+
+ (points.length>1?'<svg viewBox="0 0 900 80" preserveAspectRatio="none">'+points.map(([d,v])=>'<rect fill="#65b9ee" x="'+(900*(1-(Date.now()-Date.parse(d))/(86400000*days)))+'" y="'+(78-v*75/Math.max(data.sites.length,v))+'" width="6" height="'+(v*75/Math.max(data.sites.length,v))+'"><title>'+d+' · '+v+'</title></rect>').join('')+'</svg>':'');
+}
+$('period').onchange=proof;$('findDomain').oninput=proof;
+$('csv').onclick=()=>{
+ if(!data)return;
+ const quote=v=>'"'+String(v??'').replace(/^\s*[=+@-]/,"'const saved=").replaceAll('"','""')+'"';
+ const csv=[columns().concat('Pulse UTC','Gates','Source'),...getRows().map(a=>a.concat(data.checkedAt,'Closed',mode==='growth'?'Search connector + pulse':a[4]!=null?'GoDaddy CSV + pulse':'Pulse'))].map(a=>a.map(quote).join(',')).join('\r\n');
+ const a=document.createElement('a');a.download='MarkEtt-'+mode+'-'+data.checkedAt.slice(0,10)+'.csv';a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+$('speak').onclick=()=>{
+ if(!data||!window.speechSynthesis)return;
+ if(speechSynthesis.speaking)return speechSynthesis.cancel();
+ const bad=data.sites.filter(issue);
+ speechSynthesis.speak(new SpeechSynthesisUtterance(bad.length+' sites need attention. '+bad.map(r=>r.domain+' '+(r.problems?.join(', ')|| (r.stock?.low?'low stock':r.light))).join('. ')));
+};
+$('speak').hidden=!window.speechSynthesis;
+async function searchEvidence(){
+ try{
+ const res=await fetch('https://raw.githubusercontent.com/SHTFTV/markett-ca/search-worker-state/search-connector-evidence.json',{signal:AbortSignal.timeout(15000)});
+ if(!res.ok)return;
+ const x=await res.json();if(x.schemaVersion!==1||!Array.isArray(x.sites))return;
+ evidence=Object.fromEntries(x.sites.map(r=>[r.domain,r]));observed=x.observedAt;proof();if($('drawer').open)details();
+ }catch{}
+}
+searchEvidence();setInterval(searchEvidence,3600000);
+async function sweep(res){
+ if(!res.headers.get('Content-Type')?.includes('ndjson'))return res.json();
+ const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
+ let buffer='';
+ while(true){
+ const {value,done}=await reader.read();if(done)break;
+ buffer+=value;
+ const lines=buffer.split('\n');buffer=lines.pop();
+ for(const line of lines){
+ const msg=JSON.parse(line);if(msg.report)return msg.report;
+ if(msg.error)throw Error(msg.error);
+ $('status').textContent='Checked '+msg.done+' / '+msg.total+' sites';
+ }
+ }
+ throw Error('Incomplete stream');
+}
+
 const saved=readSaved('pulse-prev');
 const prev=saved && typeof saved==='object' && !Array.isArray(saved) ? saved : {};
 const stamp=r=>new Date(r.checkedAt).toLocaleString('en-CA',{timeZone:'America/Vancouver',dateStyle:'medium',timeStyle:'short'})+' PT';
@@ -108,44 +280,53 @@ function alertUser(title,body){if('Notification'in window&&Notification.permissi
 function render(){
   if(!data)return;
   const t={...data.totals};
+  const log=readSaved('markett-history')||{};
+  log[new Date(data.checkedAt).toISOString().slice(0,10)]=[t.up,data.sites.some(r=>r.schemaTypes)?data.sites.filter(r=>r.schemaTypes?.length).length:null];
+  save('markett-history',Object.fromEntries(Object.entries(log).sort().slice(-91)));
+  proof();if($('drawer').open)details();
+  for(const o of $('show').options){
+    if(o.value==='drive')continue;
+    const size=data.sites.filter(r=>o.value==='all'||(o.value==='problem'?issue(r):r.light===o.value&&!r.sleeping&&!(r.uptimeOnly&&o.value==='green'))).length;
+    o.textContent=o.textContent.split(' (')[0]+' ('+size+')';
+  }
   t.sleeping=data.sites.filter(r=>r.sleeping).length;
   t.grey-=t.sleeping;
   t.green=data.sites.filter(r=>r.light==='green'&&!r.uptimeOnly).length;
-  $('headline').innerHTML=t.red?`🔴 ${t.red} site${t.red>1?'s':''} need${t.red>1?'':'s'} attention${t.writtenNotLive?` · ${t.writtenNotLive} with posts written but not going live`:''} · ${t.green} on time`:t.yellow?`🟡 ${t.yellow} running late · ${t.green} on time`:`🟢 All ${t.green} sites on time`;document.title=(t.red?'🔴 '+t.red+' · ':'')+'MarkEtt command centre';
+  $('headline').innerHTML=t.red?`🔴 ${t.red} site${t.red>1?'s':''} need${t.red>1?'':'s'} attention${t.writtenNotLive?` · ${t.writtenNotLive} with posts written but not going live`:''} · ${t.green} on time`:t.yellow?`🟡 ${t.yellow} running late · ${t.green} on time`:`🟢 ${t.green} on time · ${t.grey} unverified`;document.title=(t.red?'🔴 '+t.red+' · ':'')+'MarkEtt command centre';
   $('totals').innerHTML=[['green','🟢 Publishing on time'],['yellow','🟡 Late'],['red','🔴 Overdue'],['grey','⚪ Unverified'],...(t.sleeping ? [['sleeping','🌙 Overnight break']] : [])].map(([k,l])=>`<div class="tot ${k}"><strong>${t[k]}</strong><span>${l}</span></div>`).join('')+
-    `<div class="tot ${t.down&&t.down.length?'red':'green'}"><strong>${t.up??'—'} / ${t.sites}</strong><span>Sites up${t.down&&t.down.length?' · down: '+t.down.join(', '):''}</span></div><div class="tot"><strong>${t.postsLast24h}</strong><span>Posts last 24 h${data.sites.some(r=>r.timedPostsLast24h!=null)?' · known times only':''}</span></div><div class="tot ${t.writtenNotLive?'red':''}"><strong>${t.writtenNotLive??'—'}</strong><span>Written but not reaching site</span></div><div class="tot"><strong>${t.failuresLast24h}</strong><span>Failed attempts 24 h</span></div><div class="tot"><strong>${t.knownValue?money(t.knownValue):'—'}</strong><span>Portfolio worth (set)</span></div>`;
+    `<div class="tot ${t.down&&t.down.length?'red':'green'}"><strong>${t.up??'—'} / ${t.sites}</strong><span>Sites up${t.down&&t.down.length?' · down: '+t.down.join(', '):''}</span></div><div class="tot"><strong>${t.postsLast24h}</strong><span>Posts last 24 h${data.sites.some(r=>r.timedPostsLast24h!=null)?' · known times only':''}</span></div><div class="tot ${t.writtenNotLive?'red':''}"><strong>${t.writtenNotLive??'—'}</strong><span>Written but not reaching site</span></div><div class="tot"><strong>${t.failuresLast24h}</strong><span>Failed attempts 24 h</span></div>`;
   const q=$('q').value.toLowerCase(), show=$('show').value;
   const driveRows=data.sites.filter(r=>r.drive);
   $('show').querySelector('option[value="drive"]').textContent='Google Drive collections ('+driveRows.length+')';
   $('driveNote').textContent=show==='drive' ? driveRows.reduce((sum,r)=>sum+r.drive.files,0).toLocaleString('en-CA')+' source files across '+driveRows.length+' sites. Includes drafts and published articles. Only verified releases affect the lights.' : '';
-  const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||(show==='drive' && !!r.drive)||(show==='problem'?((r.light!=='green'&&!r.sleeping)||r.stock?.low):r.light===show))
+  const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||(show==='drive' && !!r.drive)||(show==='problem'?((r.light!=='green'&&!r.sleeping)||r.stock?.low):r.light===show&&!r.sleeping&&!(show==='green'&&r.uptimeOnly)))
     .sort((a,b)=>(order[a.light]-order[b.light])||((b.overdueMinutes??1e9)-(a.overdueMinutes??1e9)));
   const rowHtml=r=>{
     const lp=r.lastPost, isNew=lp&&prev[r.domain]&&prev[r.domain]!==lp.url;
     const published=lp?.date ? lp.date+' · Pacific date only' : lp?.at ? new Date(lp.at).toLocaleString('en-CA',{timeZone:'America/Vancouver',dateStyle:'medium',timeStyle:'short'})+' PT' : '';
     const age=r.ageDays==null?ago(r.ageMinutes):r.ageDays===0?'Today':r.ageDays===1?'Yesterday':r.ageDays+' days ago';
-    return `<tr><td><span class="dot ${r.light}"></span><a class="site" href="https://${r.domain}/" target="_blank" rel="noopener">${r.domain}</a>${r.up?'':' <span class="small">(DOWN)</span>'}</td>
+    return `<tr><td><span class="dot ${r.light}"></span><a class="site" href="https://${r.domain}/" target="_blank" rel="noopener" aria-label="Open ${esc(r.domain)} website">↗</a> ${link(r)}${r.up?'':' <span class="small">(DOWN)</span>'}</td>
     <td>${lp?`<a href="${lp.url}" target="_blank" rel="noopener">${(lp.title||lp.url).replace(/</g,'&lt;').slice(0,110)}</a>${isNew?'<span class="new">NEW</span>':''}<div class="small">${published}</div>`:'<span class="small">No post found</span>'}</td>
     <td>${r.stock ? `<strong>${r.stock.count===0?'🔴':r.stock.low?'🟡':r.stock.reserve?'📦':'🟢'} ${r.stock.count}</strong><div class="small">${r.domain==='rentafurnace.com'?'Approved guides':r.stock.reserve?'Reserve':r.stock.scheduled?'Scheduled':'Image checked'} · ${new Date(r.stock.checkedAt).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'})}</div>` : Number.isSafeInteger(r.written?.queued) ? '<strong>'+r.written.queued+'</strong><div class="small">Queued ahead</div>' : r.drive ? '' : '<span class="small">Unknown</span>'}${r.drive?`<div><strong>Drive · ${r.drive.files}</strong> source files</div><div class="small">Checked ${r.drive.checkedOn} · Daily scan ${r.drive.slot} PT</div>`:''}</td>
     <td class="age ${r.light}">${age}${r.overdueMinutes?`<div class="small">${ago(r.overdueMinutes)} overdue</div>`:''}</td>
     <td>${r.uptimeOnly?'Not set yet':every(r.everyMinutes||1440)}${r.target?`<div class="small">${r.target}</div>`:''}</td>
     <td>${r.timedPostsLast24h!=null?'<span class="small">Exact count unknown</span>':'<strong>'+(r.postsLast24h??0)+'</strong> live'}${r.written?`<div class="${r.writtenNotLive?'problems':'small'}">${r.written.last24h} written${r.writtenNotLive?' — not on site':''}</div>`:''}${r.failuresLast24h?`<div class="problems">${r.failuresLast24h} failed</div>`:''}</td>
     <td class="problems">${(r.problems||[]).join('<br>')}${r.lastFailure?`<div class="small">Last failure: ${(r.lastFailure.title||'').replace(/</g,'&lt;').slice(0,90)}${r.lastFailure.runUrl?` <a href="${r.lastFailure.runUrl}" target="_blank" rel="noopener">run ↗</a>`:''}</div>`:''}</td>
-    <td>${money(r.value)}</td></tr>`;};
+    <td>${esc(fmt(values[r.domain]))}</td></tr>`;};
   const G=[['red','🔴 Needs attention now — overdue or down'],['yellow','🟡 Running late'],['sleeping','🌙 Overnight break'],['grey','⚪ Can\'t confirm posts'],['green','🟢 Publishing on time'],['up','🟢 Up — posting schedule not set yet']];
-  const head='<thead><tr><th>Site</th><th>Last post</th><th>Queue</th><th>Time since</th><th>Supposed to post</th><th>Posts 24 h<div class="small">live vs written</div></th><th>Problems</th><th>Worth</th></tr></thead>';
+  const head='<thead><tr><th>Site</th><th>Last post</th><th>Queue</th><th>Time since</th><th>Supposed to post</th><th>Posts 24 h<div class="small">live vs written</div></th><th>Problems</th><th>GoDaddy</th></tr></thead>';
   const expanded=$('groups').querySelector('details[open]');
   $('groups').innerHTML=G.map(([k,label])=>{const g=rows.filter(r=>r.sleeping?k==='sleeping':k==='up'?(r.uptimeOnly&&r.light==='green'):(r.light===k&&!(k==='green'&&r.uptimeOnly)));if(!g.length)return'';const block=`<table>${head}<tbody>${g.map(rowHtml).join('')}</tbody></table>`;return (k==='green')?`<details class="grp"${expanded||show==='drive'?' open':''}><summary><h2 style="display:inline;font-size:19px">${label} <span class="small">(${g.length}) · tap to show</span></h2></summary>${block}</details>`:`<h2 style="margin:22px 12px 6px;font-size:19px">${label} <span class="small">(${g.length})</span></h2>${block}`;}).join('')||'<p style="padding:0 12px">No sites match.</p>';
 }
-async function load(){
+async function load(manual=false){
   if(checking)return;
   checking=true;
   $('status').textContent=data?'Showing '+stamp(data)+' · refreshing…':'Checking all sites…';
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),115000);
   try{
-    const res=await fetch('/api/pulse',{cache:'no-store',signal:controller.signal}); if(!res.ok)throw Error('HTTP '+res.status);
-    const next=await res.json(); if(!valid(next))throw Error('Incomplete site report');
+    const res=await fetch(manual?'/api/pulse?progress=1':'/api/pulse',{cache:'no-store',signal:controller.signal}); if(!res.ok)throw Error('HTTP '+res.status);
+    const next=await sweep(res); if(!valid(next))throw Error('Incomplete site report');
     if(data && Date.parse(next.checkedAt)<Date.parse(data.checkedAt))throw Error('Older report received');
     const old=data;
     display(next);
@@ -167,14 +348,14 @@ async function load(){
     if(!data)$('groups').textContent='No report available yet. Use Check now to retry.';
   }finally{clearTimeout(timer);checking=false;}
 }
-$('q').oninput=render;$('show').onchange=render;$('refresh').onclick=load;
+$('q').oninput=render;$('show').onchange=render;$('refresh').onclick=()=>load(true);
 $('notify').onclick=async()=>{if(!('Notification'in window))return alert('This browser has no notifications.');const p=await Notification.requestPermission();$('notify').textContent=p==='granted'?'Alerts on':'Alerts blocked';};
 if('Notification'in window&&Notification.permission==='granted')$('notify').textContent='Alerts on';
 try {
   const cached=readSaved('pulse-report-v1');
   if(valid(cached))display(cached);
 } catch {}
-load();setInterval(load,120000);
+load(!data);setInterval(load,120000);
 </script>
 <p style="padding:10px 20px 30px" class="meta"><a href="/records">Detailed records</a></p>
 </body>
