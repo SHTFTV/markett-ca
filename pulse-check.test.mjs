@@ -177,3 +177,27 @@ test('switching to an hourly cadence disables the daily calendar logic',async t=
   assert.equal(r.light,'red');
   assert.equal(r.ageDays,undefined);
 });
+
+for (const variant of ['verified', 'blank app shell', 'foreign feed', 'wrong date', 'redirected article']) {
+  test('separate www evidence preserves the 451 outage · ' + variant, async t => {
+    const origin = 'https://www.roofers.io', url = origin + '/blog/tests/';
+    const datePublished = variant === 'wrong date' ? '2026-12-14T00:00:00Z' : stamp;
+    const page = variant === 'blank app shell' ? '<div id="root"></div>' :
+      '<script type="application/ld+json">' + JSON.stringify({'@type':'BlogPosting',url,datePublished,headline:'Guide'}) + '</script>';
+    t.mock.method(global,'fetch', async href => {
+      if (href.includes('.supabase.co')) return Response.json([]);
+      if (href === 'https://roofers.io/') return new Response('',{status:451});
+      if (href === origin+'/feed.xml') return new Response(item(variant === 'foreign feed' ? article : url));
+      if (href === url) return {ok:true,status:200,url:variant === 'redirected article'?article:url,text:async()=>page};
+      throw new Error('Unexpected request');
+    });
+    const {sites:[row]} = await checkAll({sites:[config.sites.find(s=>s.domain==='roofers.io')]},{now});
+    assert.equal(row.light,'red');
+    assert.equal(row.httpStatus,451);
+    assert.equal(row.up,false);
+    assert.equal(row.uptimeOnly,true);
+    assert.equal(row.overdueMinutes,null);
+    assert.equal(row.postsLast24h,variant==='verified'?1:0);
+    assert.equal(row.lastPost?.url,variant==='verified'?url:undefined);
+  });
+}
