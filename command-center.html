@@ -92,7 +92,7 @@ dialog::backdrop{background:#020912ad}dialog .bar{padding:0 0 14px}
 <div id="ops"><p id="headline" style="margin:0 20px 12px;font-size:20px;font-weight:700"></p><section class="totals" id="totals"></section>
 <div class="bar">
   <input id="q" type="search" placeholder="Find site">
-  <select id="show"><option value="all">All sites</option><option value="drive">Google Drive collections</option><option value="problem">Problems only (red/yellow/grey)</option><option value="red">Red only</option><option value="yellow">Yellow</option><option value="grey">Unverified</option><option value="green">Green only</option></select>
+  <select id="show"><option value="all">All sites</option><option value="drive">Google Drive collections</option><option value="publishers">Publisher audit</option><option value="shared">Shared task only</option><option value="check">Publisher unverified</option><option value="external">Dedicated external task</option><option value="native">Built-in publisher</option><option value="problem">Problems only (red/yellow/grey)</option><option value="red">Red only</option><option value="yellow">Yellow</option><option value="grey">Unverified</option><option value="green">Green only</option></select>
   <button id="refresh">Check now</button>
   <button id="speak">Read problems / stop</button><button id="notify">Turn on alerts</button>
   <span class="meta">Rechecks every 2 minutes while open.</span>
@@ -143,6 +143,111 @@ function appraisal(n){return values[n]??(n==='xn--ao-bja.io'?values['aéo.io']:n
 const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const yes=v=>v===true?'Yes':v===false?'No':'—';
 const fmt=v=>v?.raw?(v.raw+(v.currency?' ('+v.currency+')':'')):v?v.currency+' '+v.amount.toLocaleString('en-CA'):'—';
+// Manual review of configured publishers. Never infer a successful run from this map.
+const publisherAudit={
+ "kongtractors.com": [
+  "native",
+  "Daily GitHub publisher · 15:41 UTC"
+ ],
+ "sparkys.tv": [
+  "native",
+  "Daily GitHub publisher with retry"
+ ],
+ "beewarm.ca": [
+  "native",
+  "Daily neighbourhood publisher"
+ ],
+ "videographers.io": [
+  "native",
+  "Daily GitHub publisher with retry"
+ ],
+ "industryarmymarketing.com": [
+  "native",
+  "Hourly prepared article workflow"
+ ],
+ "eyespyr.com": [
+  "native",
+  "Timed server releases · 4 hours"
+ ],
+ "talc.tv": [
+  "native",
+  "Scheduled Vercel worker"
+ ],
+ "financialadvisors.io": [
+  "check",
+  "Publisher workflow · original guide releases unconfirmed"
+ ],
+ "weddings.io": [
+  "external",
+  "Four-hour task · GitHub writer disabled"
+ ],
+ "abbotsford.io": [
+  "external",
+  "Daily seller guide task"
+ ],
+ "approvedhomeloans.ca": [
+  "external",
+  "Daily editorial reserve task"
+ ],
+ "gasfitter.ca": [
+  "external",
+  "Daily Vancouver guide task"
+ ],
+ "painters.tv": [
+  "external",
+  "Daily journal task"
+ ],
+ "caterers.tv": [
+  "external",
+  "Four-hour journal task"
+ ],
+ "promows.com": [
+  "shared",
+  "Drive task · import script only"
+ ],
+ "livingwellfestivals.com": [
+  "shared",
+  "Drive task · release script and queue"
+ ],
+ "kitchencabinets.io": [
+  "shared",
+  "Drive task · site timer checks status"
+ ],
+ "canadagasfireplaces.ca": [
+  "shared",
+  "Drive task · static build"
+ ],
+ "animalhospitals.io": [
+  "check",
+  "Drive task · site publisher unverified"
+ ],
+ "snowremovalmarketing.com": [
+  "check",
+  "Drive task · queue detected, timer unverified"
+ ],
+ "bugout.tv": [
+  "check",
+  "Drive task · no source files found"
+ ],
+ "buildershaus.com": [
+  "check",
+  "Drive task · no source files found"
+ ],
+ "excavators.tv": [
+  "shared",
+  "Portfolio task · Netlify copy · no matching Drive folder"
+ ]
+};
+const publisherLabels={native:'Built-in publisher',external:'Dedicated external task',shared:'Shared task only',check:'Publisher unverified'};
+const publisherFilter=v=>v==='publishers'||Object.hasOwn(publisherLabels,v);
+function publisherMatch(row,v){
+ const item=publisherAudit[row.domain];
+ return !!item&&(v==='publishers'||item[0]===v);
+}
+function publisherNote(row){
+ const item=publisherAudit[row.domain];
+ return item ? '<div class="small" style="margin-top:6px"><b>'+esc(publisherLabels[item[0]])+'</b><br>'+esc(item[1])+'</div>' : '';
+}
 const issue=r=>(r.light!=='green'&&!r.sleeping)||r.stock?.low;
 const link=r=>'<button class="record" data-domain="'+esc(r.domain)+'">'+esc(r.domain)+'</button>';
 const indexOfSite=g=>g?.officialConsoleReportAccessVerified && g.indexing?.dataLastUpdated && Number.isSafeInteger(g.indexing.sitewideIndexedCount)?g.indexing.sitewideIndexedCount:null;
@@ -193,7 +298,7 @@ function details(){
  $('name').textContent=selected;
  $('tabs').innerHTML=['Publishing','Search','Technical','Asset'].map((s,i)=>'<button data-tab="'+i+'" aria-pressed="'+(tab===i)+'">'+s+'</button>').join('');
  const fields=[
- {'Last post':r.lastPost?.at||r.lastPost?.date,'Target':r.target||(r.everyMinutes?every(r.everyMinutes):null),'Queued':r.written?.queued,'Stock':r.stock?.count,'Failures · 24h':r.failuresLast24h,'Last failure':r.lastFailure?.title,'Issues':r.problems?.join(' · ')||'None reported'},
+ {'Last post':r.lastPost?.at||r.lastPost?.date,'Target':r.target||(r.everyMinutes?every(r.everyMinutes):null),'Publishing setup':publisherAudit[r.domain]?.join(' · '),'Queued':r.written?.queued,'Stock':r.stock?.count,'Failures · 24h':r.failuresLast24h,'Last failure':r.lastFailure?.title,'Issues':r.problems?.join(' · ')||'None reported'},
  {'Checked':x?.checkedAt,'Google coverage':g?.status,'Processed sitemap without errors':yes(g?.processedZeroErrorSitemapPresent),'Indexed homepage sample':yes(g?.indexing?.homepageIndexedSampleVerified),'Sitewide indexed':indexOfSite(g),'Index data through':g?.indexing?.dataLastUpdated,'Bing verified':yes(x?.bing?.verified),'Bing indexed':x?.bing?.indexedCount,'Clicks / impressions':'Unavailable'},
  {'HTTP':r.httpStatus,'Homepage text characters':r.htmlText,'Parsed JSON-LD types':r.schemaTypes?.join(', ')??null,'Sitemap records':g?.sitemapEvidence?.length,'AI traffic / llms.txt':'Unavailable'},
  {'GoDaddy estimate':fmt(v),'Export date':v?.date,'Expires':v?.expiry,'Auto-renew':v?.renew,'Gates':'Closed','Paid sponsors / listings':'0 / 0','MRR / ARR':'$0 / $0'}
@@ -309,7 +414,7 @@ function render(){
   proof();if($('drawer').open)details();
   for(const o of $('show').options){
     if(o.value==='drive')continue;
-    const size=data.sites.filter(r=>o.value==='all'||(o.value==='problem'?issue(r):r.light===o.value&&!r.sleeping&&!(r.uptimeOnly&&o.value==='green'))).length;
+    const size=data.sites.filter(r=>o.value==='all'||publisherMatch(r,o.value)||(o.value==='problem'?issue(r):r.light===o.value&&!r.sleeping&&!(r.uptimeOnly&&o.value==='green'))).length;
     o.textContent=o.textContent.split(' (')[0]+' ('+size+')';
   }
   t.sleeping=data.sites.filter(r=>r.sleeping).length;
@@ -322,7 +427,8 @@ function render(){
   const driveRows=data.sites.filter(r=>r.drive);
   $('show').querySelector('option[value="drive"]').textContent='Google Drive collections ('+driveRows.length+')';
   $('driveNote').textContent=show==='drive' ? driveRows.reduce((sum,r)=>sum+r.drive.files,0).toLocaleString('en-CA')+' source files across '+driveRows.length+' sites. Includes drafts and published articles. Only verified releases affect the lights.' : '';
-  const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||(show==='drive' && !!r.drive)||(show==='problem'?((r.light!=='green'&&!r.sleeping)||r.stock?.low):r.light===show&&!r.sleeping&&!(show==='green'&&r.uptimeOnly)))
+  if(publisherFilter(show)) $('driveNote').textContent='Publisher audit · 15 Dec 2026 · 22 Drive sites plus Excavators.tv. Shared task only means no dedicated publisher was found. Lights reflect live posts. Sites outside this review are excluded.';
+  const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||publisherMatch(r,show)||(show==='drive' && !!r.drive)||(show==='problem'?((r.light!=='green'&&!r.sleeping)||r.stock?.low):r.light===show&&!r.sleeping&&!(show==='green'&&r.uptimeOnly)))
     .sort((a,b)=>(order[a.light]-order[b.light])||((b.overdueMinutes??1e9)-(a.overdueMinutes??1e9)));
   const rowHtml=r=>{
     const lp=r.lastPost, isNew=lp&&prev[r.domain]&&prev[r.domain]!==lp.url;
@@ -332,14 +438,14 @@ function render(){
     <td>${lp?`<a href="${lp.url}" target="_blank" rel="noopener">${(lp.title||lp.url).replace(/</g,'&lt;').slice(0,110)}</a>${isNew?'<span class="new">NEW</span>':''}<div class="small">${published}</div>`:'<span class="small">No post found</span>'}</td>
     <td>${r.stock ? `<strong>${r.stock.count===0?'🔴':r.stock.low?'🟡':r.stock.reserve?'📦':'🟢'} ${r.stock.count}</strong><div class="small">${r.domain==='mixedmartialarts.io'&&r.stock.scheduled?'Scheduled on Vercel':r.domain==='sparkys.tv'?'Journal queue':r.domain==='rentafurnace.com'?'Approved guides':r.stock.reserve?'Reserve':r.stock.scheduled?'Scheduled':'Image checked'} · ${new Date(r.stock.checkedAt).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'})}</div>` : Number.isSafeInteger(r.written?.queued) ? '<strong>'+r.written.queued+'</strong><div class="small">Queued ahead</div>' : r.drive ? '' : '<span class="small">Unknown</span>'}${r.drive?`<div><strong>Drive · ${r.drive.files}</strong> source files</div><div class="small">Checked ${r.drive.checkedOn} · Daily scan ${r.drive.slot} PT</div>`:''}</td>
     <td class="age ${r.light}">${age}${r.overdueMinutes?`<div class="small">${ago(r.overdueMinutes)} overdue</div>`:''}</td>
-    <td>${r.uptimeOnly?'Not set yet':every(r.everyMinutes||1440)}${r.target?`<div class="small">${r.target}</div>`:''}</td>
+    <td>${r.uptimeOnly?'Not set yet':every(r.everyMinutes||1440)}${r.target?`<div class="small">${r.target}</div>`:''}${publisherNote(r)}</td>
     <td>${r.timedPostsLast24h!=null?'<span class="small">Exact count unknown</span>':'<strong>'+(r.postsLast24h??0)+'</strong> live'}${r.written?`<div class="${r.writtenNotLive?'problems':'small'}">${r.written.last24h} written${r.writtenNotLive?' — not on site':''}</div>`:''}${r.failuresLast24h?`<div class="problems">${r.failuresLast24h} failed</div>`:''}</td>
     <td class="problems">${(r.problems||[]).join('<br>')}${r.lastFailure?`<div class="small">Last failure: ${(r.lastFailure.title||'').replace(/</g,'&lt;').slice(0,90)}${r.lastFailure.runUrl?` <a href="${r.lastFailure.runUrl}" target="_blank" rel="noopener">run ↗</a>`:''}</div>`:''}</td>
     <td>${esc(fmt(appraisal(r.domain)))}</td></tr>`;};
   const G=[['red','🔴 Needs attention now — overdue or down'],['yellow','🟡 Running late'],['sleeping','🌙 Overnight break'],['grey','⚪ Can\'t confirm posts'],['green','🟢 Publishing on time'],['up','🟢 Up — posting schedule not set yet']];
   const head='<thead><tr><th>Site</th><th>Last post</th><th>Queue</th><th>Time since</th><th>Supposed to post</th><th>Posts 24 h<div class="small">live vs written</div></th><th>Problems</th><th>GoDaddy</th></tr></thead>';
   const expanded=$('groups').querySelector('details[open]');
-  $('groups').innerHTML=G.map(([k,label])=>{const g=rows.filter(r=>r.sleeping?k==='sleeping':k==='up'?(r.uptimeOnly&&r.light==='green'):(r.light===k&&!(k==='green'&&r.uptimeOnly)));if(!g.length)return'';const block=`<table>${head}<tbody>${g.map(rowHtml).join('')}</tbody></table>`;return (k==='green')?`<details class="grp"${expanded||show==='drive'?' open':''}><summary><h2 style="display:inline;font-size:19px">${label} <span class="small">(${g.length}) · tap to show</span></h2></summary>${block}</details>`:`<h2 style="margin:22px 12px 6px;font-size:19px">${label} <span class="small">(${g.length})</span></h2>${block}`;}).join('')||'<p style="padding:0 12px">No sites match.</p>';
+  $('groups').innerHTML=G.map(([k,label])=>{const g=rows.filter(r=>r.sleeping?k==='sleeping':k==='up'?(r.uptimeOnly&&r.light==='green'):(r.light===k&&!(k==='green'&&r.uptimeOnly)));if(!g.length)return'';const block=`<table>${head}<tbody>${g.map(rowHtml).join('')}</tbody></table>`;return (k==='green')?`<details class="grp"${expanded||show==='drive'||publisherFilter(show)?' open':''}><summary><h2 style="display:inline;font-size:19px">${label} <span class="small">(${g.length}) · tap to show</span></h2></summary>${block}</details>`:`<h2 style="margin:22px 12px 6px;font-size:19px">${label} <span class="small">(${g.length})</span></h2>${block}`;}).join('')||'<p style="padding:0 12px">No sites match.</p>';
 }
 async function load(manual=false){
   if(checking)return;
