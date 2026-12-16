@@ -67,3 +67,17 @@ test('journal overview time cannot date a service page',()=>{
   const html='<a href="/services/washing">Wash</a><p class="latest-content-date">Latest article: <time dateTime="2026-12-16"></time></p>';
   assert.deepEqual(fromListing(html,'https://example.com/',host,now),[]);
 });
+test('a timed out home is still red and does not retry or claim a post',async t=>{
+  const calls=[];
+  t.mock.method(global,'fetch',async url=>{
+    const path=new URL(url);
+    if (path.hostname.endsWith('.supabase.co')) return Response.json([]);
+    calls.push(path.pathname);
+    throw new DOMException('Timed out','TimeoutError');
+  });
+  const {sites:[row]}=await checkAll({sites:[{domain:host,everyMinutes:null}]},{now});
+  assert.deepEqual(calls,['/']);
+  assert.equal(row.light,'red');
+  assert.equal(row.lastPost,null);
+  assert.deepEqual(row.problems,['Homepage timed out after 10 seconds']);
+});
