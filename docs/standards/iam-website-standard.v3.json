@@ -1,0 +1,265 @@
+{
+  "id": "iam-website-standard",
+  "version": 3,
+  "extends": {
+    "completionContractVersion": 2,
+    "pageQualityVersion": 1,
+    "authorities": [
+      "docs/completion/OPERATING-STANDARD.md",
+      "docs/operations/SITE-INTEGRATION.md",
+      "docs/portfolio-branding.md"
+    ],
+    "requiredChecks": [
+      "source",
+      "domain",
+      "editorial",
+      "desktop",
+      "phone",
+      "sot",
+      "bot",
+      "connections",
+      "unattended",
+      "state",
+      "recovery",
+      "alerts",
+      "google",
+      "bing",
+      "ingestion",
+      "generation",
+      "media",
+      "publishing",
+      "forms",
+      "indexing",
+      "launch",
+      "per-page-quality",
+      "four-roles",
+      "publication-source-binding"
+    ]
+  },
+  "launch": {
+    "minimumOriginalUsefulPosts": 16,
+    "minimumGuestPostingSeoPosts": 2,
+    "requiredTopicCoverage": [
+      "guest-posting",
+      "seo"
+    ],
+    "deduplicateBy": [
+      "canonicalUrl",
+      "contentHash"
+    ],
+    "neverDuplicateLaunchPosts": true
+  },
+  "presentation": {
+    "homepageCarouselCount": 1,
+    "carouselElsewhere": false,
+    "horizontal": true,
+    "visibleControls": [
+      "previous",
+      "next"
+    ],
+    "sort": "genuine-publishedAt-desc-then-canonicalUrl",
+    "sameCanonicalSourceAsFeedAndArchive": true,
+    "refreshAfterPublication": true,
+    "dateFallbacksForbidden": [
+      "buildDate",
+      "updatedAt",
+      "currentDate"
+    ],
+    "featuredOrPinnedStorySections": false,
+    "archive": "chronological-without-featured-hero",
+    "preserveUnderlyingArticlesAndOriginalDates": true
+  },
+  "routes": {
+    "requiredBindings": [
+      "home",
+      "archive",
+      "guestPost",
+      "seo",
+      "marketing"
+    ],
+    "preserveUsefulValidLegacyLinks": true,
+    "guestPostAndSeoAreDedicatedPages": true,
+    "matchingOriginalPostForEachIncludedInSixteen": true,
+    "usefulReciprocalLinks": true,
+    "substantivePagesMinimumWords": 2000,
+    "commercialTerms": "Recover actual existing canonical offering/terms; never invent prices, capability or billing"
+  },
+  "editorial": {
+    "minimumSubstantiveWords": 2000,
+    "noFiller": true,
+    "sourceAuthorshipJurisdictionAndDates": true,
+    "exceptions": [
+      {
+        "site": "theminingminute.com",
+        "kind": "mining-one-minute-brief",
+        "rule": "User-reconfirmed one-minute briefs MUST remain short; preserve sourced format exemption"
+      },
+      {
+        "kind": "utility-privacy-form",
+        "rule": "Sourced sensible exemption, never padded filler"
+      }
+    ],
+    "nonSubstantivePageException": {
+      "requires": [
+        "actual canonical source",
+        "approved type",
+        "version",
+        "reason",
+        "actual page-type review"
+      ],
+      "noBlanketSubstantiveExemption": true,
+      "guestPostSeoMarketingAreSubstantive": true
+    }
+  },
+  "discovery": [
+    "AEO/SEO/GEO/LLM readable substantive HTML",
+    "page-specific title/description/canonical and Open Graph/Twitter cards",
+    "appropriate visible-content schema and authorship",
+    "robots, sitemap, feed and internal links",
+    "useful contextual source attribution",
+    "no invented indexing, rankings, affiliations, reviews, NAP or professional claims"
+  ],
+  "brand": {
+    "faviconAndIcons": true,
+    "desktopPhoneCropsReadability": true,
+    "poweredByIamUrl": "https://www.industryarmymarketing.com/",
+    "preserveApprovedParentBrandsAndSiteRelationships": true
+  },
+  "media": {
+    "nativeWidth": 1600,
+    "nativeHeight": 900,
+    "upscalingForbidden": true,
+    "actualFileDecodeRequired": true,
+    "pixelsAreNotVisualAcceptance": true,
+    "companyOriginalWhenAvailable": true,
+    "labelApprovedOriginalIllustrations": true,
+    "creditsAndProvenance": true,
+    "shutterstockForbidden": true,
+    "announcementArtwork": {
+      "benchmarkArticle": "https://www.industryarmymarketing.com/blog/hvacr-news-joins-industry-army",
+      "benchmarkMeaning": "Legible branded explanatory lettering inside artwork; benchmark pixels are not a resolution waiver",
+      "required": [
+        "correct subject/site lettering",
+        "legible lettering",
+        "brand composition",
+        "safe crop areas",
+        "phone and desktop readability",
+        "retained failure and replacement attempt evidence"
+      ],
+      "unrelatedEditorialPhotosNeedNotHaveLettering": true,
+      "retry": "bounded replacement until pass; retain hold at exhausted budget; no bypass or starvation"
+    }
+  },
+  "siteAndBotSot": [
+    "site-specific audience/editorial angle and approved source-discovery inventory",
+    "latest approved canonical SOT loaded by every bot each actual job",
+    "version/hash/source-commit/load receipt",
+    "scoped GitHub/API and source-to-Vercel binding",
+    "existing exclusive publisher and durable queue/lease/dedup",
+    "isolated item/feed/image failures",
+    "bounded retry/backoff/no starvation",
+    "actual native runtime and same-run healthy progress",
+    "publisher, visual checker, supervisor, independent external silence watchdog",
+    "actual owner alert delivery and matching recovery",
+    "Every assignment and EVERY RUN loads3 layers: current shared standard, actual site SOT with real discovery parameters, and role-specific protocol; versions/hashes/source receipts required"
+  ],
+  "searchOnEveryTouch": {
+    "engines": [
+      "google",
+      "bing"
+    ],
+    "pendingSetup": "nonblocking-yellow",
+    "requiredPendingFields": [
+      "reason",
+      "nextAction",
+      "checkedAt",
+      "proofRef"
+    ],
+    "ownershipSitemapAndIndexingSeparate": true,
+    "unknownIndexedPages": null
+  },
+  "commandCenter": {
+    "preserveExistingColumnsAndHistory": true,
+    "preserveValuationSourceCurrencyAndAsOfDate": true,
+    "actualProductionVercelScopeDistinctFromProjects": true,
+    "scopedDurableEventReceipts": true,
+    "standardChangeQueuesEveryExistingSite": true
+  },
+  "constraints": [
+    "no competing writer or duplicate scheduler",
+    "preserve explicit review/media/safety/access holds",
+    "no purchases or credential scope expansion",
+    "no acceptance from configuration, docs, local tests or manual posts",
+    "private data and credentials never in public evidence"
+  ],
+  "unfinishedWork": {
+    "queue": "Reuse existing portfolio-rollout row and sole site-worker durable queue; no parallel coordinator",
+    "checkpoints": [
+      "source/access",
+      "site/bot SOTs",
+      "launch content",
+      "homepage/archive",
+      "media/pages",
+      "search touch",
+      "native runtime",
+      "delivery/recovery"
+    ],
+    "requires": [
+      "persist before side effects",
+      "exclusive writer/lease",
+      "idempotent result and recovery receipt",
+      "bounded backoff and no starvation across sites/items",
+      "continue unaffected work"
+    ],
+    "humanRequiredKinds": [
+      "credential-unavailable",
+      "provider-consent",
+      "purchase",
+      "review-hold"
+    ],
+    "missingAdapter": "installation/assignment work, not invented provider consent",
+    "stateEvidence": [
+      "assigned",
+      "code-installed",
+      "deployed",
+      "native-running"
+    ],
+    "noArbitraryAdminAccessClaim": true
+  },
+  "centralPerPublication": {
+    "channel": "Reuse existing publication-results reader and latest-post-image path",
+    "required": [
+      "stable publication ID",
+      "site/title/live URL",
+      "actual original publishedAt/verifiedAt",
+      "featured image URL/credit/type",
+      "shared standard and site SOT versions",
+      "actual trigger/run receipt",
+      "visual result",
+      "reader delivery",
+      "rendered thumbnail and matching timestamp",
+      "idempotent retry and retained failures"
+    ],
+    "draftsFailedPreparedNotPublished": true,
+    "missingImage": "Visible exact hold; independent items continue; never fabricate thumbnail or date"
+  },
+  "onboarding": {
+    "appliesTo": [
+      "new",
+      "existing",
+      "migrated"
+    ],
+    "everyAssignmentAndEveryRun": [
+      "latest approved shared standard",
+      "latest actual site editorial/discovery SOT",
+      "latest role-specific protocol"
+    ],
+    "requiredEvidence": [
+      "canonical source ref",
+      "version",
+      "content hash",
+      "actual role/job/run load"
+    ],
+    "missingLayer": "Hold affected dependent step; install missing source/discovery/role binding through existing owner; no assignment/native equivalence"
+  }
+}
