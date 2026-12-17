@@ -229,3 +229,11 @@ test('wedding editions use the Pacific day and do not alarm overnight',()=>{
  scheduleFor(r,Date.parse('2026-12-17T05:00Z'));assert.equal(r.light,'green');assert.match(r.nextTarget,/2026-12-17 07:00/);
  r.postsTodayPT=1;scheduleFor(r,Date.parse('2026-12-17T05:00Z'));assert.equal(r.light,'red');
 });
+
+test('separate property holds, resolved records and genuine faults', async () => {
+  const {fromReceipts} = await import('./lib/pulse-check.mjs');
+  const row = {id:'loveourlistings.com:hold:123',status:'failed',checkedAt:stamp,sourceUrl:'https://example.org/house',title:'Photo review'};
+  const {holds,failed} = fromReceipts({events:[row,{...row,resolvedAt:stamp},{...row,sourceUrl:null,title:'Writer unavailable'},{...row,id:'failed:42:slug'}]}, 'loveourlistings.com',now);
+  assert.equal(holds.length,1);
+  assert.equal(failed.length,2);
+});
