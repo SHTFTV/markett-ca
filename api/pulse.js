@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   }
   try {
     const report = await checkAll(config);
-    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, must-revalidate');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.status(200).send(JSON.stringify(report));
   } catch (error) {

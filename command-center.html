@@ -465,7 +465,7 @@ async function load(manual=false){
     if(data && Date.parse(next.checkedAt)<Date.parse(data.checkedAt))throw Error('Older report received');
     const old=data;
     display(next);
-    save('pulse-report-v1',next);
+    save('pulse-report-v2',next);
     for(const r of next.sites){
       const before=old?.sites.find(x=>x.domain===r.domain);
       if(r.stock?.low && (!before?.stock?.low || before.stock.count!==r.stock.count)){
@@ -487,10 +487,13 @@ $('q').oninput=render;$('show').onchange=render;$('refresh').onclick=()=>load(tr
 $('notify').onclick=async()=>{if(!('Notification'in window))return alert('This browser has no notifications.');const p=await Notification.requestPermission();$('notify').textContent=p==='granted'?'Alerts on':'Alerts blocked';};
 if('Notification'in window&&Notification.permission==='granted')$('notify').textContent='Alerts on';
 try {
-  const cached=readSaved('pulse-report-v1');
-  if(valid(cached))display(cached);
+  const cached=readSaved('pulse-report-v2');
+  if(valid(cached) && Date.now()-Date.parse(cached.checkedAt)<120000)display(cached);
 } catch {}
 portfolioSnapshot();load(!data);setInterval(load,120000);
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden && (!data || Date.now()-Date.parse(data.checkedAt)>120000))load();
+});
 </script>
 <p style="padding:10px 20px 30px" class="meta"><a href="/records">Detailed records</a></p>
 <script src="/dashboard-labels.js"></script></body>

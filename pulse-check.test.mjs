@@ -294,3 +294,10 @@ test('live Weddings configuration tracks three Pacific editions and a missing UR
  assert.equal(row.writtenNotLive,true);
  assert.equal(row.releaseCheck.verified,0);
 });
+test('Mining Minute monitoring alerts stay visible without counting as failed articles',async()=>{
+ const {fromReceipts}=await import('./lib/pulse-check.mjs');
+ const event={status:'failed',checkedAt:stamp,title:'Heartbeat late',id:'role-alert:visual'};
+ const {failed,alerts}=fromReceipts({events:[event,{...event,resolvedAt:stamp},{...event,testOnly:true},{...event,id:'failed:777'}]},'theminingminute.com',now);
+ assert.equal(alerts.length,1);
+ assert.equal(failed.length,1);
+});
