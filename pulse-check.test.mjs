@@ -301,3 +301,20 @@ test('Mining Minute monitoring alerts stay visible without counting as failed ar
  assert.equal(alerts.length,1);
  assert.equal(failed.length,1);
 });
+
+test('wire headlines show activity without counting as original posts',async t=>{
+ const domain='pressrelease.ltd';
+ const row={source:'TMX Newsfile',publishedAt:stamp,title:'Company announcement',link:'https://www.newsfilecorp.com/release/1234/Release'};
+ t.mock.method(global,'fetch',async url=>{
+  const u=new URL(url);
+  if(u.hostname.endsWith('.supabase.co'))return Response.json([]);
+  if(u.pathname==='/')return new Response('<h1>Wire</h1>');
+  if(u.pathname==='/api/articles')return Response.json({articles:[row,row,{...row,link:'https://example.org/release/1234/Fake'}]});
+  return new Response('',{status:404});
+ });
+ const {sites:[r],totals}=await checkAll({sites:[{domain,everyMinutes:1440}]},{now});
+ assert.equal(r.wireLast24h,1);
+ assert.equal(r.lastPost.url,row.link);
+ assert.equal(totals.postsLast24h,0);
+ assert.equal(r.light,'green');
+});
