@@ -281,6 +281,83 @@ test('Mining Minute alerts after 30 active minutes without slowing the ten-minut
  assert.equal((await at(15)).light,'red');
 });
 
+const scanNow=Date.parse('2026-12-17T20:50:00Z');
+const scanAt='2026-12-17T20:46:49.393000+00:00';
+const scanStatus={
+ lastAutomaticRunAt:scanAt,lastAutomaticOutcome:'nothing-new',lastRunAt:scanAt,status:'nothing-new',
+ sourceHealth:[{id:'test',status:'ok',fetchedAt:scanAt}],collectionHealth:{status:'healthy'},
+ discovery:{lastScanAt:scanAt,checked:7,healthy:6,newItems:3,ready:0,privateText:'do not expose'}
+};
+function miningFixture(t){
+ const domain='theminingminute.com';
+ let read;
+ t.mock.method(global,'fetch',async(url,options)=>{
+   const u=new URL(url);
+   if(u.hostname.endsWith('.supabase.co'))return Response.json([]);
+   if(u.pathname==='/publishing-status.json')return read(options);
+   if(u.pathname==='/')return new Response('<h1>The Mining Minute</h1>');
+   if(u.pathname==='/feed.xml')return new Response('<rss><channel>'+item('https://'+domain+'/article/brief','2026-12-17T18:57:49Z')+'</channel></rss>');
+   return new Response('',{status:404});
+ });
+ return async (overrides={},now=scanNow)=>{
+   read=typeof overrides==='function'?overrides:()=>Response.json({...scanStatus,...overrides});
+   return checkAll({sites:[{domain,everyMinutes:10}]},{now});
+ };
+}
+test('Mining scan evidence is independent of article freshness, manual runs, and held candidates',async t=>{
+ const run=miningFixture(t);
+ const [row]=(await run()).sites;
+ assert.equal(row.scan.state,'active');
+ assert.equal(row.scan.healthy,1);
+ assert.equal(row.scan.discovery.ready,0);
+ assert.doesNotMatch(JSON.stringify(row.scan),/do not expose/);
+ assert.equal(row.lastPost.url,'https://theminingminute.com/article/brief');
+ assert.equal(row.light,'red');
+ assert.equal(row.postsLast24h,1);
+ for(const [patch,want] of [
+  [{lastAutomaticOutcome:'items-skipped',status:'items-skipped'},'active'],
+  [{lastAutomaticRunAt:'2026-12-17T20:30:00Z'},'active'],
+  [{lastAutomaticRunAt:'2026-12-17T20:29:59Z',lastRunAt:scanAt},'late'],
+  [{lastAutomaticRunAt:'2026-12-17T20:55:00Z'},'unknown'],
+  [{lastAutomaticRunAt:null},'unknown'],
+  [{status:'all-sources-failed'},'failed'],
+  [{lastAutomaticOutcome:'generation-failed'},'failed'],
+  [{sourceHealth:[]},'unknown'],
+  [{sourceHealth:[{status:'ok',fetchedAt:'2026-12-17T17:00:00Z'}]},'unknown'],
+  [{sourceHealth:[...scanStatus.sourceHealth,{status:'error',fetchedAt:scanAt}]},'partial']
+ ])assert.equal((await run(patch)).sites[0].scan.state,want,JSON.stringify(patch));
+});
+test('A blocked or malformed scan endpoint never holds up a sweep or changes the light',async t=>{
+ const run=miningFixture(t);
+ let signal;
+ const [row]=(await run(options=>{signal=options.signal;return new Promise(()=>{});})).sites;
+ assert.equal(signal.aborted,true);
+ assert.equal(row.scan,null);
+ assert.equal(row.light,'red');
+ assert.equal((await run(()=>new Response('not JSON'))).sites[0].scan,null);
+});
+test('The scan button opens accessible, time-limited source details without hiding the post warning',async t=>{
+ const report=await miningFixture(t)();
+ const script=readFileSync(new URL('command-center.html',import.meta.url),'utf8').split('<script>')[1].split('async function load(')[0];
+ const fields={},events={};
+ const ctx={report,Date:class extends Date{static now(){return scanNow}},window:{},setInterval(){},localStorage:{getItem:()=>null},
+   document:{addEventListener:(k,f)=>{events[k]=f},querySelectorAll(){return []},getElementById:id=>fields[id]??={
+     value:id==='show'?'all':'',options:[],showModal(){this.open=true},querySelector:s=>s.startsWith('option')?{}:null}}};
+ runInNewContext(script+'\ndisplay(report);',ctx);
+ assert.match(fields.groups.innerHTML,/aria-haspopup="dialog".*?Scanning/);
+ assert.match(fields.groups.innerHTML,/Last scan 3 min ago/);
+ assert.match(fields.groups.innerHTML,/Needs attention now/);
+ events.click({target:{dataset:{domain:'theminingminute.com'}}});
+ assert.ok(fields.drawer.open);
+ assert.match(fields.fields.innerHTML,/Web sources responding<b>6 of 7/);
+ assert.match(fields.fields.innerHTML,/Queued for review at that scan<b>0/);
+ const view=ctx.scanView, row=report.sites[0];
+ assert.equal(view(row,scanNow+21*60000).label,'Scan delayed');
+ assert.equal(view({...row,sleeping:true}).label,'Overnight break');
+ assert.equal(view({...row,scan:null}).label,'Scan unconfirmed');
+ assert.equal(view({...row,up:false}).label,'Site down');
+});
+
 test('live Weddings configuration tracks three Pacific editions and a missing URL stays red',()=>{
  const site=config.sites.find(s=>s.domain==='weddings.io');
  assert.deepEqual(site.editionHoursPT,[7,13,19]);

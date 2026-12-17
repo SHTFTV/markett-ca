@@ -64,6 +64,9 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04
 #proof strong{font-size:22px;overflow-wrap:anywhere}
 button[aria-pressed=true],.bar button:hover{background:#193953;border-color:#78bcfa;color:#c9eaff}
 .record{background:none;border:0;color:#8cc8ff;font:inherit;cursor:pointer;padding:0;text-align:left}
+.scan{display:block;margin:7px 0 3px;padding:5px 10px;border:1px solid currentColor;border-radius:18px;cursor:pointer;background:var(--card);color:var(--muted);font:600 13px/1.4 system-ui}
+.scan.active{color:#93d6ff;background:#112d40}.scan.partial,.scan.late{color:var(--yellow)}.scan.failed{color:#ffadb5}
+.scan:hover,.scan:focus-visible{background:#213e54;outline:2px solid #93d6ff;outline-offset:2px}
 dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(540px,100vw);max-width:100vw;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:22px;overflow-wrap:anywhere}
 dialog::backdrop{background:#020912ad}dialog .bar{padding:0 0 14px}
 #fields p{border-top:1px solid var(--line);padding:10px 0;margin:0;display:flex;gap:16px;justify-content:space-between}
@@ -88,7 +91,7 @@ dialog::backdrop{background:#020912ad}dialog .bar{padding:0 0 14px}
 <div class="bar"><select id="currency" aria-label="GoDaddy currency"><option value="">Currency</option><option>USD</option><option>CAD</option></select><input type="date" id="asof" aria-label="Export date"><input type="file" id="file" accept=".csv"><button id="apply">Import</button><button id="clearValues">Clear local estimates</button></div><p role="status" id="result"></p></details>
 <p id="source" class="wrap meta"></p><div class="wrap" id="records"></div>
 </section>
-<dialog id="drawer"><form method="dialog"><button style="float:right">Close</button></form><h2 id="name"></h2><div id="tabs" class="bar"></div><div id="fields"></div></dialog>
+<dialog id="drawer" aria-labelledby="name"><form method="dialog"><button style="float:right">Close</button></form><h2 id="name"></h2><div id="tabs" class="bar"></div><div id="fields"></div></dialog>
 <div id="ops"><p id="headline" style="margin:0 20px 12px;font-size:20px;font-weight:700"></p><section class="totals" id="totals"></section>
 <div class="bar">
   <input id="q" type="search" placeholder="Find site">
@@ -292,6 +295,36 @@ $('apply').onclick=async()=>{
  }catch(e){$('result').textContent=e.message}
 };
 $('clearValues').onclick=()=>{if(confirm('Clear imported estimates in this browser?')){localStorage.removeItem(estimatesKey);values={};$('result').textContent='Cleared';render()}};
+// The automatic scan proves activity only. It can coexist with an overdue post.
+const miningDomain='theminingminute.com';
+function scanView(row,now=Date.now()){
+ const s=row.scan, age=now-Date.parse(s?.at);
+ const state=!row.up?'offline':row.sleeping?'sleeping':s?.state==='failed'?'failed':
+   !Number.isFinite(age)||age<0?'unknown':age>20*60000?'late':s.state;
+ const label=({active:'Scanning',partial:'Scan limited',late:'Scan delayed',sleeping:'Overnight break',
+   failed:'Run failed',offline:'Site down'})[state]||'Scan unconfirmed';
+ const last=Number.isFinite(age)&&age>=0?'Last scan '+(age<60000?'just now':ago(Math.floor(age/60000))+' ago'):'';
+ const at=value=>new Date(value).toLocaleString('en-CA',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'})+' PT';
+ const fields={'Source checks':label,'Last automatic scan':last?at(s.at):null};
+ if(s?.checked&&last)fields['Sources responding']=s.healthy+' of '+s.checked;
+ if(s?.outcome&&last)fields['Last automatic result']=({'nothing-new':'No new stories','items-skipped':'Candidates skipped',
+   'built-for-publication':'Brief prepared','published-and-verified':'Publication verified',
+   'partially-published-and-verified':'Some publications verified','pending-reverification':'Verification pending',
+   'reverified-existing':'Existing stories rechecked','media-repair-prepared':'Media update prepared'})[s.outcome];
+ const d=s?.discovery;
+ if(d?.at&&Date.parse(d.at)<=now){
+   fields['Last wider web scan']=at(d.at);
+   fields['Web sources responding']=d.healthy+' of '+d.checked;
+   fields['New leads at that scan']=d.newItems;
+   fields['Queued for review at that scan']=d.ready;
+ }
+ return {state,label,last,fields};
+}
+function scanButton(row){
+ if(row.domain!==miningDomain)return '';
+ const {state,label,last}=scanView(row);
+ return `<button id="miningScan" type="button" class="scan ${esc(state)}" data-domain="${miningDomain}" aria-haspopup="dialog" aria-controls="drawer" aria-label="${esc(label)} · View Mining Minute scan details">${esc(label)} ↗</button><div class="small" id="miningScanTime">${esc(last)}</div>`;
+}
 function details(){
  const r=data?.sites.find(s=>s.domain===marketName(selected))||{domain:selected,unmonitored:true};
  const x=evidence[selected],g=x?.gsc,v=appraisal(selected);
@@ -303,7 +336,8 @@ function details(){
  {'HTTP':r.httpStatus,'Homepage text characters':r.htmlText,'Parsed JSON-LD types':r.schemaTypes?.join(', ')??null,'Sitemap records':g?.sitemapEvidence?.length,'AI traffic / llms.txt':'Unavailable'},
  {'GoDaddy estimate':fmt(v),'Export date':v?.date,'Expires':v?.expiry,'Auto-renew':v?.renew,'Gates':'Closed','Paid sponsors / listings':'0 / 0','MRR / ARR':'$0 / $0'}
  ][tab];
- $('fields').innerHTML=Object.entries(fields).map(([k,val])=>'<p>'+esc(k)+'<b>'+esc(val===''?'None detected':val)+'</b></p>').join('')+'<small>— indicates missing evidence.</small>';
+ const scan=tab===0&&r.domain===miningDomain?scanView(r).fields:{};
+ $('fields').innerHTML=Object.entries({...scan,...fields}).map(([k,val])=>'<p>'+esc(k)+'<b>'+esc(val===''?'None detected':val)+'</b></p>').join('')+'<small>— indicates missing evidence.</small>';
 }
 document.addEventListener('click',e=>{
  const a=e.target.dataset;
@@ -444,7 +478,7 @@ function render(){
     <td>${lp?`<a href="${lp.url}" target="_blank" rel="noopener">${(lp.title||lp.url).replace(/</g,'&lt;').slice(0,110)}</a>${isNew?'<span class="new">NEW</span>':''}<div class="small">${published}</div>`:'<span class="small">No post found</span>'}</td>
     <td>${r.stock ? `<strong>${r.stock.count===0?'🔴':r.stock.low?'🟡':r.stock.reserve?'📦':'🟢'} ${r.stock.count}</strong><div class="small">${r.domain==='mixedmartialarts.io'&&r.stock.scheduled?'Scheduled':r.domain==='sparkys.tv'?'Journal queue':r.domain==='rentafurnace.com'?'Approved guides':r.stock.reserve?'Reserve':r.stock.scheduled?'Scheduled':'Image checked'} · ${new Date(r.stock.checkedAt).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'})}</div>` : Number.isSafeInteger(r.written?.queued) ? '<strong>'+r.written.queued+'</strong><div class="small">Queued ahead</div>' : r.drive ? '' : '<span class="small">Unknown</span>'}${r.drive?`<div><strong>Drive · ${r.drive.files}</strong> source files</div><div class="small">Checked ${r.drive.checkedOn} · ${'Drive check'} ${r.drive.slot} PT</div>`:''}</td>
     <td class="age ${r.light}">${age}${r.overdueMinutes?`<div class="small">${ago(r.overdueMinutes)} overdue</div>`:''}</td>
-    <td>${r.uptimeOnly?'Not set yet':r.editionHoursPT?'Three editions daily':every(r.everyMinutes||1440)}${r.nextTarget?'<div><strong>'+r.nextTarget+'</strong></div>':''}${r.target?`<div class="small">${r.target}</div>`:''}${publisherNote(r)}</td>
+    <td>${r.uptimeOnly?'Not set yet':r.editionHoursPT?'Three editions daily':every(r.everyMinutes||1440)}${scanButton(r)}${r.nextTarget?'<div><strong>'+r.nextTarget+'</strong></div>':''}${r.target?`<div class="small">${r.target}</div>`:''}${publisherNote(r)}</td>
     <td>${releaseDetails(r)}${r.wireLast24h!=null?'<strong>'+r.wireLast24h+'</strong> wire releases shown':r.timedPostsLast24h!=null?'<span class="small">Exact count unknown</span>':'<strong>'+(r.postsLast24h??0)+'</strong> live'}${r.written?`<div class="${r.writtenNotLive?'problems':'small'}">${r.written.last24h} written${r.writtenNotLive?' — not on site':''}</div>`:''}${r.candidateHoldsLast24h?'<div class="small">'+r.candidateHoldsLast24h+' editorial holds</div>':''}${r.failuresLast24h?`<div class="problems">${r.failuresLast24h} failed</div>`:''}</td>
     <td class="problems">${(r.problems||[]).join('<br>')}${r.lastFailure?`<div class="small">Last failure: ${(r.lastFailure.title||'').replace(/</g,'&lt;').slice(0,90)}${r.lastFailure.runUrl?` <a href="${r.lastFailure.runUrl}" target="_blank" rel="noopener">run ↗</a>`:''}</div>`:''}</td>
     <td>${esc(fmt(appraisal(r.domain)))}</td></tr>`;};
@@ -491,7 +525,22 @@ try {
   if(valid(cached) && Date.now()-Date.parse(cached.checkedAt)<120000)display(cached);
 } catch {}
 portfolioSnapshot();load(!data);setInterval(load,120000);
+// Expire a healthy badge even if the next sweep fails or the tab was suspended.
+function refreshScan(){
+ const row=data?.sites.find(r=>r.domain===miningDomain),button=$('miningScan');
+ if(!row)return;
+ if(button){
+   const {state,label,last}=scanView(row);
+   button.className='scan '+state;
+   button.textContent=label+' ↗';
+   button.setAttribute('aria-label',label+' · View Mining Minute scan details');
+   $('miningScanTime').textContent=last;
+ }
+ if($('drawer').open&&selected===miningDomain&&tab===0)details();
+}
+setInterval(refreshScan,30000);
 document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden)refreshScan();
  if(!document.hidden && (!data || Date.now()-Date.parse(data.checkedAt)>120000))load();
 });
 </script>
