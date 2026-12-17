@@ -280,3 +280,17 @@ test('Mining Minute alerts after 30 active minutes without slowing the ten-minut
  online=false;
  assert.equal((await at(15)).light,'red');
 });
+
+test('live Weddings configuration tracks three Pacific editions and a missing URL stays red',()=>{
+ const site=config.sites.find(s=>s.domain==='weddings.io');
+ assert.deepEqual(site.editionHoursPT,[7,13,19]);
+ assert.equal(site.everyMinutes,480);
+ const row={...site,up:true,lastPost:{at:'2026-12-17T15:06:08Z'},postsTodayPT:1,problems:[]};
+ scheduleFor(row,Date.parse('2026-12-17T18:23Z'));
+ assert.match(row.nextTarget,/1 \/ 3 today .*13:00 PT/);
+ assert.equal(row.light,'green');
+ applyChecks(row,{'weddings.io':[{status:'missing',http:404}]});
+ assert.equal(row.light,'red');
+ assert.equal(row.writtenNotLive,true);
+ assert.equal(row.releaseCheck.verified,0);
+});
