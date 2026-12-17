@@ -252,5 +252,8 @@ test('five daily sites keep missing release warnings independent of the 24-hour 
   assert.equal(r.light,'red');
   assert.equal(r.overdueMinutes,0);
   assert.equal(r.writtenNotLive,true);
+  assert.match(r.nextTarget,/^On schedule/);
+  scheduleFor(r,now+86400000);
+  assert.match(r.nextTarget,/^Daily post overdue/);
  }
 });
