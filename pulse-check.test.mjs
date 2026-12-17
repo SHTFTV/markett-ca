@@ -237,3 +237,20 @@ test('separate property holds, resolved records and genuine faults', async () =>
   assert.equal(holds.length,1);
   assert.equal(failed.length,2);
 });
+
+test('five daily sites keep missing release warnings independent of the 24-hour deadline',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {sites}=JSON.parse(await readFile(new URL('./lib/pulse-sites.json',import.meta.url)));
+ const {applyChecks}=await import('./lib/release-watch.mjs');
+ for(const domain of ['snowplow.tv','snowremoval.tv','snowremovalmarketing.com','plowinstallations.com','videographers.io']){
+  const site=sites.find(s=>s.domain===domain);
+  assert.equal(site.everyMinutes,1440);
+  assert.equal(site.target,'One article daily');
+  const r={...site,up:true,light:'green',lastPost:{at:stamp},problems:[],overdueMinutes:0};
+  scheduleFor(r,now);
+  applyChecks(r,{[domain]:[{status:'missing'}]});
+  assert.equal(r.light,'red');
+  assert.equal(r.overdueMinutes,0);
+  assert.equal(r.writtenNotLive,true);
+ }
+});
