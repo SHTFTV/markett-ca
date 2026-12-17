@@ -257,3 +257,26 @@ test('five daily sites keep missing release warnings independent of the 24-hour 
   assert.match(r.nextTarget,/^Daily post overdue/);
  }
 });
+
+test('Mining Minute alerts after 30 active minutes without slowing the ten-minute desk',async t=>{
+ const domain='theminingminute.com';
+ const config={sites:[{domain,everyMinutes:10}]};
+ let online=true;
+ t.mock.method(global,'fetch',async url=>{
+  const u=new URL(url);
+  if(u.hostname.endsWith('.supabase.co'))return Response.json([]);
+  if(!online)return new Response('',{status:503});
+  if(u.pathname==='/')return new Response('<h1>The Mining Minute</h1>');
+  if(u.pathname==='/feed.xml')return new Response('<rss><channel>'+item('https://'+domain+'/article/brief','2026-12-17T17:00:00Z')+'</channel></rss>');
+  return new Response('',{status:404});
+ });
+ const at=async minutes=>(await checkAll(config,{now:Date.parse('2026-12-17T17:00:00Z')+minutes*60000})).sites[0];
+ for(const [age,light] of [[11,'green'],[30,'green'],[31,'yellow'],[60,'yellow'],[61,'red'],[440,'grey'],[1035,'green']]){
+  const row=await at(age);
+  assert.equal(row.light,light,'age '+age);
+  assert.equal(row.everyMinutes,10);
+  if(age<440)assert.equal(row.overdueMinutes,Math.max(0,age-30));
+ }
+ online=false;
+ assert.equal((await at(15)).light,'red');
+});
