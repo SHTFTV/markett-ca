@@ -147,23 +147,23 @@ const fmt=v=>v?.raw?(v.raw+(v.currency?' ('+v.currency+')':'')):v?v.currency+' '
 const publisherAudit={
  "kongtractors.com": [
   "native",
-  "Daily publisher · 15:41 UTC"
+  "Weekly publisher · Wednesday"
  ],
  "sparkys.tv": [
   "native",
-  "Daily publisher with retry"
+  "Weekly publisher with retry"
  ],
  "beewarm.ca": [
   "native",
-  "Daily neighbourhood publisher"
+  "Weekly neighbourhood publisher"
  ],
  "videographers.io": [
   "native",
-  "Daily publisher with retry"
+  "Weekly publisher with retry"
  ],
  "industryarmymarketing.com": [
   "native",
-  "Hourly prepared article workflow"
+  "Four-hour minimum · hourly checks"
  ],
  "eyespyr.com": [
   "native",
@@ -179,27 +179,27 @@ const publisherAudit={
  ],
  "weddings.io": [
   "external",
-  "Four-hour task · Automated writer disabled"
+  "Dedicated news desk · check older four-hour timer"
  ],
  "abbotsford.io": [
   "external",
-  "Daily seller guide task"
+  "Separate daily timer · check for overlap"
  ],
  "approvedhomeloans.ca": [
   "external",
-  "Daily editorial reserve task"
+  "Separate daily timer · check for overlap"
  ],
  "gasfitter.ca": [
   "external",
-  "Daily Vancouver guide task"
+  "Separate daily timer · check for overlap"
  ],
  "painters.tv": [
   "external",
-  "Daily journal task"
+  "Separate daily timer · check for overlap"
  ],
  "caterers.tv": [
   "external",
-  "Four-hour journal task"
+  "Separate four-hour timer · check for overlap"
  ],
  "promows.com": [
   "shared",
@@ -298,7 +298,7 @@ function details(){
  $('name').textContent=selected;
  $('tabs').innerHTML=['Publishing','Search','Technical','Asset'].map((s,i)=>'<button data-tab="'+i+'" aria-pressed="'+(tab===i)+'">'+s+'</button>').join('');
  const fields=[
- {'Last post':r.lastPost?.at||r.lastPost?.date,'Target':r.target||(r.everyMinutes?every(r.everyMinutes):null),'Publishing setup':publisherAudit[r.domain]?.join(' · '),'Queued':r.written?.queued,'Stock':r.stock?.count,'Failures · 24h':r.failuresLast24h,'Last failure':r.lastFailure?.title,'Issues':r.problems?.join(' · ')||'None reported'},
+ {'Last post':r.lastPost?.at||r.lastPost?.date,'Next target':r.nextTarget,'Target':r.target||(r.everyMinutes?every(r.everyMinutes):null),'Publishing setup':publisherAudit[r.domain]?.join(' · '),'Queued':r.written?.queued,'Stock':r.stock?.count,'Failures · 24h':r.failuresLast24h,'Last failure':r.lastFailure?.title,'Issues':r.problems?.join(' · ')||'None reported'},
  {'Checked':x?.checkedAt,'Google coverage':g?.status,'Processed sitemap without errors':yes(g?.processedZeroErrorSitemapPresent),'Indexed homepage sample':yes(g?.indexing?.homepageIndexedSampleVerified),'Sitewide indexed':indexOfSite(g),'Index data through':g?.indexing?.dataLastUpdated,'Bing verified':yes(x?.bing?.verified),'Bing indexed':x?.bing?.indexedCount,'Clicks / impressions':'Unavailable'},
  {'HTTP':r.httpStatus,'Homepage text characters':r.htmlText,'Parsed JSON-LD types':r.schemaTypes?.join(', ')??null,'Sitemap records':g?.sitemapEvidence?.length,'AI traffic / llms.txt':'Unavailable'},
  {'GoDaddy estimate':fmt(v),'Export date':v?.date,'Expires':v?.expiry,'Auto-renew':v?.renew,'Gates':'Closed','Paid sponsors / listings':'0 / 0','MRR / ARR':'$0 / $0'}
@@ -405,6 +405,12 @@ const every=m=>m<60?'every '+m+' min':m%1440===0?(m===1440?'daily':'every '+m/14
 const money=v=>typeof v==='number'?'$'+v.toLocaleString('en-CA'):'—';
 function feedLine(t){const d=document.createElement('div');d.innerHTML=t;$('feed').prepend(d);}
 function alertUser(title,body){if('Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body});}catch{}}}
+function releaseDetails(r){
+  const check=r.releaseCheck;
+  if(!check)return '';
+  const summary=check.available?check.verified+' / '+check.expected+' article URLs verified · 24 h':'Article checks unavailable';
+  return '<div class="small">'+summary+'</div>'+check.items.filter(item=>item.status!=='live'&&item.url).map(item=>'<div class="small"><a target="_blank" rel="noopener" href="'+item.url+'">'+(item.status==='missing'?'Missing':'Unverified')+' · '+item.url.split('/').filter(Boolean).pop()+'</a></div>').join('');
+}
 function render(){
   if(!data)return;
   const t={...data.totals};
@@ -427,7 +433,7 @@ function render(){
   const driveRows=data.sites.filter(r=>r.drive);
   $('show').querySelector('option[value="drive"]').textContent='Google Drive collections ('+driveRows.length+')';
   $('driveNote').textContent=show==='drive' ? driveRows.reduce((sum,r)=>sum+r.drive.files,0).toLocaleString('en-CA')+' source files across '+driveRows.length+' sites. Includes drafts and published articles. Only verified releases affect the lights.' : '';
-  if(publisherFilter(show)) $('driveNote').textContent='Publisher audit · 15 Dec 2026 · 22 Drive sites plus Excavators.tv. Shared task only means no dedicated publisher was found. Lights reflect live posts. Sites outside this review are excluded.';
+  if(publisherFilter(show)) $('driveNote').textContent='Publisher audit · 16 Dec 2026 · 22 Drive sites plus Excavators.tv. Shared task only means no dedicated publisher was found. Lights reflect live posts. Sites outside this review are excluded.';
   const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||publisherMatch(r,show)||(show==='drive' && !!r.drive)||(show==='problem'?((r.light!=='green'&&!r.sleeping)||r.stock?.low):r.light===show&&!r.sleeping&&!(show==='green'&&r.uptimeOnly)))
     .sort((a,b)=>(order[a.light]-order[b.light])||((b.overdueMinutes??1e9)-(a.overdueMinutes??1e9)));
   const rowHtml=r=>{
@@ -436,14 +442,14 @@ function render(){
     const age=r.ageDays==null?ago(r.ageMinutes):r.ageDays===0?'Today':r.ageDays===1?'Yesterday':r.ageDays+' days ago';
     return `<tr><td><span class="dot ${r.light}"></span><a class="site" href="https://${r.domain}/" target="_blank" rel="noopener" aria-label="Open ${esc(r.domain)} website">↗</a> ${link(r)}${r.up?'':' <span class="small">(DOWN)</span>'}${r.domain==='mixedmartialarts.io'&&!r.up?'<div class="small">Check domain DNS</div>':''}</td>
     <td>${lp?`<a href="${lp.url}" target="_blank" rel="noopener">${(lp.title||lp.url).replace(/</g,'&lt;').slice(0,110)}</a>${isNew?'<span class="new">NEW</span>':''}<div class="small">${published}</div>`:'<span class="small">No post found</span>'}</td>
-    <td>${r.stock ? `<strong>${r.stock.count===0?'🔴':r.stock.low?'🟡':r.stock.reserve?'📦':'🟢'} ${r.stock.count}</strong><div class="small">${r.domain==='mixedmartialarts.io'&&r.stock.scheduled?'Scheduled':r.domain==='sparkys.tv'?'Journal queue':r.domain==='rentafurnace.com'?'Approved guides':r.stock.reserve?'Reserve':r.stock.scheduled?'Scheduled':'Image checked'} · ${new Date(r.stock.checkedAt).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'})}</div>` : Number.isSafeInteger(r.written?.queued) ? '<strong>'+r.written.queued+'</strong><div class="small">Queued ahead</div>' : r.drive ? '' : '<span class="small">Unknown</span>'}${r.drive?`<div><strong>Drive · ${r.drive.files}</strong> source files</div><div class="small">Checked ${r.drive.checkedOn} · ${r.everyMinutes===10080?'Weekly':'Daily scan'} ${r.drive.slot} PT</div>`:''}</td>
+    <td>${r.stock ? `<strong>${r.stock.count===0?'🔴':r.stock.low?'🟡':r.stock.reserve?'📦':'🟢'} ${r.stock.count}</strong><div class="small">${r.domain==='mixedmartialarts.io'&&r.stock.scheduled?'Scheduled':r.domain==='sparkys.tv'?'Journal queue':r.domain==='rentafurnace.com'?'Approved guides':r.stock.reserve?'Reserve':r.stock.scheduled?'Scheduled':'Image checked'} · ${new Date(r.stock.checkedAt).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'})}</div>` : Number.isSafeInteger(r.written?.queued) ? '<strong>'+r.written.queued+'</strong><div class="small">Queued ahead</div>' : r.drive ? '' : '<span class="small">Unknown</span>'}${r.drive?`<div><strong>Drive · ${r.drive.files}</strong> source files</div><div class="small">Checked ${r.drive.checkedOn} · ${'Drive check'} ${r.drive.slot} PT</div>`:''}</td>
     <td class="age ${r.light}">${age}${r.overdueMinutes?`<div class="small">${ago(r.overdueMinutes)} overdue</div>`:''}</td>
-    <td>${r.uptimeOnly?'Not set yet':every(r.everyMinutes||1440)}${r.target?`<div class="small">${r.target}</div>`:''}${publisherNote(r)}</td>
-    <td>${r.timedPostsLast24h!=null?'<span class="small">Exact count unknown</span>':'<strong>'+(r.postsLast24h??0)+'</strong> live'}${r.written?`<div class="${r.writtenNotLive?'problems':'small'}">${r.written.last24h} written${r.writtenNotLive?' — not on site':''}</div>`:''}${r.failuresLast24h?`<div class="problems">${r.failuresLast24h} failed</div>`:''}</td>
+    <td>${r.uptimeOnly?'Not set yet':r.editionHoursPT?'Three editions daily':every(r.everyMinutes||1440)}${r.nextTarget?'<div><strong>'+r.nextTarget+'</strong></div>':''}${r.target?`<div class="small">${r.target}</div>`:''}${publisherNote(r)}</td>
+    <td>${releaseDetails(r)}${r.timedPostsLast24h!=null?'<span class="small">Exact count unknown</span>':'<strong>'+(r.postsLast24h??0)+'</strong> live'}${r.written?`<div class="${r.writtenNotLive?'problems':'small'}">${r.written.last24h} written${r.writtenNotLive?' — not on site':''}</div>`:''}${r.failuresLast24h?`<div class="problems">${r.failuresLast24h} failed</div>`:''}</td>
     <td class="problems">${(r.problems||[]).join('<br>')}${r.lastFailure?`<div class="small">Last failure: ${(r.lastFailure.title||'').replace(/</g,'&lt;').slice(0,90)}${r.lastFailure.runUrl?` <a href="${r.lastFailure.runUrl}" target="_blank" rel="noopener">run ↗</a>`:''}</div>`:''}</td>
     <td>${esc(fmt(appraisal(r.domain)))}</td></tr>`;};
   const G=[['red','🔴 Needs attention now — overdue or down'],['yellow','🟡 Running late'],['sleeping','🌙 Overnight break'],['grey','⚪ Can\'t confirm posts'],['green','🟢 Publishing on time'],['up','🟢 Up — posting schedule not set yet']];
-  const head='<thead><tr><th>Site</th><th>Last post</th><th>Queue</th><th>Time since</th><th>Supposed to post</th><th>Posts 24 h<div class="small">live vs written</div></th><th>Problems</th><th>GoDaddy</th></tr></thead>';
+  const head='<thead><tr><th>Site</th><th>Last post</th><th>Queue</th><th>Time since</th><th>Schedule · Pacific</th><th>Posts 24 h<div class="small">live vs written</div></th><th>Problems</th><th>GoDaddy</th></tr></thead>';
   const expanded=$('groups').querySelector('details[open]');
   $('groups').innerHTML=G.map(([k,label])=>{const g=rows.filter(r=>r.sleeping?k==='sleeping':k==='up'?(r.uptimeOnly&&r.light==='green'):(r.light===k&&!(k==='green'&&r.uptimeOnly)));if(!g.length)return'';const block=`<table>${head}<tbody>${g.map(rowHtml).join('')}</tbody></table>`;return (k==='green')?`<details class="grp"${expanded||show==='drive'||publisherFilter(show)?' open':''}><summary><h2 style="display:inline;font-size:19px">${label} <span class="small">(${g.length}) · tap to show</span></h2></summary>${block}</details>`:`<h2 style="margin:22px 12px 6px;font-size:19px">${label} <span class="small">(${g.length})</span></h2>${block}`;}).join('')||'<p style="padding:0 12px">No sites match.</p>';
 }

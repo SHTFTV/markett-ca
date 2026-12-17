@@ -118,11 +118,11 @@ test('Pacific calendar applies only to the configured daily site and does not in
   assert.equal(r.postsLast24h,null);
   assert.equal(d.totals.postsLast24h,0);
   for(const page of ['command-center.html','pulse.html']) {
-    const script=readFileSync(new URL(page,import.meta.url),'utf8').split('<script>')[1].split('async function load()')[0];
+    const script=readFileSync(new URL(page,import.meta.url),'utf8').split('<script>')[1].split('async function load(')[0];
     const fields={};
     runInNewContext(script+'\ndata=report; render();',{
-      report:d, localStorage:{getItem:()=>null},
-      document:{getElementById:id=>fields[id]??={value:id==='show'?'all':''}}
+      report:d, setInterval(){}, window:{}, localStorage:{getItem:()=>null},
+      document:{addEventListener(){},querySelectorAll(){return []},getElementById:id=>fields[id]??={value:id==='show'?'all':'',options:[],querySelector:s=>s.startsWith('option')?{}:null}}
     });
     const view=fields.groups.innerHTML;
     assert.match(view,/2026-12-15 · Pacific date only/);
@@ -201,3 +201,31 @@ for (const variant of ['verified', 'blank app shell', 'foreign feed', 'wrong dat
     assert.equal(row.lastPost?.url,variant==='verified'?url:undefined);
   });
 }
+
+import {inspectRelease,applyChecks,scheduleFor,expectedURL} from './lib/release-watch.mjs';
+test('a different live story cannot hide a missing scheduled article',async()=>{
+ const row={site:'videographers.io',slug:'second-shooters'};
+ const r={domain:row.site,up:true,light:'green',lastPost:{url:'https://videographers.io/blog/other'},problems:[]};
+ const item=await inspectRelease(row,async url=>({url,status:404}));
+ applyChecks(r,{[row.site]:[item]});
+ assert.equal(r.writtenNotLive,true);assert.equal(r.light,'red');
+ assert.equal(item.url,'https://videographers.io/blog/second-shooters');
+});
+test('reject a homepage shell and distinguish inaccessible pages from missing ones',async()=>{
+ const row={site:'plowinstallations.com',slug:'insurance'};
+ assert.equal(expectedURL(row.site,'../admin'),null);
+ for(const [status,canonical,result] of [[200,'/','missing'],[200,'/guides/insurance/','live'],[403,'/','unverified']]){
+  const item=await inspectRelease(row,async url=>({url,status,text:'<link href="'+canonical+'" rel="canonical"><h1>Insurance</h1>'+ 'copy '.repeat(160)}));
+  assert.equal(item.status,result);
+ }
+});
+test('weekly targets span a Pacific DST change and do not expire before the due day ends',()=>{
+ const r={everyMinutes:10080,up:true,lastPost:{date:'2026-03-04'}};
+ scheduleFor(r,Date.parse('2026-03-12T06:55Z'));assert.equal(r.light,'green');assert.equal(r.dueDatePT,'2026-03-11');
+ scheduleFor(r,Date.parse('2026-03-12T07:00Z'));assert.equal(r.light,'yellow');
+});
+test('wedding editions use the Pacific day and do not alarm overnight',()=>{
+ const r={editionHoursPT:[7,13,19],postsTodayPT:3,up:true,lastPost:{},everyMinutes:480};
+ scheduleFor(r,Date.parse('2026-12-17T05:00Z'));assert.equal(r.light,'green');assert.match(r.nextTarget,/2026-12-17 07:00/);
+ r.postsTodayPT=1;scheduleFor(r,Date.parse('2026-12-17T05:00Z'));assert.equal(r.light,'red');
+});
