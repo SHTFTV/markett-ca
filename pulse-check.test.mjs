@@ -502,3 +502,13 @@ test('discovery is bounded and missing evidence does not render as zero live', a
     assert.doesNotMatch(fields.groups.innerHTML,/never found|0<\/strong> live/);
   }
 });
+
+test('an off-domain sitemap explains the gap without fetching or claiming its articles',async t=>{
+  const {sites:[row],calls}=await sweep(t,{
+    '/sitemap.xml':'<url><loc>https://weddings.io/blog/11-years</loc></url>'+
+      '<url><loc>https://shaadi.ltd/blog/draft/test</loc><lastmod>2026-12-17</lastmod></url>'
+  },['shaadi.ltd']);
+  assert.equal(row.lastPost,null);
+  assert.ok(row.problems.some(p=>p.includes('weddings.io')));
+  assert.ok(!calls.some(u=>u.includes('/blog/11-years')||u.includes('/draft/')));
+});
