@@ -79,7 +79,25 @@ dialog::backdrop{background:#020912ad}dialog .bar{padding:0 0 14px}
   <div><h1>MarkEtt command centre</h1><div class="meta" id="legend">Every site, checked live. 🟢 on time · 🟡 late · 🔴 overdue or down · ⚪ can't confirm posts.</div></div>
   <div class="meta"><span id="status">Checking all sites…</span></div>
 </header>
-<nav class="bar" id="modes"><button data-mode="ops" aria-pressed="true">Operations</button><button data-mode="growth">Growth</button><button data-mode="investor">Investor</button><span class="meta">Gates closed · $0 MRR · $0 ARR</span></nav>
+<nav class="bar" id="modes"><button data-mode="ops" aria-pressed="true">Operations</button><button data-mode="destinations">Destinations</button><button data-mode="talc">TALC</button><button data-mode="growth">Growth</button><button data-mode="investor">Investor</button><span class="meta">Gates closed · $0 MRR · $0 ARR</span></nav>
+<style>
+#dest-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;padding:0 20px 30px}
+#dest-list article{overflow-wrap:anywhere;display:grid;gap:6px;align-content:start}
+#dest-list a{font-size:17px;font-weight:650}
+#destinations h2{margin:0}
+#destinations input{min-width:0;max-width:100%}
+.dest-warn{color:var(--yellow)}
+</style>
+<section id="destinations" hidden>
+<div class="bar"><h2 id="dest-heading">Destinations</h2><span id="dest-count" aria-live="polite"></span></div>
+<div class="bar"><input id="dest-query" type="search" placeholder="Find a client or URL" aria-label="Find a client or URL">
+<select id="dest-filter" aria-label="Destination filter"><option value="all">All links</option><option value="Profile">Profiles</option><option value="Website">Websites</option><option value="Project">Projects</option><option value="channels">Social and video</option><option value="search">Search access</option><option value="shared">Shared with MarketT</option><option value="review">Unconfirmed or redirected</option></select>
+<button id="dest-retry">Reload links</button></div>
+<div id="dest-stats" class="totals"></div>
+<div class="bar meta" id="dest-note"></div>
+<div class="bar meta">Read only. Search access applies to domains. HTTP results are dated link checks. Feed items and public profiles do not confirm publishing rights.</div>
+<div id="dest-list"></div>
+</section>
 <section id="proof" hidden>
 <div id="metrics" class="totals"></div>
 <div class="bar"><input id="findDomain" type="search" placeholder="Find domain" aria-label="Find domain">
@@ -136,7 +154,7 @@ async function portfolioSnapshot(){
  const json=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12));
  values=JSON.parse(new TextDecoder().decode(json));unlocked=true;
  if(supplied){try{sessionStorage.setItem('gd-key-dec15',key)}catch{}}
- $('modes').querySelector('[data-mode=investor]').click();
+ if(!['#talc','#destinations'].includes(location.hash))$('modes').querySelector('[data-mode=investor]').click();
  render();
  }catch{ $('status').textContent='Unable to unlock the GoDaddy snapshot. Open the private link again.' }
 }
@@ -345,7 +363,7 @@ document.addEventListener('click',e=>{
  const a=e.target.dataset;
  if(a.domain){selected=a.domain;tab=mode==='growth'?1:mode==='investor'?3:0;details();$('drawer').showModal()}
  if(a.tab!=null){tab=Number(a.tab);details()}
- if(a.mode){if($('drawer').open)$('drawer').close();mode=a.mode;$('legend').hidden=$('ops').hidden=mode!=='ops';$('proof').hidden=mode==='ops';for(const b of $('modes').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.mode===mode);proof()}
+ if(a.mode){if($('drawer').open)$('drawer').close();mode=a.mode;$('legend').hidden=$('ops').hidden=mode!=='ops';$('destinations').hidden=!['destinations','talc'].includes(mode);$('proof').hidden=mode==='ops'||!$('destinations').hidden;if(location.hash||!$('destinations').hidden)history.replaceState(null,'','#'+mode);for(const b of $('modes').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.mode===mode);proof()}
 });
 function getRows(){
  const source=unlocked&&mode==='investor'?Object.keys(values).map(domain=>({unmonitored:!data?.sites.some(r=>r.domain===marketName(domain)),...data?.sites.find(r=>r.domain===marketName(domain)),domain})):data.sites;
@@ -357,6 +375,7 @@ function getRows(){
 }
 const columns=()=>mode==='growth'?['Domain','GSC access','Clean sitemap','Google indexed','Data through','Bing verified','JSON-LD types','Evidence check']:['Domain','Up','Pulse','Posts 24h','GoDaddy estimate','Currency','Export date','Expires','MRR'];
 function proof(){
+ if(mode==='destinations'||mode==='talc'){document.dispatchEvent(new Event('dest-refresh'));return}
  if(mode==='ops')return;
  if(!data&&!(unlocked&&mode==='investor')){$('records').textContent='Waiting for site report…';return}
  const s=data?.sites||[],n=s.length, growth=mode==='growth';
@@ -548,5 +567,8 @@ document.addEventListener('visibilitychange',()=>{
 });
 </script>
 <p style="padding:10px 20px 30px" class="meta"><a href="/records">Detailed records</a></p>
-<script src="/dashboard-labels.js"></script></body>
+<script src="/dashboard-labels.js"></script><script type="module">
+import {mount} from '/destination-board.js'
+mount(()=>({pulse:data,search:evidence,observed,mode}))
+</script></body>
 </html>
