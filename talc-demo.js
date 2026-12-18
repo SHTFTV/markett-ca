@@ -53,8 +53,39 @@ const $=id=>document.getElementById(id)
 const requested=new URLSearchParams(location.search).get('client')
 const key=Object.hasOwn(examples,requested)?requested:'ls'
 const client=examples[key]
-const names=['Google Business Profile','Facebook','LinkedIn','TALC Journal']
-const formats=['Google update · Learn more','Facebook Page · Photo post','LinkedIn · Company post','TALC · Editorial pitch']
+const owner={ls:client.name,mwc:'MWC',rambo:'Rambo Walls'}[key]
+const hooks={
+ mwc:['Which view would you keep through this glass guard?','Can you picture the rooms before the walls close in?'],
+ ls:['Will your mower make the turn between these hedges?','Follow the change in grade beside this school walkway.'],
+ rambo:['Look at the two rounded corners above this recess.','Follow the wood slats right to the edge of the room.']
+}
+let hubs=[]
+try {
+ const res=await fetch('/api/destinations?scope=talc',{signal:AbortSignal.timeout(5000)})
+ if(!res.ok)throw Error()
+ hubs=(await res.json()).assets.filter(x=>x.usages.some(u=>u.scope==='talc'&&u.type==='Hub pitch'&&u.client===owner))
+} catch {}
+if(!hubs.length){
+ const notice=document.createElement('p')
+ notice.textContent='No trade hubs loaded. Reload to check the destination list.'
+ $('choices').before(notice)
+}
+const names=['Google Business Profile','Facebook Pages','LinkedIn','TALC Journal','TikTok','YouTube Shorts','Instagram Reels','X','Client website',...hubs.map(h=>h.domain)]
+const formats=['Google update · Learn more','Facebook Page · Photo or video','LinkedIn · Company post or video','TALC.tv · Editorial pitch','TikTok · Video caption','YouTube Shorts · Title and description','Instagram Reels · Caption','X · Video post','Client website · Project page update',...hubs.map(h=>'Editorial pitch · '+h.url)]
+const source=()=>client.base+job.path
+const guidance=i=>i===8?'Proposed edit to the existing project page.':i>=9||i===3?'Editorial review required. Link back to the client project.':i>=4?'Caption preview only. Requires an approved clip and account.':'Preview only. Confirm account and media permissions.'
+function projectDrafts(j){
+ const hook=hooks[key][j], tag={mwc:'#Renovation',rambo:'#CommercialInteriors',ls:'#ChainLinkFencing'}[key]
+ const detail=job.drafts[1], project=job.title
+ return [...job.drafts,hook+' '+tag+' #BehindTheBuild',project+' | '+client.name+'\n\n'+detail,
+  detail+'\n\n'+tag+' #ProjectDetails',hook+' '+project+' · '+client.name,
+  project+'\n\n'+job.drafts[0],
+  ...hubs.map(h=>( {
+   'drywallers.io':'Finishing detail', 'tenantimprovementcontractors.com':'Commercial fit-out case study',
+   'chainlinkfencing.ca':'Chain-link planning', 'steelfencing.ca':'Steel fencing detail',
+   'framers.io':'Framing and interior layout','generalcontractors.ltd':'Project coordination'
+  }[h.domain]||'Project spotlight')+' · '+project+'\n\n'+job.drafts[2])]
+}
 const buttons=[],checks=[],seen=new Set()
 let job,drafts,index,photo,voice
 $('company').textContent=client.name
@@ -75,7 +106,14 @@ function view(i){
  $('identity').textContent=client.name
  $('caption').value=drafts[i]
  $('copyStatus').textContent=''
- $('action').textContent=i===3?'For editorial review with a link to the original project.':'Proposed link to the original project · '+job.title
+ const link=document.createElement('a')
+ link.href=source();link.target='_blank';link.rel='noopener';link.textContent=source();link.style.overflowWrap='anywhere'
+ $('action').replaceChildren(guidance(i)+' ',link)
+ if(i>=9){
+  const hub=link.cloneNode()
+  hub.href=hubs[i-9].url;hub.textContent=hubs[i-9].domain
+  $('action').prepend('Pitch to ',hub,'. ')
+ }
  validate()
 }
 names.forEach((name,i)=>{
@@ -91,11 +129,11 @@ function reset(){
  photo=voice=null
  $('photo').value=$('voice').value=$('feedback').value=$('fileStatus').textContent=''
  $('audio').pause();$('audio').removeAttribute('src');$('audio').hidden=true
- job=client.jobs[$('job').selectedIndex];drafts=job.drafts.slice()
+ job=client.jobs[$('job').selectedIndex];drafts=projectDrafts($('job').selectedIndex)
  $('image').src=client.base+job.image;$('image').alt=job.alt
  $('credit').textContent=job.alt+' · '+client.credit
  $('source').href=client.base+job.path;$('sample').textContent=job.note
- checks.forEach((c,i)=>c.checked=i===0);seen.clear();view(0);invalidate()
+ checks.forEach((c,i)=>{c.checked=i===0;const hide=i>=9&&$('job').selectedIndex===0&&key==='mwc'&&hubs[i-9].domain==='framers.io'||i>=9&&$('job').selectedIndex===1&&key==='rambo'&&hubs[i-9].domain==='drywallers.io';buttons[i].style.display=c.parentElement.style.display=hide?'none':''});seen.clear();view(0);invalidate()
 }
 $('job').onchange=$('reset').onclick=reset
 $('caption').oninput=()=>{drafts[index]=$('caption').value;$('copyStatus').textContent='';invalidate()}
@@ -123,7 +161,7 @@ $('voice').onchange=()=>{
 $('reviewPlan').onclick=()=>{
  validate();if($('reviewPlan').disabled)return
  const lines=['TALC beta · Preview only · No authorization or publication',client.name,job.title,client.base+job.path,$('credit').textContent]
- checks.forEach((c,i)=>{if(c.checked)lines.push('\n'+formats[i],drafts[i])})
+ checks.forEach((c,i)=>{if(c.checked)lines.push('\n'+formats[i],drafts[i],guidance(i),source())})
  lines.push('\nFeedback',$('feedback').value.trim()||'None added','\nNext step: confirm the facts, media rights, account and destination before publishing. Local attachments are excluded.')
  $('summary').textContent=lines.join('\n')+'\n\n';$('plan').showModal()
 }
