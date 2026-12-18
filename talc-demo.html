@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: https://lsfencingandmetalwork.com https://www.rambowalls.com; media-src blob:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>TALC · Project studio preview</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152d29;--quiet:#51635e;--edge:#d5ded6;--mint:#d6f393;--green:#164c41}
+body{margin:0;background:#f4f6ef;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main,header>div{max-width:1160px;padding:0 24px;margin:auto}
+header{background:var(--ink);color:white}
+header>div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{min-height:68px;padding-block:12px}
+b.logo{color:var(--mint);font-size:27px;letter-spacing:-1.8px;font-weight:950}
+.tag,.step,small{font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.tag{margin-left:auto;border:1px solid #79908b;padding:6px 12px;border-radius:20px}
+main{padding-block:28px 60px}
+h1{font-size:clamp(29px,4.3vw,50px);letter-spacing:-.05em;line-height:1.08;margin:4px 0 10px}
+h2{letter-spacing:-.035em;font-size:22px;margin:0}
+p{margin:6px 0 14px}
+.muted,small{color:var(--quiet)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:22px;margin:24px 0}
+section,dialog{border:1px solid var(--edge);background:white;border-radius:20px;padding:22px;min-width:0;color:inherit}
+.step{background:var(--mint);border-radius:10px;padding:6px 9px}
+.row{margin-bottom:14px}
+button,select,textarea,.pick{font:inherit;border:1px solid #cbd5cf;color:inherit;background:white;border-radius:11px;padding:10px 13px;cursor:pointer;max-width:100%}
+button,.pick{font-weight:650;font-size:14px;min-height:44px}
+button:hover,.pick:hover,button[aria-pressed=true]{background:#eaf3ea;border-color:var(--green)}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--green)}
+:focus-visible,.pick:focus-within{outline:3px solid #387de4;outline-offset:2px}
+button.primary{background:var(--green);color:white;border:none;padding:14px 18px;font-size:16px}
+button:disabled{opacity:.48;cursor:default}
+select,textarea{width:100%}
+select{margin:0 0 14px;font-weight:650}
+textarea{resize:vertical;cursor:text;line-height:1.5}
+figure{margin:0}
+img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:13px;background:#eff1ea}
+figcaption,.hint,summary{font-size:14px;color:var(--quiet);margin:8px 0 14px}
+summary{cursor:pointer;text-decoration:underline}
+a{color:var(--green);text-underline-offset:3px}
+nav{gap:6px;margin-bottom:14px}
+nav button{font-size:13px;padding:8px 11px}
+.story{background:#f6f8f3;border-radius:14px;padding:16px;margin-bottom:14px}
+#sample{white-space:pre-wrap;margin:10px 0 0}
+#source{overflow-wrap:anywhere}
+.pick{position:relative;display:inline-flex;align-items:center}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+audio{width:100%}
+label.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--green);margin:2px 0}
+#choices{display:flex;flex-wrap:wrap;gap:4px 18px}
+#choices label{margin:6px 0}
+dialog{width:min(540px,94vw);max-height:90vh}
+dialog::backdrop{background:#10271fe0}
+#summary{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+#review{margin-top:18px}
+details{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:14px}main,header>div{padding-inline:14px}section{padding:16px}.tag{font-size:10px}header>div{gap:8px}.brand{font-size:13px}main{padding-top:20px}nav button{flex-grow:1}}
+</style>
+</head>
+<body>
+<header><div><b class="logo">TALC.</b><span class="brand">Project studio</span><span class="tag">Beta · Preview only</span></div></header>
+<main>
+<small>Project walkthrough</small>
+<h1 id="company"></h1>
+<p class="muted">Choose a job, review the drafts and decide where you’d share it. Nothing here publishes or connects an account.</p>
+<div class="grid">
+<section>
+<div class="row"><span class="step">01</span><h2>Your project</h2></div>
+<select id="job" aria-label="Choose a project"></select>
+<figure><img id="image" alt=""><figcaption id="credit"></figcaption></figure>
+<a id="source" target="_blank" rel="noopener noreferrer">View the original project ↗</a>
+<hr style="border:0;border-top:1px solid var(--edge);margin:20px 0">
+<small>Example field note</small><p id="sample"></p>
+<p class="hint">Try your own photo or voice memo below. The sample text stays the same until you edit it.</p>
+<div class="row">
+<label class="pick">Add photo<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label class="pick">Add voice memo<input id="voice" type="file" accept="audio/*"></label>
+</div>
+<audio controls id="audio" hidden></audio><p role="status" id="fileStatus" class="hint"></p>
+<p class="hint">Files stay on this device. No uploads or transcription. Changing projects or reloading clears your edits and files.</p>
+<button id="reset">Reset this example</button>
+</section>
+<section>
+<div class="row"><span class="step">02</span><h2>Review each draft</h2></div>
+<nav id="tabs" aria-label="Preview channel"></nav>
+<div class="story">
+<small id="format"></small>
+<p><b id="identity"></b></p>
+<label for="caption" class="hint">Edit the sample copy</label>
+<textarea rows="7" id="caption"></textarea>
+<p id="action" class="hint"></p>
+<button id="copy">Copy draft</button> <span id="copyStatus" role="status"></span>
+</div>
+<details><summary>How would Google Business Profile work?</summary>
+<p>The business owner invites a manager or signs in with Google through an approved connection. You confirm the business location and give permission for the intended posts. You keep ownership and can revoke access.</p>
+<p>Google API access and a location check are required before TALC can post. This walkthrough does not request credentials or grant permission.</p></details>
+<div class="row" id="review"><span class="step">03</span><h2>Choose destinations</h2></div>
+<div id="choices"></div>
+<p id="selection" class="hint" aria-live="polite"></p>
+<label for="feedback"><b>What would you change?</b></label>
+<textarea id="feedback" rows="2" placeholder="Try a different photo, change the wording or skip a channel…"></textarea>
+<label class="check"><input type="checkbox" id="agree">I’ve reviewed the selected examples and want to preview the plan. This gives no publishing permission.</label>
+<button class="primary" id="reviewPlan" disabled>Preview posting plan →</button>
+</section>
+</div>
+<dialog id="plan" aria-labelledby="planTitle">
+<small>Simulation only · Nothing sent</small><h2 id="planTitle">Your sample posting plan</h2>
+<p class="hint">Each destination needs its own connection and approval. No posts have been scheduled.</p>
+<div id="summary"></div>
+<div class="row"><button class="primary" id="save">Download plan &amp; feedback</button><button id="back">Back to edits</button></div>
+</dialog>
+</main>
+<script type="module" src="/talc-demo.js"></script>
+</body></html>

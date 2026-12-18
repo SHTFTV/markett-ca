@@ -1,0 +1,119 @@
+const ls='https://lsfencingandmetalwork.com', rw='https://www.rambowalls.com'
+const examples={
+ ls:{name:'LS Fencing & Metal Work',credit:'LS Fencing & Metal Work',base:ls,jobs:[
+ {title:'Backyard gate · Abbotsford',image:'/project-photos/abbotsford-four-foot-5080.jpg',alt:'Black gate between hedges viewed across the lawn',path:'/projects/abbotsford-four-foot-black-chain-link',
+ note:'Four-foot black chain link in Abbotsford. Show the gate from the lawn and explain why we ask about the width of a mower.',
+ drafts:[
+ 'Planning a backyard fence in Abbotsford? This four-foot black chain-link gate sits between two hedges. Before choosing a gate width, measure your widest mower and the space you need to turn through the opening. See the project photos for a view from the lawn.',
+ 'What needs to fit through your gate? A mower, a wheelbarrow, maybe both. Here’s a four-foot black chain-link project in Abbotsford with the gate tucked between the hedges.',
+ 'A clear opening and a nominal gate size can be different measurements. On a residential fencing quote, ask for the usable width with the gate open. Our Abbotsford project shows why the approach between hedges matters.',
+ 'A garden gate between two hedges. See how LS Fencing & Metal Work used four-foot black chain link to enclose an Abbotsford yard while keeping the view through the mesh.']},
+ {title:'Burke Mountain Secondary · Coquitlam',image:'/project-photos/burke-mountain-secondary-5091.jpg',alt:'Black chain link beside a paved school walkway opposite a rock cut',path:'/projects/burke-mountain-secondary-chain-link',
+ note:'Burke Mountain Secondary in Coquitlam. Focus on the paved walkway and the change in grade. Keep the school project separate from the residential work.',
+ drafts:[
+ 'This school fencing project at Burke Mountain Secondary in Coquitlam shows black chain link alongside a paved walkway. Look through the gallery to see where the fence follows the path and meets the concrete edge.',
+ 'A walkway, a rock cut and a change in elevation. Take a closer look at the black chain-link fence beside the path at Burke Mountain Secondary in Coquitlam.',
+ 'Comparing school fencing proposals? For each change in grade, ask bidders to identify the fence alignment, the edge condition and the scope included in their price. These Burke Mountain Secondary photos show the walkway and concrete edge in context.',
+ 'Following the grade at Burke Mountain Secondary. LS Fencing & Metal Work’s school fencing gallery documents the relationship between a paved path, its concrete edge and the chain-link fence in Coquitlam.']}
+ ]},
+ rambo:{name:'Rambo Wall & Ceiling Limited',credit:'Mason McKenzie / Rambo Wall & Ceiling Limited',base:rw,jobs:[
+ {title:'The Hive · Langley',image:'/projects/hive-langley/curved-recess.jpg',alt:'Drywall recess with rounded upper corners at The Hive',path:'/blog/the-hive-langley-drywall-installation-finishing',
+ note:'The Hive in Langley. These are progress photos. Show the rounded recess and the arch before the final finishes go on.',
+ drafts:[
+ 'Inside The Hive in Langley, the drywall follows a broad wall recess with two rounded corners. Our progress photos show the curves during installation and finishing. Take a look at the full gallery, including the arched corridor.',
+ 'Look at the two upper corners. That curve is already taking shape before the final finishes go on. A progress photo from our drywall work at The Hive in Langley.',
+ 'Progress photos give a commercial project team a record of details that are easy to miss after painting. At The Hive in Langley, our team documented the arched corridor and the curved wall recess during drywall installation and finishing.',
+ 'Before the paint at The Hive. Eight progress photos from Rambo Wall & Ceiling Limited follow the drywall work through a Langley interior, from an arched corridor to the rounded corners of a wall recess.']},
+ {title:'BMO Lougheed Mall · Burnaby',image:'/projects/mason-oct21/bmo-lougheed-wood-ceiling.jpg',alt:'Custom wood slat ceiling at BMO Lougheed Mall',path:'/project/bmo-lougheed-wood-ceiling',
+ note:'BMO at Lougheed Mall in Burnaby. Show the custom wood slat ceiling and where the lines meet the edges of the room.',
+ drafts:[
+ 'See our custom wood slat ceiling installation at BMO in Lougheed Mall, Burnaby. The wide view shows the direction of the slats across the room. Open the project gallery for a closer look at the edges.',
+ 'Follow the wood slats across the room. At BMO Lougheed Mall in Burnaby, the ceiling draws your eye all the way to the glazing.',
+ 'When reviewing a specialty ceiling installation, look at both the field and the perimeter. Our BMO Lougheed Mall project in Burnaby shows the direction of the wood slats and how the ceiling meets the surrounding fit-out.',
+ 'A ceiling in two views. Rambo Wall & Ceiling Limited documents a custom wood slat installation at BMO in Burnaby’s Lougheed Mall with a room view and a closer look at the detail.']}
+ ]}
+}
+const $=id=>document.getElementById(id)
+const key=new URLSearchParams(location.search).get('client')==='rambo'?'rambo':'ls'
+const client=examples[key]
+const names=['Google Business Profile','Facebook','LinkedIn','TALC Journal']
+const formats=['Google update · Learn more','Facebook Page · Photo post','LinkedIn · Company post','TALC · Editorial pitch']
+const buttons=[],checks=[],seen=new Set()
+let job,drafts,index,photo,voice
+$('company').textContent=client.name
+document.title=client.name+' · TALC preview'
+client.jobs.forEach((j,i)=>$('job').add(new Option(j.title,i)))
+function validate(){
+ const picks=checks.flatMap((x,i)=>x.checked?[i]:[])
+ const pending=picks.filter(i=>!seen.has(i)||!drafts[i].trim())
+ $('selection').textContent=!picks.length?'Choose at least one channel.':pending.length?'Review the draft above for '+pending.map(i=>names[i]).join(', ')+'.':picks.length+' selected · Preview only'
+ $('agree').disabled=!picks.length||pending.length>0
+ $('reviewPlan').disabled=$('agree').disabled||!$('agree').checked
+}
+function invalidate(){ $('agree').checked=false;validate() }
+function view(i){
+ index=i;seen.add(i)
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+ $('format').textContent=formats[i]
+ $('identity').textContent=client.name
+ $('caption').value=drafts[i]
+ $('copyStatus').textContent=''
+ $('action').textContent=i===3?'For editorial review with a link to the original project.':'Proposed link to the original project · '+job.title
+ validate()
+}
+names.forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=()=>view(i);buttons.push(b);$('tabs').append(b)
+ const l=document.createElement('label'),c=document.createElement('input')
+ l.className='check';c.type='checkbox';checks.push(c);l.append(c,name);$('choices').append(l)
+ c.onchange=()=>{if(c.checked)view(i);invalidate()}
+})
+function reset(){
+ if(photo)URL.revokeObjectURL(photo)
+ if(voice)URL.revokeObjectURL(voice)
+ photo=voice=null
+ $('photo').value=$('voice').value=$('feedback').value=$('fileStatus').textContent=''
+ $('audio').pause();$('audio').removeAttribute('src');$('audio').hidden=true
+ job=client.jobs[$('job').selectedIndex];drafts=job.drafts.slice()
+ $('image').src=client.base+job.image;$('image').alt=job.alt
+ $('credit').textContent=job.alt+' · '+client.credit
+ $('source').href=client.base+job.path;$('sample').textContent=job.note
+ checks.forEach((c,i)=>c.checked=i===0);seen.clear();view(0);invalidate()
+}
+$('job').onchange=$('reset').onclick=reset
+$('caption').oninput=()=>{drafts[index]=$('caption').value;$('copyStatus').textContent='';invalidate()}
+$('feedback').oninput=invalidate
+$('agree').onchange=validate
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(drafts[index]+'\n'+client.base+job.path);$('copyStatus').textContent='Copied with project link'}
+ catch{$('caption').select();$('copyStatus').textContent='Select Copy on your device'}
+}
+$('photo').onchange=()=>{
+ const file=$('photo').files[0];if(!file)return
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){ $('fileStatus').textContent='Choose a JPEG, PNG or WebP photo.';return }
+ if(photo)URL.revokeObjectURL(photo)
+ photo=URL.createObjectURL(file);$('image').src=photo;$('image').alt='Local photo preview'
+ $('credit').textContent='Your local preview · Confirm usage rights before sharing.'
+ $('fileStatus').textContent='Local photo only. Check each caption and the original link.'
+ seen.clear();seen.add(index);invalidate()
+}
+$('voice').onchange=()=>{
+ const file=$('voice').files[0];if(!file)return
+ if(voice)URL.revokeObjectURL(voice)
+ voice=URL.createObjectURL(file);$('audio').src=voice;$('audio').hidden=false
+ $('fileStatus').textContent='Local audio preview only.';invalidate()
+}
+$('reviewPlan').onclick=()=>{
+ validate();if($('reviewPlan').disabled)return
+ const lines=['TALC beta · Preview only · No authorization or publication',client.name,job.title,client.base+job.path,$('credit').textContent]
+ checks.forEach((c,i)=>{if(c.checked)lines.push('\n'+formats[i],drafts[i])})
+ lines.push('\nFeedback',$('feedback').value.trim()||'None added','\nNext step: confirm the facts, media rights, account and destination before publishing. Local attachments are excluded.')
+ $('summary').textContent=lines.join('\n')+'\n\n';$('plan').showModal()
+}
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([$('summary').textContent],{type:'text/plain'}))
+ a.download='talc-'+key+'-preview.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+$('back').onclick=()=>$('plan').close()
+reset()
