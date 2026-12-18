@@ -263,6 +263,58 @@ test('only verified PlowWow releases using known fallback image paths need cover
   assert.ok(!r.problems.some(p=>p.includes('cover')));
  }
 });
+test('Videographers uses the finished reserve and Pacific publication day while checking claimed URLs separately',async t=>{
+ const site=config.sites.find(s=>s.domain==='videographers.io');
+ const domain=site.domain;
+ const at='2026-12-18T19:44:46Z';
+ const clock=Date.parse('2026-12-18T22:00:00Z');
+ const guide='https://videographers.io/blog/live-guide';
+ const missing='https://videographers.io/blog/other-guide';
+ let count=22, delivered=false;
+ t.mock.method(global,'fetch',async url=>{
+  const u=new URL(url);
+  if(u.hostname.endsWith('.supabase.co')){
+   if(u.pathname.endsWith('/posts'))return Response.json([{site:domain,slug:'other-guide',published_at:at}]);
+   return Response.json([{domain,last_marked_at:at,marked_24h:1,queued_ahead:80}]);
+  }
+  if(u.pathname==='/')return new Response('<h1>Videographers</h1>');
+  if(u.pathname==='/publishing-status.json')return Response.json({site:domain,updatedAt:at,remainingReserveGuides:count});
+  if(u.pathname==='/feed.xml')return new Response('<rss><channel>'+item(guide,at)+'</channel></rss>');
+  if(url===missing&&delivered)return new Response('<link rel="canonical" href="'+missing+'"><h1>Other guide</h1>'+'copy '.repeat(150));
+  return new Response('',{status:404});
+ });
+ const check=async()=> (await checkAll({sites:[site]}, {now:clock})).sites[0];
+ const row=await check();
+ assert.equal(row.lastPost.url,guide);
+ assert.equal(row.postsLast24h,1);
+ assert.equal(row.stock.count,22);
+ assert.equal(row.written.queued,80);
+ assert.equal(row.everyMinutes,10080);
+ assert.equal(row.dueDatePT,'2026-12-25');
+ assert.equal(row.light,'red');
+ assert.equal(row.releaseCheck.items[0].http,404);
+ assert.match(row.problems[0],/Shared writer.*Missing article/);
+ delivered=true;
+ for(const [reserve,minutes,due] of [[40,10080,'2026-12-25'],[41,1440,'2026-12-19'],[null,10080,'2026-12-25']]){
+  count=reserve;
+  const r=await check();
+  assert.equal(r.everyMinutes,minutes);
+  assert.equal(r.dueDatePT,due);
+  assert.equal(r.light,'green');
+  assert.equal(r.releaseCheck.verified,1);
+  if(reserve===null)assert.match(r.target,/unconfirmed/);
+ }
+});
+test('Videographers counts calendar dates across the Pacific midnight boundary',()=>{
+ const r={domain:'videographers.io',up:true,everyMinutes:10080,stock:{count:41,reserve:true},lastPost:{at:'2026-12-19T07:40:00Z'}};
+ scheduleFor(r,Date.parse('2026-12-20T07:59:59Z'));
+ assert.equal(r.dueDatePT,'2026-12-19');
+ assert.equal(r.light,'green');
+ scheduleFor(r,Date.parse('2026-12-20T08:00:00Z'));
+ assert.equal(r.light,'yellow');
+ scheduleFor(r,Date.parse('2026-12-21T08:00:00Z'));
+ assert.equal(r.light,'red');
+});
 test('weekly targets span a Pacific DST change and do not expire before the due day ends',()=>{
  const r={everyMinutes:10080,up:true,lastPost:{date:'2026-03-04'}};
  scheduleFor(r,Date.parse('2026-03-12T06:55Z'));assert.equal(r.light,'green');assert.equal(r.dueDatePT,'2026-03-11');
@@ -286,7 +338,7 @@ test('daily sites keep missing release warnings independent of the 24-hour deadl
  const {readFile}=await import('node:fs/promises');
  const {sites}=JSON.parse(await readFile(new URL('./lib/pulse-sites.json',import.meta.url)));
  const {applyChecks}=await import('./lib/release-watch.mjs');
- for(const domain of ['plowwow.com','snowplow.tv','snowremoval.tv','snowremovalmarketing.com','plowinstallations.com','videographers.io']){
+ for(const domain of ['plowwow.com','snowplow.tv','snowremoval.tv','snowremovalmarketing.com','plowinstallations.com']){
   const site=sites.find(s=>s.domain===domain);
   assert.equal(site.everyMinutes,1440);
   assert.equal(site.target,'One article daily');
