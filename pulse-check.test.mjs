@@ -106,7 +106,7 @@ async function calendar(t, {
   return checkAll({sites:[{...caterers,everyMinutes:cadence}]},{now:clock});
 }
 test('Pacific calendar applies only to the configured daily site and does not invent a timestamp',async t=>{
-  assert.deepEqual(config.sites.filter(s=>s.dailyDateZone).map(s=>s.domain),['caterers.tv']);
+  assert.deepEqual(config.sites.filter(s=>s.dailyDateZone==='America/Los_Angeles').map(s=>s.domain),['caterers.tv']);
   const d=await calendar(t,{clock:Date.parse('2026-12-16T07:59:59Z')});
   const [r]=d.sites;
   assert.equal(r.light,'green');
@@ -302,9 +302,12 @@ test('daily sites keep missing release warnings independent of the 24-hour deadl
  }
 });
 
-test('Mining Minute alerts after 30 active minutes without slowing the ten-minute desk',async t=>{
- const domain='theminingminute.com';
- const config={sites:[{domain,everyMinutes:10}]};
+const miningSite = config.sites.find(s => s.domain === 'theminingminute.com');
+test('Mining Minute targets 30 minutes and warns only after 60 and 120 active minutes',async t=>{
+ const {domain}=miningSite;
+ const desk={sites:[miningSite]};
+ assert.equal(miningSite.everyMinutes,30);
+ assert.match(miningSite.target,/every 30 minutes/);
  let online=true;
  t.mock.method(global,'fetch',async url=>{
   const u=new URL(url);
@@ -314,12 +317,18 @@ test('Mining Minute alerts after 30 active minutes without slowing the ten-minut
   if(u.pathname==='/feed.xml')return new Response('<rss><channel>'+item('https://'+domain+'/article/brief','2026-12-17T17:00:00Z')+'</channel></rss>');
   return new Response('',{status:404});
  });
- const at=async minutes=>(await checkAll(config,{now:Date.parse('2026-12-17T17:00:00Z')+minutes*60000})).sites[0];
- for(const [age,light] of [[11,'green'],[30,'green'],[31,'yellow'],[60,'yellow'],[61,'red'],[440,'grey'],[1035,'green']]){
+ const at=async minutes=>(await checkAll(desk,{now:Date.parse('2026-12-17T17:00:00Z')+minutes*60000})).sites[0];
+ for(const [age,light] of [[30,'green'],[38,'green'],[60,'green'],[61,'yellow'],[120,'yellow'],[121,'red'],[420,'grey'],[1035,'green']]){
   const row=await at(age);
   assert.equal(row.light,light,'age '+age);
-  assert.equal(row.everyMinutes,10);
-  if(age<440)assert.equal(row.overdueMinutes,Math.max(0,age-30));
+  assert.equal(row.everyMinutes,30);
+  if(age===420) {
+   assert.match(row.target,/Overnight break/);
+   assert.equal(row.overdueMinutes,null);
+  } else {
+   assert.equal(row.target,miningSite.target+' · Yellow after 60 min without a brief, red after 120 min');
+   assert.equal(row.overdueMinutes,age>=1035?0:Math.max(0,age-60));
+  }
  }
  online=false;
  assert.equal((await at(15)).light,'red');
@@ -333,19 +342,19 @@ const scanStatus={
  discovery:{lastScanAt:scanAt,checked:7,healthy:6,newItems:3,ready:0,privateText:'do not expose'}
 };
 function miningFixture(t){
- const domain='theminingminute.com';
+ const {domain}=miningSite;
  let read;
  t.mock.method(global,'fetch',async(url,options)=>{
    const u=new URL(url);
    if(u.hostname.endsWith('.supabase.co'))return Response.json([]);
    if(u.pathname==='/publishing-status.json')return read(options);
    if(u.pathname==='/')return new Response('<h1>The Mining Minute</h1>');
-   if(u.pathname==='/feed.xml')return new Response('<rss><channel>'+item('https://'+domain+'/article/brief','2026-12-17T18:57:49Z')+'</channel></rss>');
+   if(u.pathname==='/feed.xml')return new Response('<rss><channel>'+item('https://'+domain+'/article/brief','2026-12-17T18:47:49Z')+'</channel></rss>');
    return new Response('',{status:404});
  });
  return async (overrides={},now=scanNow)=>{
    read=typeof overrides==='function'?overrides:()=>Response.json({...scanStatus,...overrides});
-   return checkAll({sites:[{domain,everyMinutes:10}]},{now});
+   return checkAll({sites:[miningSite]},{now});
  };
 }
 test('Mining scan evidence is independent of article freshness, manual runs, and held candidates',async t=>{
@@ -390,6 +399,7 @@ test('The scan button opens accessible, time-limited source details without hidi
  runInNewContext(script+'\ndisplay(report);',ctx);
  assert.match(fields.groups.innerHTML,/aria-haspopup="dialog".*?Scanning/);
  assert.match(fields.groups.innerHTML,/Last scan 3 min ago/);
+ assert.match(fields.groups.innerHTML,/every 30 min/);
  assert.match(fields.groups.innerHTML,/Needs attention now/);
  events.click({target:{dataset:{domain:'theminingminute.com'}}});
  assert.ok(fields.drawer.open);
