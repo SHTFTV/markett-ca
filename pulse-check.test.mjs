@@ -219,6 +219,50 @@ test('reject a homepage shell and distinguish inaccessible pages from missing on
   assert.equal(item.status,result);
  }
 });
+test('a generic PlowWow cover flags the live story without affecting delivery or cadence',async()=>{
+ const domain='plowwow.com';
+ const row={site:domain,slug:'multi-day-storm'};
+ const story='<h1>Multi-day storm</h1>'+'copy '.repeat(160);
+ for(const meta of [
+  '<meta property="og:image" content="https://www.plowwow.com/images/wow-approved-crew.webp">',
+  "<meta content='/blog-images/plowwow-winter-walkway.jpg?v=2' property='og:image' />"
+ ]){
+  let calls=0;
+  const item=await inspectRelease(row,async url=>{
+   calls++;
+   return {url,status:200,text:'<link rel="canonical" href="'+url+'">'+meta+story};
+  });
+  assert.equal(calls,1);
+  assert.equal(item.status,'live');
+  const r={domain,light:'green',postsLast24h:1,writtenNotLive:false,problems:[]};
+  applyChecks(r,{[domain]:[item]});
+  assert.equal(r.releaseCheck.needsCover,true);
+  assert.equal(r.releaseCheck.verified,1);
+  assert.equal(r.releaseCheck.expected,1);
+  assert.equal(r.postsLast24h,1);
+  assert.equal(r.writtenNotLive,false);
+  assert.equal(r.light,'green');
+  assert.deepEqual(r.problems,['Live · needs a story-specific cover']);
+ }
+});
+test('only verified PlowWow releases using known fallback image paths need cover review',async()=>{
+ const fallback='/images/wow-approved-crew.webp';
+ for(const [domain,src,status] of [
+  ['plowwow.com','/blog-images/storm.jpg',200],
+  ['plowwow.com','/blog-images/storm.jpg?ref='+fallback,200],
+  ['plowwow.com',fallback,404],
+  ['snowplow.tv',fallback,200]
+ ]){
+  const item=await inspectRelease({site:domain,slug:'storm'},async url=>({url,status,
+   text:'<link rel="canonical" href="'+url+'"><meta property="og:image:alt" content="'+fallback+'">'+
+    '<meta property="og:image" content="'+src+'"><h1>Storm</h1>'+'copy '.repeat(160)}));
+  const r={domain,light:'green',problems:[]};
+  applyChecks(r,{[domain]:[item]});
+  assert.equal(item.status,status===404?'missing':'live');
+  assert.ok(!r.releaseCheck.needsCover);
+  assert.ok(!r.problems.some(p=>p.includes('cover')));
+ }
+});
 test('weekly targets span a Pacific DST change and do not expire before the due day ends',()=>{
  const r={everyMinutes:10080,up:true,lastPost:{date:'2026-03-04'}};
  scheduleFor(r,Date.parse('2026-03-12T06:55Z'));assert.equal(r.light,'green');assert.equal(r.dueDatePT,'2026-03-11');

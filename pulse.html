@@ -82,7 +82,7 @@ function render(){
   $('totals').innerHTML=[['green','🟢 Publishing on time'],['yellow','🟡 Late'],['red','🔴 Overdue'],['grey','⚪ Unverified']].map(([k,l])=>`<div class="tot ${k}"><strong>${t[k]}</strong><span>${l}</span></div>`).join('')+
     `<div class="tot ${t.down&&t.down.length?'red':'green'}"><strong>${t.up??'—'} / ${t.sites}</strong><span>Sites up${t.down&&t.down.length?' · down: '+t.down.join(', '):''}</span></div><div class="tot"><strong>${t.postsLast24h}</strong><span>Posts last 24 h${data.sites.some(r=>r.timedPostsLast24h!=null)?' · known times only':''}</span></div><div class="tot ${t.writtenNotLive?'red':''}"><strong>${t.writtenNotLive??'—'}</strong><span>Written but not reaching site</span></div><div class="tot"><strong>${t.failuresLast24h}</strong><span>Failed attempts 24 h</span></div><div class="tot"><strong>${t.knownValue?money(t.knownValue):'—'}</strong><span>Portfolio worth (set)</span></div>`;
   const q=$('q').value.toLowerCase(), show=$('show').value;
-  const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||(show==='problem'?(r.light!=='green'||r.stock?.low):r.light===show))
+  const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||(show==='problem'?(r.light!=='green'||r.stock?.low||r.releaseCheck?.needsCover):r.light===show))
     .sort((a,b)=>(order[a.light]-order[b.light])||((b.overdueMinutes??1e9)-(a.overdueMinutes??1e9)));
   const rowHtml=r=>{
     const lp=r.lastPost, isNew=lp&&prev[r.domain]&&prev[r.domain]!==lp.url;
@@ -99,7 +99,7 @@ function render(){
     <td>${money(r.value)}</td></tr>`;};
   const G=[['red','🔴 Needs attention now — overdue or down'],['yellow','🟡 Running late'],['grey','⚪ Can\'t confirm posts'],['green','🟢 Publishing on time'],['up','🟢 Uptime only']];
   const head='<thead><tr><th>Site</th><th>Last post</th><th>Queue</th><th>Time since</th><th>Schedule · Pacific</th><th>Posts 24 h<div class="small">live vs written</div></th><th>Problems</th><th>Worth</th></tr></thead>';
-  $('groups').innerHTML=G.map(([k,label])=>{const g=rows.filter(r=>k==='up'?(r.uptimeOnly&&r.light==='green'):(r.light===k&&!(k==='green'&&r.uptimeOnly)));if(!g.length)return'';const block=`<table>${head}<tbody>${g.map(rowHtml).join('')}</tbody></table>`;return (k==='green')?`<details class="grp"><summary><h2 style="display:inline;font-size:19px">${label} <span class="small">(${g.length}) · tap to show</span></h2></summary>${block}</details>`:`<h2 style="margin:22px 12px 6px;font-size:19px">${label} <span class="small">(${g.length})</span></h2>${block}`;}).join('')||'<p style="padding:0 12px">No sites match.</p>';
+  $('groups').innerHTML=G.map(([k,label])=>{const g=rows.filter(r=>k==='up'?(r.uptimeOnly&&r.light==='green'):(r.light===k&&!(k==='green'&&r.uptimeOnly)));if(!g.length)return'';const block=`<table>${head}<tbody>${g.map(rowHtml).join('')}</tbody></table>`;return (k==='green')?`<details class="grp"${show==='problem' && g.some(r=>r.releaseCheck?.needsCover)?' open':''}><summary><h2 style="display:inline;font-size:19px">${label} <span class="small">(${g.length}) · tap to show</span></h2></summary>${block}</details>`:`<h2 style="margin:22px 12px 6px;font-size:19px">${label} <span class="small">(${g.length})</span></h2>${block}`;}).join('')||'<p style="padding:0 12px">No sites match.</p>';
 }
 let checking=false;
 async function load(){
