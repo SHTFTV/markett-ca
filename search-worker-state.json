@@ -3880,11 +3880,39 @@
     {
       "id": "plow.news",
       "domain": "plow.news",
-      "status": "running",
+      "status": "blocked",
       "attempts": 1,
-      "gsc": null,
-      "bing": null,
-      "inventorySource": "recorded-operating-site"
+      "gsc": {
+        "status": "blocked",
+        "propertyVerified": null,
+        "checkedAt": "2026-12-18T23:21:38.056Z",
+        "reason": "Google monitor: credentials-missing"
+      },
+      "bing": {
+        "status": "blocked",
+        "propertyVerified": null,
+        "checkedAt": "2026-12-18T23:21:38.056Z",
+        "reason": "Bing API credential not configured"
+      },
+      "inventorySource": "recorded-operating-site",
+      "latestAttempt": {
+        "at": "2026-12-18T23:21:38.056Z",
+        "gsc": {
+          "status": "blocked",
+          "propertyVerified": null,
+          "checkedAt": "2026-12-18T23:21:38.056Z",
+          "reason": "Google monitor: credentials-missing"
+        },
+        "bing": {
+          "status": "blocked",
+          "propertyVerified": null,
+          "checkedAt": "2026-12-18T23:21:38.056Z",
+          "reason": "Bing API credential not configured"
+        }
+      },
+      "blocker": "Google monitor: credentials-missing Bing: configure existing authorized Webmaster API runtime access.",
+      "checkedAt": "2026-12-18T23:21:38.056Z",
+      "retryAt": "2026-12-19T05:21:36.867Z"
     },
     {
       "id": "plowinstallations.com",
@@ -4152,18 +4180,15 @@
     }
   ],
   "runtime": {
-    "status": "running",
+    "status": "blocked",
     "currentSite": "plow.news",
     "action": "Read Google and Bing ownership and sitemap status",
     "startedAt": "2026-12-18T23:21:36.867Z",
-    "heartbeatAt": "2026-12-18T23:21:36.867Z",
+    "heartbeatAt": "2026-12-18T23:21:38.056Z",
     "runUrl": "https://github.com/SHTFTV/markett-ca/actions/runs/50409544637",
     "nextExpectedRunAt": "2026-12-18T23:30:00.000Z",
-    "lease": {
-      "id": "f298129c-f65d-495d-937f-1019fc2ff562",
-      "expiresAt": "2026-12-18T23:24:36.867Z"
-    },
-    "blocker": null
+    "lease": null,
+    "blocker": "Google monitor: credentials-missing Bing: configure existing authorized Webmaster API runtime access."
   },
   "alerts": [
     {
