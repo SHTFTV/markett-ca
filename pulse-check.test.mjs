@@ -395,3 +395,120 @@ test('wire headlines show activity without counting as original posts',async t=>
  assert.equal(totals.postsLast24h,0);
  assert.equal(r.light,'green');
 });
+
+const reviewTime = Date.parse('2026-12-18T18:42:00Z');
+const weekly = domain => ({domain, everyMinutes:10080});
+const schema = (url, date = '2026-12-17') => '<script type="application/ld+json">' +
+  JSON.stringify({'@graph':[{'@type':'Article',headline:'Verified article',url,datePublished:date}]}) + '</script>';
+async function sweep(t, pages, domains = ['example.com']) {
+  const calls = [];
+  t.mock.method(global, 'fetch', async href => {
+    const u = new URL(href);
+    if (u.hostname.endsWith('.supabase.co')) return Response.json([]);
+    calls.push(u.href);
+    const page = pages[u.href] ?? pages[u.pathname] ?? (u.pathname==='/' ? '<main>Home</main>' : null);
+    if (page == null) return new Response('',{status:404});
+    const res = new Response(page.text ?? page);
+    Object.defineProperty(res, 'url', {value: page.redirect ?? u.href});
+    return res;
+  });
+  const report = await checkAll({sites:domains.map(weekly)}, {now:reviewTime});
+  return {...report,calls};
+}
+
+test('undated RSS and journal links resolve to the same dated article without inventing midnight',async t=>{
+  const path='/articles/walk-in-closet-island/', url='https://customclosets.io'+path;
+  const {sites:[row],calls}=await sweep(t,{
+    '/':'<link type="application/rss+xml" href="/guides-feed.xml"><a href="/journal">Journal</a>',
+    '/guides-feed.xml':'<item><link>'+url+'</link></item>',
+    '/journal':'<a href="'+path+'">Island</a>',
+    '/sitemap.xml':'<url><loc>'+url+'</loc></url>',
+    [path]:schema(url)
+  },['customclosets.io']);
+  assert.equal(calls.filter(u=>u===url).length,1);
+  assert.equal(row.lastPost.date,'2026-12-17');
+  assert.equal(row.lastPost.at,null);
+  assert.equal(row.light,'green');
+  assert.equal(row.dueDatePT,'2026-12-24');
+  assert.equal(row.postsLast24h,null);
+  assert.equal(row.timedPostsLast24h,0);
+});
+
+test('article timestamps work without a dated index or a sitemap lastmod',async t=>{
+  const path='/blog/real-guide', base='https://example.com';
+  const {sites:[r]}=await sweep(t,{
+    '/sitemap.xml':'<url><loc>'+base+path+'</loc></url>',
+    [path]:'<meta content="2026-12-18T16:00:00Z" property="article:published_time"><title>Guide</title>'
+  });
+  assert.equal(r.lastPost.title,'Guide');
+  assert.equal(r.lastPost.at,'2026-12-18T16:00:00.000Z');
+  assert.equal(r.postsLast24h,1);
+});
+
+test('article bylines can establish older live posts, while drafts and modified dates do not count',async t=>{
+  const {sites:[r],calls}=await sweep(t,{
+    '/':'<a href="/guides/fire/">Read</a><a href="/guides/draft/work/">Preview</a><a href="/guides/service/">Info</a>',
+    '/guides/fire/':'<article><h1>Fire</h1><p>Published November 11, 2026 · Editorial desk</p></article>',
+    '/guides/service/':'<article><h1>Service</h1><p>Updated December 18, 2026</p></article>'
+  });
+  assert.equal(r.lastPost.date,'2026-11-11');
+  assert.equal(r.postsLast24h,0);
+  assert.equal(r.light,'red');
+  assert.ok(!calls.some(url=>url.includes('/draft/')));
+});
+
+test('only an article on the right host and path can establish publication',async t=>{
+  const other='https://example.com/blog/other';
+  const {sites:[r]}=await sweep(t,{
+    '/':'<a href="/blog">Blog</a>',
+    '/blog':['shell','canonical','redirect','future','impossible'].map(x=>'<a href="/blog/'+x+'">Read</a>').join(''),
+    '/blog/shell':schema(other),
+    '/blog/canonical':'<link rel="canonical" href="https://other.test/blog/canonical">'+schema('/blog/canonical'),
+    '/blog/redirect':{redirect:'https://example.com/',text:schema('https://example.com/')},
+    '/blog/future':schema('/blog/future','2026-12-22'),
+    '/blog/impossible':schema('/blog/impossible','2026-11-31')
+  });
+  assert.equal(r.lastPost,null);
+  assert.equal(r.postsLast24h,null);
+  assert.match(r.problems.join(' '),/Article links found/);
+});
+
+test('only the publisher gets credit for a project linked on another monitored domain',async t=>{
+  const url='https://lsfence.ca/projects/fence/';
+  const {sites:[referrer,owner],calls}=await sweep(t,{
+    'https://steelfencing.ca/':'<a href="'+url+'">See the project</a>',
+    'https://lsfence.ca/':'<a href="/projects/fence/">Project</a>',
+    [url]:schema(url)
+  },['steelfencing.ca','lsfence.ca']);
+  assert.equal(referrer.lastPost,null);
+  assert.equal(referrer.light,'grey');
+  assert.equal(referrer.relatedLinks,undefined);
+  assert.match(referrer.problems.join(' '),/published on lsfence\.ca/);
+  assert.equal(owner.lastPost.date,'2026-12-17');
+  assert.equal(calls.filter(x=>x===url).length,1);
+});
+
+test('discovery is bounded and missing evidence does not render as zero live', async t=>{
+  const report=await sweep(t,{'/':Array.from({length:20},(_,i)=>'<a href="/guides/g'+i+'">Guide</a>').join('')});
+  assert.equal(report.calls.filter(url=>url.includes('/guides/')).length,5);
+  for(const page of ['command-center.html','pulse.html']){
+    const script=readFileSync(new URL(page,import.meta.url),'utf8').split('<script>')[1].split('async function load(')[0];
+    const fields={};
+    runInNewContext(script+'\ndata=report;render();',{
+      report,setInterval(){},window:{},localStorage:{getItem:()=>null},
+      document:{addEventListener(){},querySelectorAll(){return []},getElementById:id=>fields[id]??={value:id==='show'?'all':'',options:[],querySelector:s=>s.startsWith('option')?{}:null}}
+    });
+    assert.match(fields.groups.innerHTML,/Unconfirmed/);
+    assert.doesNotMatch(fields.groups.innerHTML,/never found|0<\/strong> live/);
+  }
+});
+
+test('an off-domain sitemap explains the gap without fetching or claiming its articles',async t=>{
+  const {sites:[row],calls}=await sweep(t,{
+    '/sitemap.xml':'<url><loc>https://weddings.io/blog/11-years</loc></url>'+
+      '<url><loc>https://shaadi.ltd/blog/draft/test</loc><lastmod>2026-12-17</lastmod></url>'
+  },['shaadi.ltd']);
+  assert.equal(row.lastPost,null);
+  assert.ok(row.problems.some(p=>p.includes('weddings.io')));
+  assert.ok(!calls.some(u=>u.includes('/blog/11-years')||u.includes('/draft/')));
+});
