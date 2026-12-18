@@ -592,3 +592,22 @@ for (const status of [200, 503]) test('MarkEtt monitors uptime without a publish
     if(status===503)assert.match(fields.groups.innerHTML,/DOWN/);
   }
 });
+
+test('SHTF watch activity uses original upload dates and stays out of article totals',async t=>{
+ const site=config.sites.find(s=>s.domain==='shtf.tv');
+ const link='https://shtf.tv/watch/public-video';
+ t.mock.method(global,'fetch',async url=>{
+  const u=new URL(url);
+  if(u.hostname.endsWith('.supabase.co'))return Response.json([]);
+  if(u.pathname==='/')return new Response('<h1>SHTF.tv</h1>');
+  if(u.pathname==='/feed.xml')return new Response(item(link)+item(link)+item('https://other.test/watch/no'));
+  return new Response('',{status:404});
+ });
+ const {sites:[r],totals}=await checkAll({sites:[site]},{now});
+ assert.equal(r.videosLast24h,1);
+ assert.equal(r.lastPost.url,link);
+ assert.equal(totals.postsLast24h,0);
+ assert.equal(r.light,'green');
+ const later=await checkAll({sites:[site]},{now:now+48*3600000});
+ assert.notEqual(later.sites[0].light,'green');
+});
