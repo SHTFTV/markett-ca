@@ -1,5 +1,21 @@
 const ls='https://lsfencingandmetalwork.com', rw='https://www.rambowalls.com'
 const examples={
+ mwc:{name:'MWC Ltd',credit:'M. Woodward Contracting',base:'https://mwc.ltd',jobs:[
+ {title:'Glass-guard staircase',image:'/assets/project-photos/staircase-glass.jpg',alt:'Staircase under construction with protected treads and a glass guard',path:'/projects/glass-guard-staircase/',
+ note:'Show the staircase while the treads are still protected. Point out the view through the glass from the side.',
+ drafts:[
+ 'Planning a staircase renovation? Take a look at this glass guard from the side. You can see the run of the stairs through the panels, even with the treads still covered during construction. See more of the project in our gallery.',
+ 'The tread covers are still on, but you can already see how the glass opens up the view across this stairway. What would you choose for your space, glass or a wood railing?',
+ 'One useful view to capture during a staircase renovation is the approach from the adjoining room. In this MWC progress photo, the side view shows how the glass guard frames the stairs and what remains visible beyond it.',
+ 'A staircase before the covers come off. MWC Ltd shares a construction photo that shows the glass guard in place while the stair treads are still protected.']},
+ {title:'Residential wall framing',image:'/assets/project-photos/residential-framing.jpg',alt:'Residential timber wall framing with openings under construction',path:'/projects/residential-wall-framing/',
+ note:'Use the wall framing photo. Show how the openings help a homeowner picture the layout before the walls are closed in.',
+ drafts:[
+ 'The first time you walk through a framed home, the floor plan starts to make sense at full scale. This MWC project shows the timber walls and openings before the finishes go on. Visit the project page for a closer look.',
+ 'A few lines on a drawing become a room you can walk through. Here’s a look at the wall framing stage of one of our residential projects.',
+ 'A wide framing photo gives a renovation team a useful reference for the next walkthrough. This view shows the wall runs and openings together, making it easier to discuss the layout with the homeowner.',
+ 'When a floor plan takes shape. MWC Ltd’s residential framing photo captures the outlines of the rooms while the timber walls and openings are still visible.']}
+ ]},
  ls:{name:'LS Fencing & Metal Work',credit:'LS Fencing & Metal Work',base:ls,jobs:[
  {title:'Backyard gate · Abbotsford',image:'/project-photos/abbotsford-four-foot-5080.jpg',alt:'Black gate between hedges viewed across the lawn',path:'/projects/abbotsford-four-foot-black-chain-link',
  note:'Four-foot black chain link in Abbotsford. Show the gate from the lawn and explain why we ask about the width of a mower.',
@@ -34,7 +50,8 @@ const examples={
  ]}
 }
 const $=id=>document.getElementById(id)
-const key=new URLSearchParams(location.search).get('client')==='rambo'?'rambo':'ls'
+const requested=new URLSearchParams(location.search).get('client')
+const key=Object.hasOwn(examples,requested)?requested:'ls'
 const client=examples[key]
 const names=['Google Business Profile','Facebook','LinkedIn','TALC Journal']
 const formats=['Google update · Learn more','Facebook Page · Photo post','LinkedIn · Company post','TALC · Editorial pitch']
