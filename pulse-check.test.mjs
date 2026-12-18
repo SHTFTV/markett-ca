@@ -512,3 +512,39 @@ test('an off-domain sitemap explains the gap without fetching or claiming its ar
   assert.ok(row.problems.some(p=>p.includes('weddings.io')));
   assert.ok(!calls.some(u=>u.includes('/blog/11-years')||u.includes('/draft/')));
 });
+
+for (const status of [200, 503]) test('MarkEtt monitors uptime without a publishing target · HTTP '+status, async t=>{
+  const site = config.sites.find(s => s.domain==='markett.ca');
+  assert.equal(site.everyMinutes,null);
+  const requests=[];
+  t.mock.method(global,'fetch',async href=>{
+    const url=new URL(href);
+    if(url.hostname.endsWith('.supabase.co'))return Response.json([
+      {domain:'markett.ca',last_marked_at:'2026-12-18T14:00:00Z',marked_24h:2}
+    ]);
+    requests.push(href);
+    return new Response('<h1>Command Centre</h1>', {status});
+  });
+  const report=await checkAll({sites:[site]}, {now:reviewTime});
+  const [r]=report.sites;
+  assert.deepEqual(requests,['https://markett.ca/']);
+  assert.equal(r.uptimeOnly,true);
+  assert.equal(r.light,status===200?'green':'red');
+  assert.equal(r.nextTarget,undefined);
+  assert.equal(r.writtenNotLive,undefined);
+  assert.equal(r.postsLast24h,null);
+  assert.equal(report.totals.uptimeOnly,1);
+  assert.equal(report.totals.grey,0);
+  assert.equal(report.totals.down.length,status===200?0:1);
+  for(const page of ['command-center.html','pulse.html']){
+    const script=readFileSync(new URL(page,import.meta.url),'utf8').split('<script>')[1].split('async function load(')[0];
+    const fields={};
+    runInNewContext(script+'\ndata=report;render();',{
+      report,setInterval(){},window:{},localStorage:{getItem:()=>null},
+      document:{addEventListener(){},querySelectorAll(){return []},getElementById:id=>fields[id]??={value:id==='show'?'all':'',options:[],querySelector:s=>s.startsWith('option')?{}:null}}
+    });
+    assert.match(fields.groups.innerHTML,/Uptime only · No posts scheduled/);
+    assert.doesNotMatch(fields.groups.innerHTML,/Unconfirmed|No verified date|every 7 days|Can't confirm posts/);
+    if(status===503)assert.match(fields.groups.innerHTML,/DOWN/);
+  }
+});
