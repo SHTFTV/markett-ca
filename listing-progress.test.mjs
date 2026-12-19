@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {listingSite,listingZone,listingDay,listingProgress,listingSections,applyListingProgress} from './lib/listing-progress.mjs';
-import {quotaFor} from './lib/publication-quotas.mjs';
+import {quotaFor,withPublicationQuotas} from './lib/publication-quotas.mjs';
 import {checkAll} from './lib/pulse-check.mjs';
 import config from './lib/pulse-sites.json' with {type:'json'};
 
@@ -96,4 +96,24 @@ test('Dawson Creek day boundary, missed prior day reported separately without ro
   assert.equal(r.light,'yellow');
   assert.equal(r.listingProgress.shortfall,8);
   assert.match(r.problems[0],/Yesterday closed 1 short/);
+});
+
+test('priority cards use the daily plan while retaining operational issues and observed ages',()=>{
+  const issue={cause:'image-qa',title:'Archive photo needs review'};
+  const base={domain:listingSite,status:'red',issues:[issue],
+    publicationFreshness:{targetSeconds:7200,publicationAgeSeconds:12000},
+    contentFreshness:{thresholdMinutes:120,attention:true,ageMinutes:200}};
+  const other={...base,domain:'other.com'};
+  const view={rows:[base,other],migrationBacklog:[base]};
+  const report=withPublicationQuotas(view,[],{now,listingProof:proof()});
+  for(const r of [report.rows[0],report.migrationBacklog[0]]){
+    assert.equal(r.publicationFreshness.status,'in-progress');
+    assert.equal(r.publicationFreshness.targetSeconds,null);
+    assert.equal(r.contentFreshness.attention,false);
+    assert.equal(r.contentFreshness.ageMinutes,200);
+    assert.equal(r.status,'red');
+    assert.deepEqual(r.issues,[issue]);
+  }
+  assert.equal(report.rows[1].contentFreshness.thresholdMinutes,120);
+  assert.equal(withPublicationQuotas(view,[],{now}).rows[0].contentFreshness.attention,true);
 });
