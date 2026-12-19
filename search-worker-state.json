@@ -3991,12 +3991,40 @@
     {
       "id": "acustiq.ca",
       "domain": "acustiq.ca",
-      "status": "running",
+      "status": "blocked",
       "attempts": 1,
-      "gsc": null,
-      "bing": null,
+      "gsc": {
+        "status": "blocked",
+        "propertyVerified": null,
+        "checkedAt": "2026-12-19T14:28:06.615Z",
+        "reason": "Google monitor: credentials-missing"
+      },
+      "bing": {
+        "status": "blocked",
+        "propertyVerified": null,
+        "checkedAt": "2026-12-19T14:28:06.615Z",
+        "reason": "Bing API credential not configured"
+      },
       "inventorySource": "authenticated-vercel-inventory",
-      "discoveredAt": "2026-11-11T04:09:34.054Z"
+      "discoveredAt": "2026-11-11T04:09:34.054Z",
+      "latestAttempt": {
+        "at": "2026-12-19T14:28:06.615Z",
+        "gsc": {
+          "status": "blocked",
+          "propertyVerified": null,
+          "checkedAt": "2026-12-19T14:28:06.615Z",
+          "reason": "Google monitor: credentials-missing"
+        },
+        "bing": {
+          "status": "blocked",
+          "propertyVerified": null,
+          "checkedAt": "2026-12-19T14:28:06.615Z",
+          "reason": "Bing API credential not configured"
+        }
+      },
+      "blocker": "Google monitor: credentials-missing Bing: configure existing authorized Webmaster API runtime access.",
+      "checkedAt": "2026-12-19T14:28:06.615Z",
+      "retryAt": "2026-12-19T20:28:05.369Z"
     },
     {
       "id": "beegoods.co",
@@ -4236,18 +4264,15 @@
     }
   ],
   "runtime": {
-    "status": "running",
+    "status": "blocked",
     "currentSite": "acustiq.ca",
     "action": "Read Google and Bing ownership and sitemap status",
     "startedAt": "2026-12-19T14:28:05.369Z",
-    "heartbeatAt": "2026-12-19T14:28:05.369Z",
+    "heartbeatAt": "2026-12-19T14:28:06.615Z",
     "runUrl": "https://github.com/SHTFTV/markett-ca/actions/runs/50498914098",
     "nextExpectedRunAt": "2026-12-19T14:30:00.000Z",
-    "lease": {
-      "id": "db852e66-4e4a-4e49-9200-7deb778eef40",
-      "expiresAt": "2026-12-19T14:31:05.369Z"
-    },
-    "blocker": null
+    "lease": null,
+    "blocker": "Google monitor: credentials-missing Bing: configure existing authorized Webmaster API runtime access."
   },
   "alerts": [
     {
