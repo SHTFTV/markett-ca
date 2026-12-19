@@ -3954,11 +3954,39 @@
     {
       "id": "hvacr.news",
       "domain": "hvacr.news",
-      "status": "running",
+      "status": "blocked",
       "attempts": 1,
-      "gsc": null,
-      "bing": null,
-      "inventorySource": "recorded-operating-site"
+      "gsc": {
+        "status": "blocked",
+        "propertyVerified": null,
+        "checkedAt": "2026-12-19T08:25:25.455Z",
+        "reason": "Google monitor: credentials-missing"
+      },
+      "bing": {
+        "status": "blocked",
+        "propertyVerified": null,
+        "checkedAt": "2026-12-19T08:25:25.455Z",
+        "reason": "Bing API credential not configured"
+      },
+      "inventorySource": "recorded-operating-site",
+      "latestAttempt": {
+        "at": "2026-12-19T08:25:25.455Z",
+        "gsc": {
+          "status": "blocked",
+          "propertyVerified": null,
+          "checkedAt": "2026-12-19T08:25:25.455Z",
+          "reason": "Google monitor: credentials-missing"
+        },
+        "bing": {
+          "status": "blocked",
+          "propertyVerified": null,
+          "checkedAt": "2026-12-19T08:25:25.455Z",
+          "reason": "Bing API credential not configured"
+        }
+      },
+      "blocker": "Google monitor: credentials-missing Bing: configure existing authorized Webmaster API runtime access.",
+      "checkedAt": "2026-12-19T08:25:25.455Z",
+      "retryAt": "2026-12-19T14:25:24.242Z"
     },
     {
       "id": "acustiq.ca",
@@ -4208,18 +4236,15 @@
     }
   ],
   "runtime": {
-    "status": "running",
+    "status": "blocked",
     "currentSite": "hvacr.news",
     "action": "Read Google and Bing ownership and sitemap status",
     "startedAt": "2026-12-19T08:25:24.242Z",
-    "heartbeatAt": "2026-12-19T08:25:24.242Z",
+    "heartbeatAt": "2026-12-19T08:25:25.455Z",
     "runUrl": "https://github.com/SHTFTV/markett-ca/actions/runs/50465078067",
     "nextExpectedRunAt": "2026-12-19T08:30:00.000Z",
-    "lease": {
-      "id": "b002f75c-70a3-4578-9a99-fffab587cd6a",
-      "expiresAt": "2026-12-19T08:28:24.242Z"
-    },
-    "blocker": null
+    "lease": null,
+    "blocker": "Google monitor: credentials-missing Bing: configure existing authorized Webmaster API runtime access."
   },
   "alerts": [
     {
