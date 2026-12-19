@@ -73,7 +73,7 @@ if(!hubs.length){
 const names=['Google Business Profile','Facebook Pages','LinkedIn','TALC Journal','TikTok','YouTube Shorts','Instagram Reels','X','Client website',...hubs.map(h=>h.domain)]
 const formats=['Google update · Learn more','Facebook Page · Photo or video','LinkedIn · Company post or video','TALC.tv · Editorial pitch','TikTok · Video caption','YouTube Shorts · Title and description','Instagram Reels · Caption','X · Video post','Client website · Project page update',...hubs.map(h=>'Editorial pitch · '+h.url)]
 const source=()=>client.base+job.path
-const guidance=i=>i===8?'Proposed edit to the existing project page.':i>=9||i===3?'Editorial review required. Link back to the client project.':i>=4?'Caption preview only. Requires an approved clip and account.':'Preview only. Confirm account and media permissions.'
+const guidance=i=>i===8?'Proposed website destination · '+site.value+' · Project source below.':i>=9||i===3?'Editorial review required. Link back to the client project.':i>=4?'Caption preview only. Requires an approved clip and account.':'Preview only. Confirm account and media permissions.'
 function projectDrafts(j){
  const hook=hooks[key][j], tag={mwc:'#Renovation',rambo:'#CommercialInteriors',ls:'#ChainLinkFencing'}[key]
  const detail=job.drafts[1], project=job.title
@@ -81,18 +81,28 @@ function projectDrafts(j){
   detail+'\n\n'+tag+' #ProjectDetails',hook+' '+project+' · '+client.name,
   project+'\n\n'+job.drafts[0],
   ...hubs.map(h=>( {
-   'drywallers.io':'Finishing detail', 'tenantimprovementcontractors.com':'Commercial fit-out case study',
+   'acustiq.ca':'Architectural ceiling detail','drywallers.io':'Finishing detail', 'tenantimprovementcontractors.com':'Commercial fit-out case study',
    'chainlinkfencing.ca':'Chain-link planning', 'steelfencing.ca':'Steel fencing detail',
    'framers.io':'Framing and interior layout','generalcontractors.ltd':'Project coordination'
   }[h.domain]||'Project spotlight')+' · '+project+'\n\n'+job.drafts[2])]
 }
 const buttons=[],checks=[],seen=new Set()
+const isHub=i=>i===3||i>=9
+const help=document.createElement('p')
+help.textContent='Choose one client site and up to one hub, including TALC Journal. Selecting a different hub replaces the previous one. Social channels and Google Business Profile are separate.'
+$('choices').before(help)
+const site=document.createElement('select')
+site.setAttribute('aria-label','Client website for this push')
+for(const url of key==='ls'?[client.base,'https://lsfence.ca']:[client.base])site.add(new Option(new URL(url).hostname,url))
+$('choices').before(site)
+site.onchange=()=>{seen.delete(8);if(checks[8].checked)view(8);invalidate()}
 let job,drafts,index,photo,voice
 $('company').textContent=client.name
 document.title=client.name+' · TALC preview'
 client.jobs.forEach((j,i)=>$('job').add(new Option(j.title,i)))
 function validate(){
  const picks=checks.flatMap((x,i)=>x.checked?[i]:[])
+ if(picks.filter(isHub).length>1){$('selection').textContent='Choose only one hub.';$('agree').disabled=true;$('reviewPlan').disabled=true;return}
  const pending=picks.filter(i=>!seen.has(i)||!drafts[i].trim())
  $('selection').textContent=!picks.length?'Choose at least one channel.':pending.length?'Review the draft above for '+pending.map(i=>names[i]).join(', ')+'.':picks.length+' selected · Preview only'
  $('agree').disabled=!picks.length||pending.length>0
@@ -121,9 +131,10 @@ names.forEach((name,i)=>{
  b.textContent=name;b.onclick=()=>view(i);buttons.push(b);$('tabs').append(b)
  const l=document.createElement('label'),c=document.createElement('input')
  l.className='check';c.type='checkbox';checks.push(c);l.append(c,name);$('choices').append(l)
- c.onchange=()=>{if(c.checked)view(i);invalidate()}
+ c.onchange=()=>{if(c.checked){if(isHub(i))checks.forEach((x,n)=>{if(n!==i&&isHub(n))x.checked=false});view(i)}invalidate()}
 })
 function reset(){
+ site.selectedIndex=0
  if(photo)URL.revokeObjectURL(photo)
  if(voice)URL.revokeObjectURL(voice)
  photo=voice=null
@@ -161,6 +172,7 @@ $('voice').onchange=()=>{
 $('reviewPlan').onclick=()=>{
  validate();if($('reviewPlan').disabled)return
  const lines=['TALC beta · Preview only · No authorization or publication',client.name,job.title,client.base+job.path,$('credit').textContent]
+ if(checks[8].checked) lines.push('Client website · '+site.value)
  checks.forEach((c,i)=>{if(c.checked)lines.push('\n'+formats[i],drafts[i],guidance(i),source())})
  lines.push('\nFeedback',$('feedback').value.trim()||'None added','\nNext step: confirm the facts, media rights, account and destination before publishing. Local attachments are excluded.')
  $('summary').textContent=lines.join('\n')+'\n\n';$('plan').showModal()
