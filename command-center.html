@@ -66,7 +66,7 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04
 button[aria-pressed=true],.bar button:hover{background:#193953;border-color:#78bcfa;color:#c9eaff}
 .record{background:none;border:0;color:#8cc8ff;font:inherit;cursor:pointer;padding:0;text-align:left}
 .scan{display:block;margin:7px 0 3px;padding:5px 10px;border:1px solid currentColor;border-radius:18px;cursor:pointer;background:var(--card);color:var(--muted);font:600 13px/1.4 system-ui}
-.scan.active{color:#93d6ff;background:#112d40}.scan.partial,.scan.late{color:var(--yellow)}.scan.failed{color:#ffadb5}
+.scan.active{color:#93d6ff;background:#112d40}.scan.partial,.scan.late{color:var(--yellow)}.scan.failed,.scan.blocked{color:#ffadb5}
 .scan:hover,.scan:focus-visible{background:#213e54;outline:2px solid #93d6ff;outline-offset:2px}
 dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(540px,100vw);max-width:100vw;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:22px;overflow-wrap:anywhere}
 dialog::backdrop{background:#020912ad}dialog .bar{padding:0 0 14px}
@@ -273,7 +273,7 @@ function publisherNote(row){
  const item=publisherAudit[row.domain];
  return item ? '<div class="small" style="margin-top:6px"><b>'+esc(publisherLabels[item[0]])+'</b><br>'+esc(item[1])+'</div>' : '';
 }
-const issue=r=>(!['green','progress'].includes(r.light)&&!r.sleeping)||r.stock?.low||r.releaseCheck?.needsCover||r.failuresLast24h>0||r.monitorAlerts?.length>0||r.sourceHolds?.length>0;
+const issue=r=>(!['green','progress'].includes(r.light)&&!r.sleeping)||r.stock?.low||r.releaseCheck?.needsCover||r.failuresLast24h>0||!!r.scan?.startupFailure||r.monitorAlerts?.length>0||r.sourceHolds?.length>0;
 const link=r=>'<button class="record" data-domain="'+esc(r.domain)+'">'+esc(r.domain)+'</button>';
 const indexOfSite=g=>g?.officialConsoleReportAccessVerified && g.indexing?.dataLastUpdated && Number.isSafeInteger(g.indexing.sitewideIndexedCount)?g.indexing.sitewideIndexedCount:null;
 function parseGD(text,domains,currency,date){
@@ -321,13 +321,15 @@ $('clearValues').onclick=()=>{if(confirm('Clear imported estimates in this brows
 const miningDomain='theminingminute.com';
 function scanView(row,now=Date.now()){
  const s=row.scan, age=now-Date.parse(s?.at);
- const state=!row.up?'offline':row.sleeping?'sleeping':s?.state==='failed'?'failed':
+ const state=!row.up?'offline':row.sleeping?'sleeping':s?.startupFailure?'blocked':s?.state==='failed'?'failed':
    !Number.isFinite(age)||age<0?'unknown':age>20*60000?'late':s.state;
  const label=({active:'Scanning',partial:'Scan limited',late:'Scan delayed',sleeping:'Overnight break',
-   failed:'Run failed',offline:'Site down'})[state]||'Scan unconfirmed';
+   blocked:'Publisher blocked',failed:'Run failed',offline:'Site down'})[state]||'Scan unconfirmed';
  const last=Number.isFinite(age)&&age>=0?'Last scan '+(age<60000?'just now':ago(Math.floor(age/60000))+' ago'):'';
  const at=value=>new Date(value).toLocaleString('en-CA',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'})+' PT';
  const fields={'Source checks':label,'Last automatic scan':last?at(s.at):null};
+ if(s?.startupFailure)fields['Publisher startup']='GitHub Actions run '+s.startupFailure.runId+' failed before the source check. Publishing was skipped. Observed '+at(s.startupFailure.observedAt);
+ if(row.lastPost?.trigger==='Manual')fields['Last post method']='Manual publication';
  if(s?.checked&&last)fields['Sources responding']=s.healthy+' of '+s.checked;
  if(s?.outcome&&last)fields['Last automatic result']=({'nothing-new':'No new stories','items-skipped':'Candidates skipped',
    'built-for-publication':'Brief prepared','published-and-verified':'Publication verified',
@@ -537,7 +539,7 @@ async function load(manual=false){
     if(data && Date.parse(next.checkedAt)<Date.parse(data.checkedAt))throw Error('Older report received');
     const old=data;
     display(next);
-    save('pulse-report-v4',next);
+    save('pulse-report-v5',next);
     for(const r of next.sites){
       const before=old?.sites.find(x=>x.domain===r.domain);
       if(r.stock?.low && (!before?.stock?.low || before.stock.count!==r.stock.count)){
@@ -559,7 +561,7 @@ $('q').oninput=render;$('show').onchange=render;$('refresh').onclick=()=>load(tr
 $('notify').onclick=async()=>{if(!('Notification'in window))return alert('This browser has no notifications.');const p=await Notification.requestPermission();$('notify').textContent=p==='granted'?'Alerts on':'Alerts blocked';};
 if('Notification'in window&&Notification.permission==='granted')$('notify').textContent='Alerts on';
 try {
-  const cached=readSaved('pulse-report-v4');
+  const cached=readSaved('pulse-report-v5');
   if(valid(cached) && Date.now()-Date.parse(cached.checkedAt)<120000)display(cached);
 } catch {}
 portfolioSnapshot();load(!data);setInterval(load,120000);

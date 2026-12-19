@@ -480,6 +480,11 @@ test('The scan button opens accessible, time-limited source details without hidi
  assert.match(fields.fields.innerHTML,/Next target<b>Target was/);
  const view=ctx.scanView, row=report.sites[0];
  assert.equal(view(row,scanNow+21*60000).label,'Scan delayed');
+ const blocked={...row,scan:{...row.scan,startupFailure:{runId:'123',observedAt:scanAt}},lastPost:{trigger:'Manual'}};
+ assert.equal(view(blocked).label,'Publisher blocked');
+ assert.match(view(blocked).fields['Publisher startup'],/123 failed before/);
+ assert.equal(view(blocked).fields['Last post method'],'Manual publication');
+ assert.equal(view({...blocked,sleeping:true}).label,'Overnight break');
  assert.equal(view({...row,sleeping:true}).label,'Overnight break');
  assert.equal(view({...row,scan:null}).label,'Scan unconfirmed');
  assert.equal(view({...row,up:false}).label,'Site down');
@@ -736,4 +741,19 @@ test('Mining next target skips the closing bell, and 5 am ET follows the US dayl
    assert.equal(row.nextOpenAt,opening);
    assert.equal(row.sleeping,true);
  }
+});
+
+test('A pre-scan GitHub failure stays distinct from the last scan and expires when scanning resumes',async t=>{
+ const run=miningFixture(t,{events:[]});
+ const obs={job:'hours',publish:'skipped',runId:'50538483868',observedAt:'2026-12-17T20:48:00Z',privateData:'omit'};
+ const {sites:[row]}=await run({publisherStartupFailure:obs});
+ assert.deepEqual(row.scan.startupFailure,{runId:obs.runId,observedAt:'2026-12-17T20:48:00.000Z'});
+ assert.equal(row.scan.at,new Date(scanAt).toISOString());
+ assert.equal(row.failuresLast24h,0);
+ assert.match(row.problems[0],/failed before scanning/);
+ for (const change of [{observedAt:scanAt},{observedAt:'2026-12-17T21:00:00Z'},{publish:'completed'},{runId:'<invalid>'}]){
+   assert.equal((await run({publisherStartupFailure:{...obs,...change}})).sites[0].scan.startupFailure,null);
+ }
+ const resumed=await run({publisherStartupFailure:obs,lastAutomaticRunAt:'2026-12-17T20:49:00Z'});
+ assert.equal(resumed.sites[0].scan.startupFailure,null);
 });
