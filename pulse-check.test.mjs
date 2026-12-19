@@ -374,8 +374,12 @@ test('Mining Minute targets 30 minutes and warns only after 60 and 120 active mi
   const row=await at(age);
   assert.equal(row.light,light,'age '+age);
   assert.equal(row.everyMinutes,30);
+  if (age===30) assert.equal(row.nextTargetAt,'2026-12-17T17:30:00.000Z');
+  if (age===1035) assert.equal(row.nextTargetAt,'2026-12-18T10:30:00.000Z');
   if(age===420) {
    assert.match(row.target,/Overnight break/);
+   assert.equal(row.nextOpenAt,'2026-12-18T10:00:00.000Z');
+   assert.match(row.nextTarget,/05:00 ET/);
    assert.equal(row.overdueMinutes,null);
   } else {
    assert.equal(row.target,miningSite.target+' · Yellow after 60 min without a brief, red after 120 min');
@@ -393,13 +397,20 @@ const scanStatus={
  sourceHealth:[{id:'test',status:'ok',fetchedAt:scanAt}],collectionHealth:{status:'healthy'},
  discovery:{lastScanAt:scanAt,checked:7,healthy:6,newItems:3,ready:0,privateText:'do not expose'}
 };
-function miningFixture(t){
+const miningFeedHold={
+ site:miningSite.domain,id:'source-hold:gold-x2-official',status:'failed',checkedAt:scanAt,
+ sourceUrl:'https://goldx2.com/feed/',reason:'HTTP 403',title:'One source unavailable',
+ runUrl:'https://github.com/SHTFTV/theminingminute.com/actions/runs/50527273302'
+};
+const miningIntake={asOf:scanAt,pending:5,heldForReview:2,awaitingVerification:1,readyToPublish:null};
+function miningFixture(t,receipts=null){
  const {domain}=miningSite;
  let read;
  t.mock.method(global,'fetch',async(url,options)=>{
    const u=new URL(url);
    if(u.hostname.endsWith('.supabase.co'))return Response.json([]);
    if(u.pathname==='/publishing-status.json')return read(options);
+   if(u.pathname==='/publication-results.json'&&receipts)return Response.json(receipts);
    if(u.pathname==='/')return new Response('<h1>The Mining Minute</h1>');
    if(u.pathname==='/feed.xml')return new Response('<rss><channel>'+item('https://'+domain+'/article/brief','2026-12-17T18:47:49Z')+'</channel></rss>');
    return new Response('',{status:404});
@@ -442,7 +453,7 @@ test('A blocked or malformed scan endpoint never holds up a sweep or changes the
  assert.equal((await run(()=>new Response('not JSON'))).sites[0].scan,null);
 });
 test('The scan button opens accessible, time-limited source details without hiding the post warning',async t=>{
- const report=await miningFixture(t)();
+ const report=await miningFixture(t,{events:[miningFeedHold]})({intakeSummary:miningIntake});
  const script=readFileSync(new URL('command-center.html',import.meta.url),'utf8').split('<script>')[1].split('async function load(')[0];
  const fields={},events={};
  const ctx={report,Date:class extends Date{static now(){return scanNow}},window:{},setInterval(){},localStorage:{getItem:()=>null},
@@ -451,12 +462,22 @@ test('The scan button opens accessible, time-limited source details without hidi
  runInNewContext(script+'\ndisplay(report);',ctx);
  assert.match(fields.groups.innerHTML,/aria-haspopup="dialog".*?Scanning/);
  assert.match(fields.groups.innerHTML,/Last scan 3 min ago/);
+ assert.match(fields.groups.innerHTML,/5 pending/);
+ assert.match(fields.groups.innerHTML,/1 unavailable feed/);
+ assert.match(fields.groups.innerHTML,/Source unavailable · gold-x2-official · HTTP 403/);
+ assert.match(fields.groups.innerHTML,/actions\/runs\/50527273302/);
+ assert.doesNotMatch(fields.groups.innerHTML,/failed attempt|Last failure|1 failed/);
  assert.match(fields.groups.innerHTML,/every 30 min/);
  assert.match(fields.groups.innerHTML,/Needs attention now/);
  events.click({target:{dataset:{domain:'theminingminute.com'}}});
  assert.ok(fields.drawer.open);
  assert.match(fields.fields.innerHTML,/Web sources responding<b>6 of 7/);
  assert.match(fields.fields.innerHTML,/Queued for review at that scan<b>0/);
+ assert.match(fields.fields.innerHTML,/Pending candidates<b>5/);
+ assert.match(fields.fields.innerHTML,/Held for editorial review<b>2/);
+ assert.match(fields.fields.innerHTML,/Finished stock<b>Not confirmed/);
+ assert.match(fields.fields.innerHTML,/Failures · 24h<b>0/);
+ assert.match(fields.fields.innerHTML,/Next target<b>Target was/);
  const view=ctx.scanView, row=report.sites[0];
  assert.equal(view(row,scanNow+21*60000).label,'Scan delayed');
  assert.equal(view({...row,sleeping:true}).label,'Overnight break');
@@ -672,4 +693,47 @@ test('SHTF watch activity uses original upload dates and stays out of article to
  assert.equal(r.light,'green');
  const later=await checkAll({sites:[site]},{now:now+48*3600000});
  assert.notEqual(later.sites[0].light,'green');
+});
+
+test('Mining source holds remain visible without displacing a real publishing failure or delaying other sites',async t=>{
+ const failure={...miningFeedHold,id:'failed:888',title:'All sources failed'};
+ const events=[miningFeedHold,{...miningFeedHold,id:'source-hold:retired',checkedAt:'2026-12-16T20:49Z'},{...miningFeedHold,resolvedAt:scanAt},{...miningFeedHold,testOnly:true},failure];
+ const {sites:[row],totals}=await miningFixture(t,{events})();
+ assert.equal(row.sourceHolds.length,1);
+ assert.equal(row.sourceHolds[0].http,'HTTP 403');
+ assert.equal(row.failuresLast24h,1);
+ assert.equal(totals.failuresLast24h,1);
+ assert.equal(row.lastFailure.title,failure.title);
+ assert.ok(row.problems.some(x=>x.includes('1 failed attempt to publish')));
+ const {fromReceipts}=await import('./lib/pulse-check.mjs');
+ assert.equal(fromReceipts({events:[miningFeedHold]},'example.com',scanNow).failed.length,1);
+ const malicious=fromReceipts({events:[{...miningFeedHold,reason:'<script>',runUrl:'https://bad.example'}]},miningSite.domain,scanNow);
+ assert.equal(malicious.sourceHolds[0].run,null);
+ assert.equal(malicious.sourceHolds[0].http,null);
+});
+
+test('Mining queue snapshots and receipts remain unknown when missing, malformed or future dated',async t=>{
+ const run=miningFixture(t);
+ for(const q of [null,{...miningIntake,asOf:'2026-12-18T01:00Z'},{...miningIntake,pending:-1},{...miningIntake,heldForReview:'0'}]){
+   const {sites:[row]}=await run({intakeSummary:q});
+   assert.equal(row.scan.intake,null);
+   assert.equal(row.failuresLast24h,null);
+ }
+ const {sites:[row]}=await run({intakeSummary:{...miningIntake,pending:0,extra:'private'}});
+ assert.equal(row.scan.intake.pending,0);
+ assert.equal(row.scan.intake.readyToPublish,null);
+ assert.equal(row.scan.intake.extra,undefined);
+});
+
+test('Mining next target skips the closing bell, and 5 am ET follows the US daylight-saving change',async t=>{
+ const run=miningFixture(t);
+ for(const [now,opening] of [
+   ['2027-03-14T00:00:00Z','2027-03-14T09:00:00.000Z'],
+   ['2027-03-14T07:15:00Z','2027-03-14T09:00:00.000Z'],
+   ['2027-11-07T06:15:00Z','2027-11-07T10:00:00.000Z']
+ ]){
+   const {sites:[row]}=await run({},Date.parse(now));
+   assert.equal(row.nextOpenAt,opening);
+   assert.equal(row.sleeping,true);
+ }
 });
