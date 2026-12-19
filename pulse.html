@@ -22,6 +22,7 @@ table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--bg)}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.dot.progress{background:#66c9fb}.age.progress,.tot.progress strong{color:#8dd7ff}.daily-counts{font-size:13px;line-height:1.4;margin-top:4px;color:#b9e5ff}.daily-counts a{color:inherit}
 .dot.green{background:var(--green);box-shadow:0 0 8px var(--green)}.dot.yellow{background:var(--yellow);box-shadow:0 0 8px var(--yellow)}
 .dot.red{background:var(--red);box-shadow:0 0 10px var(--red);animation:pulse 1.2s infinite}.dot.grey{background:var(--grey)}
 @keyframes pulse{50%{opacity:.35}}
@@ -46,13 +47,13 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04
 </head>
 <body>
 <header>
-  <div><h1>MarkEtt command centre</h1><div class="meta">Every site, checked live. 🟢 on time · 🟡 late · 🔴 overdue or down · ⚪ can't confirm posts.</div></div>
+  <div><h1>MarkEtt command centre</h1><div class="meta">Every site, checked live. 🟢 on time · 🔵 in progress · 🟡 late · 🔴 overdue or down · ⚪ can't confirm posts.</div></div>
   <div class="meta"><span id="status">Checking all sites…</span></div>
 </header>
 <p id="headline" style="margin:0 20px 12px;font-size:20px;font-weight:700"></p><section class="totals" id="totals"></section>
 <div class="bar">
   <input id="q" type="search" placeholder="Find site">
-  <select id="show"><option value="all">All sites</option><option value="problem">Problems only (red/yellow/grey)</option><option value="red">Red only</option><option value="green">Green only</option></select>
+  <select id="show"><option value="all">All sites</option><option value="problem">Problems only</option><option value="red">Red only</option><option value="progress">In progress</option><option value="green">Green only</option></select>
   <button id="refresh">Check now</button>
   <button id="notify">Turn on alerts</button>
   <span class="meta">Rechecks every 2 minutes while open.</span>
@@ -61,7 +62,7 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04
 <div class="wrap" id="groups"><p style="padding:0 12px">Checking every site live — this takes up to ~30 seconds…</p></div>
 <script>
 const $=id=>document.getElementById(id);
-const order={red:0,yellow:1,grey:2,green:3};
+const order={red:0,yellow:1,progress:2,grey:3,green:4};
 let data=null, prev=JSON.parse(localStorage.getItem('pulse-prev')||'{}');
 const ago=m=>{if(m==null)return'Unknown';if(m<1)return'just now';if(m<60)return m+' min';const h=Math.floor(m/60);if(h<48)return h+' h '+(m%60)+' min';const d=Math.floor(h/24);return d+' days '+(h%24)+' h';};
 const every=m=>m<60?'every '+m+' min':m%1440===0?(m===1440?'daily':'every '+m/1440+' days'):'every '+(m/60)+' h';
@@ -78,11 +79,11 @@ function render(){
   if(!data)return;
   const t={...data.totals};
   t.green=data.sites.filter(r=>r.light==='green'&&!r.uptimeOnly).length;
-  $('headline').innerHTML=t.red?`🔴 ${t.red} site${t.red>1?'s':''} need${t.red>1?'':'s'} attention${t.writtenNotLive?` · ${t.writtenNotLive} with posts written but not going live`:''} · ${t.green} on time`:t.yellow?`🟡 ${t.yellow} running late · ${t.green} on time`:`🟢 All ${t.green} sites on time`;document.title=(t.red?'🔴 '+t.red+' · ':'')+'MarkEtt command centre';
-  $('totals').innerHTML=[['green','🟢 Publishing on time'],['yellow','🟡 Late'],['red','🔴 Overdue'],['grey','⚪ Unverified']].map(([k,l])=>`<div class="tot ${k}"><strong>${t[k]}</strong><span>${l}</span></div>`).join('')+
+  $('headline').innerHTML=t.red?`🔴 ${t.red} site${t.red>1?'s':''} need${t.red>1?'':'s'} attention${t.writtenNotLive?` · ${t.writtenNotLive} with posts written but not going live`:''} · ${t.green} on time`:t.yellow?`🟡 ${t.yellow} running late · ${t.green} on time`:`🟢 ${t.green} sites on time`;if(t.progress)$('headline').append(' · '+t.progress+' in progress');document.title=(t.red?'🔴 '+t.red+' · ':'')+'MarkEtt command centre';
+  $('totals').innerHTML=[['green','🟢 Publishing on time'],...(t.progress?[['progress','🔵 In progress']]:[]),['yellow','🟡 Late'],['red','🔴 Overdue'],['grey','⚪ Unverified']].map(([k,l])=>`<div class="tot ${k}"><strong>${t[k]}</strong><span>${l}</span></div>`).join('')+
     `<div class="tot ${t.down&&t.down.length?'red':'green'}"><strong>${t.up??'—'} / ${t.sites}</strong><span>Sites up${t.down&&t.down.length?' · down: '+t.down.join(', '):''}</span></div><div class="tot"><strong>${t.postsLast24h}</strong><span>Posts last 24 h${data.sites.some(r=>r.timedPostsLast24h!=null)?' · known times only':''}</span></div><div class="tot ${t.writtenNotLive?'red':''}"><strong>${t.writtenNotLive??'—'}</strong><span>Written but not reaching site</span></div><div class="tot"><strong>${t.failuresLast24h}</strong><span>Failed attempts 24 h</span></div><div class="tot"><strong>${t.knownValue?money(t.knownValue):'—'}</strong><span>Portfolio worth (set)</span></div>`;
   const q=$('q').value.toLowerCase(), show=$('show').value;
-  const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||(show==='problem'?(r.light!=='green'||r.stock?.low||r.releaseCheck?.needsCover):r.light===show))
+  const rows=data.sites.filter(r=>r.domain.includes(q)).filter(r=>show==='all'||(show==='problem'?(!['green','progress'].includes(r.light)||r.stock?.low||r.releaseCheck?.needsCover||r.failuresLast24h>0||r.monitorAlerts?.length>0):r.light===show))
     .sort((a,b)=>(order[a.light]-order[b.light])||((b.overdueMinutes??1e9)-(a.overdueMinutes??1e9)));
   const rowHtml=r=>{
     const lp=r.lastPost, isNew=lp&&prev[r.domain]&&prev[r.domain]!==lp.url;
@@ -93,12 +94,12 @@ function render(){
     <td>${lp?`<a href="${lp.url}" target="_blank" rel="noopener">${(lp.title||lp.url).replace(/</g,'&lt;').slice(0,110)}</a>${isNew?'<span class="new">NEW</span>':''}<div class="small">${published}</div>`:'<span class="small">No verified date</span>'}</td>
     <td>${r.stock ? `<strong>${r.stock.count===0?'🔴':r.stock.low?'🟡':r.stock.reserve?'📦':'🟢'} ${r.stock.count}</strong><div class="small">${r.stock.reserve?'Reserve':r.stock.scheduled?'Scheduled':'Image checked'} · ${new Date(r.stock.checkedAt).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'})}</div>` : '<span class="small">Unknown</span>'}</td>
     <td class="age ${r.light}">${age}${r.overdueMinutes?`<div class="small">${ago(r.overdueMinutes)} overdue</div>`:''}</td>
-    <td>${r.uptimeOnly?'Not set yet':r.editionHoursPT?'Three editions daily':every(r.everyMinutes||1440)}${r.nextTarget?'<div><strong>'+r.nextTarget+'</strong></div>':''}${r.target?`<div class="small">${r.target}</div>`:''}</td>
-    <td>${releaseDetails(r)}${r.videosLast24h!=null?'<strong>'+r.videosLast24h+'</strong> videos by upload date':r.wireLast24h!=null?'<strong>'+r.wireLast24h+'</strong> wire releases shown':r.timedPostsLast24h!=null?'<span class="small">Exact count unknown</span>':!lp||r.postsLast24h==null?'<span class="small">Unconfirmed</span>':'<strong>'+r.postsLast24h+'</strong> live'}${r.written?`<div class="${r.writtenNotLive?'problems':'small'}">${r.written.last24h} written${r.writtenNotLive?' — not on site':''}</div>`:''}${r.failuresLast24h?`<div class="problems">${r.failuresLast24h} failed</div>`:''}</td>`}
+    <td>${r.listingProgress?'Daily features':r.uptimeOnly?'Not set yet':r.editionHoursPT?'Three editions daily':every(r.everyMinutes||1440)}${r.nextTarget?'<div><strong>'+r.nextTarget+'</strong></div>':''}${r.listingProgress?.outstanding?`<div class="daily-counts">${r.listingProgress.outstanding}</div>`:''}${r.target?`<div class="small">${r.target}</div>`:''}${r.listingProgress?'<div class="daily-counts"><a href="https://www.loveourlistings.com/daily-publication-proof.json" target="_blank" rel="noopener">Verified listings ↗</a></div>':''}</td>
+    <td>${releaseDetails(r)}${r.videosLast24h!=null?'<strong>'+r.videosLast24h+'</strong> videos by upload date':r.wireLast24h!=null?'<strong>'+r.wireLast24h+'</strong> wire releases shown':r.timedPostsLast24h!=null?'<span class="small">Exact count unknown</span>':!lp||r.postsLast24h==null?'<span class="small">Unconfirmed</span>':'<strong>'+r.postsLast24h+'</strong> live'}${r.written?`<div class="${r.writtenNotLive?'problems':'small'}">${r.written.last24h} written${r.writtenNotLive?' — not on site':''}</div>`:''}${r.listingProgress&&r.monitorAlerts?.length?`<div class="small">${r.monitorAlerts.length} monitoring alerts</div>`:''}${r.failuresLast24h?`<div class="problems">${r.failuresLast24h} failed</div>`:''}</td>`}
     <td class="problems">${(r.problems||[]).join('<br>')}${r.lastFailure?`<div class="small">Last failure: ${(r.lastFailure.title||'').replace(/</g,'&lt;').slice(0,90)}${r.lastFailure.runUrl?` <a href="${r.lastFailure.runUrl}" target="_blank" rel="noopener">run ↗</a>`:''}</div>`:''}</td>
     <td>${money(r.value)}</td></tr>`;};
-  const G=[['red','🔴 Needs attention now — overdue or down'],['yellow','🟡 Running late'],['grey','⚪ Can\'t confirm posts'],['green','🟢 Publishing on time'],['up','🟢 Uptime only']];
-  const head='<thead><tr><th>Site</th><th>Last post</th><th>Queue</th><th>Time since</th><th>Schedule · Pacific</th><th>Posts 24 h<div class="small">live vs written</div></th><th>Problems</th><th>Worth</th></tr></thead>';
+  const G=[['red','🔴 Needs attention now — overdue or down'],['yellow','🟡 Running late'],['progress','🔵 In progress'],['grey','⚪ Can\'t confirm posts'],['green','🟢 Publishing on time'],['up','🟢 Uptime only']];
+  const head='<thead><tr><th>Site</th><th>Last post</th><th>Queue</th><th>Time since</th><th>Schedule · PT unless noted</th><th>Posts 24 h<div class="small">live vs written</div></th><th>Problems</th><th>Worth</th></tr></thead>';
   $('groups').innerHTML=G.map(([k,label])=>{const g=rows.filter(r=>k==='up'?(r.uptimeOnly&&r.light==='green'):(r.light===k&&!(k==='green'&&r.uptimeOnly)));if(!g.length)return'';const block=`<table>${head}<tbody>${g.map(rowHtml).join('')}</tbody></table>`;return (k==='green')?`<details class="grp"${show==='problem' && g.some(r=>r.releaseCheck?.needsCover)?' open':''}><summary><h2 style="display:inline;font-size:19px">${label} <span class="small">(${g.length}) · tap to show</span></h2></summary>${block}</details>`:`<h2 style="margin:22px 12px 6px;font-size:19px">${label} <span class="small">(${g.length})</span></h2>${block}`;}).join('')||'<p style="padding:0 12px">No sites match.</p>';
 }
 let checking=false;
