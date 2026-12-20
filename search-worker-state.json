@@ -4105,12 +4105,40 @@
     {
       "id": "eyespyr.com",
       "domain": "eyespyr.com",
-      "status": "running",
+      "status": "blocked",
       "attempts": 1,
-      "gsc": null,
-      "bing": null,
+      "gsc": {
+        "status": "blocked",
+        "propertyVerified": null,
+        "checkedAt": "2026-12-20T00:05:17.978Z",
+        "reason": "Google monitor: credentials-missing"
+      },
+      "bing": {
+        "status": "blocked",
+        "propertyVerified": null,
+        "checkedAt": "2026-12-20T00:05:17.978Z",
+        "reason": "Bing API credential not configured"
+      },
       "inventorySource": "authenticated-vercel-inventory",
-      "discoveredAt": "2026-11-11T04:09:34.054Z"
+      "discoveredAt": "2026-11-11T04:09:34.054Z",
+      "latestAttempt": {
+        "at": "2026-12-20T00:05:17.978Z",
+        "gsc": {
+          "status": "blocked",
+          "propertyVerified": null,
+          "checkedAt": "2026-12-20T00:05:17.978Z",
+          "reason": "Google monitor: credentials-missing"
+        },
+        "bing": {
+          "status": "blocked",
+          "propertyVerified": null,
+          "checkedAt": "2026-12-20T00:05:17.978Z",
+          "reason": "Bing API credential not configured"
+        }
+      },
+      "blocker": "Google monitor: credentials-missing Bing: configure existing authorized Webmaster API runtime access.",
+      "checkedAt": "2026-12-20T00:05:17.978Z",
+      "retryAt": "2026-12-20T06:05:16.640Z"
     },
     {
       "id": "gasfitter.io",
@@ -4320,18 +4348,15 @@
     }
   ],
   "runtime": {
-    "status": "running",
+    "status": "blocked",
     "currentSite": "eyespyr.com",
     "action": "Read Google and Bing ownership and sitemap status",
     "startedAt": "2026-12-20T00:05:16.640Z",
-    "heartbeatAt": "2026-12-20T00:05:16.640Z",
+    "heartbeatAt": "2026-12-20T00:05:17.978Z",
     "runUrl": "https://github.com/SHTFTV/markett-ca/actions/runs/50557271145",
     "nextExpectedRunAt": "2026-12-20T00:15:00.000Z",
-    "lease": {
-      "id": "588962f9-9833-4c41-902e-18722e3ed6a6",
-      "expiresAt": "2026-12-20T00:08:16.640Z"
-    },
-    "blocker": null
+    "lease": null,
+    "blocker": "Google monitor: credentials-missing Bing: configure existing authorized Webmaster API runtime access."
   },
   "alerts": [
     {
