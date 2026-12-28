@@ -5,6 +5,12 @@
   "buildCommand": null,
   "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
   "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    }
+  ],
   "functions": {
     "api/operations-stream.js": {
       "maxDuration": 300
